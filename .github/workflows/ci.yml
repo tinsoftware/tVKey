@@ -1,0 +1,78 @@
+# Kiểm thử lõi trên từng hệ điều hành và dựng thử thư viện cho di động. Chưa có bước phát hành.
+name: tVKey
+on:
+  push:
+    branches: ['**']
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tvkey-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal -c rustfmt -c clippy && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --release -p tvkey-ffi
+      - name: Gọi lõi từ C
+        run: |
+          case "$RUNNER_OS" in
+            Windows) lib=target/release/tvkey.dll;;
+            macOS) lib=target/release/libtvkey.a;;
+            *) lib="target/release/libtvkey.a -lpthread -ldl -lm";;
+          esac
+          gcc -Wall -Icrates/tvkey-ffi/include tests/ffi/smoke.c $lib -o target/release/smoke
+          ./target/release/smoke
+          ls -l target/release/*tvkey.*
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: rustup target add wasm32-unknown-unknown
+      - run: bash scripts/build-web.sh
+      - run: npm install --no-save playwright@1.56.0 && npx playwright install --with-deps chromium
+      - run: node tests/web.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: tvkey-web, path: dist }
+
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - run: |
+          bin=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$bin/aarch64-linux-android23-clang
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=$bin/armv7a-linux-androideabi23-clang
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$bin/x86_64-linux-android23-clang
+          for t in aarch64-linux-android armv7-linux-androideabi x86_64-linux-android; do
+            cargo build --release -p tvkey-ffi --target $t
+          done
+          ls -l target/*/release/libtvkey.so
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - run: |
+          for t in aarch64-apple-ios aarch64-apple-ios-sim; do
+            cargo rustc --release -p tvkey-ffi --target $t --crate-type staticlib
+          done
+          ls -l target/*/release/libtvkey.a

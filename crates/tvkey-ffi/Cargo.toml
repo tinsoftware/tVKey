@@ -1,0 +1,15 @@
+[package]
+name = "tvkey-ffi"
+description = "C ABI của tvkey-core cho Windows, macOS, Linux, Android, iOS và WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tvkey"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+tvkey-core = { path = "../tvkey-core" }

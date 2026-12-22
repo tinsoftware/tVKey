@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>tVKey gõ thử</title>
+<meta name="description" content="Gõ tiếng Việt Telex, VNI, VIQR ngay trên trình duyệt bằng lõi tVKey. Không cài đặt, không gửi phím gõ đi đâu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f172a);--ink:light-dark(#0f172a,#f1f5f9);--mute:light-dark(#52607a,#a9b6cc);
+--desk:light-dark(#2563eb,#1d3f94);--key:light-dark(#fff,#0b1222);--line:light-dark(#cbd5e1,#33425e);--t:light-dark(#f87171,#fde047);--act:light-dark(#2563eb,#8fbcff);--on:light-dark(#fff,#0b1222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,select,kbd,.name{font-family:"Chakra Petch","Exo 2",system-ui,sans-serif}
+.in{max-width:1180px;margin:auto;padding:0 20px}
+header .in{display:flex;align-items:center;gap:16px;padding-block:12px}
+.name{font-size:26px;font-weight:700;color:#3d9bff;margin-right:auto}.name b{color:var(--t)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 18px;color:#fff;text-wrap:balance}
+.desk{background:var(--desk);padding:34px 0 40px}
+textarea,input[type=text]{font:inherit;color:var(--ink);background:var(--key);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+#pad{display:block;border:0;font-size:clamp(20px,2.6vw,27px);line-height:1.5;min-height:230px;padding:20px 22px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button,select{font-size:16px;font-weight:600;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--key);color:var(--ink);padding:0 16px;cursor:pointer}
+.bar output{color:#fff;margin-left:auto}
+button.main{background:var(--act);border-color:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--t);color:#0f172a}
+h2{font-size:25px;line-height:1.2;margin:0 0 12px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 24px}
+.ex button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--line);width:100%}
+.ex button:hover span{text-decoration:underline}.ex button:focus-visible{outline:3px solid var(--act)}
+kbd{font-size:16px;color:var(--mute)}.ex span{font-weight:600;font-size:19px}
+label.o{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;cursor:pointer}
+label.o input{width:20px;height:20px;margin:2px 0;accent-color:#2563eb}label.o small{display:block;color:var(--mute);font-size:14px}
+p{max-width:68ch;margin:0 0 12px}.mute{color:var(--mute)}
+#macros{min-height:170px}
+footer{padding:22px 0 34px;border-top:1px solid var(--line);color:var(--mute)}a{color:var(--act)}
+#err{background:#b91c1c;color:#fff;padding:10px 20px}
+</style>
+</head>
+<body>
+<header><div class="in"><span class="name"><b>t</b>VKey</span><button id="lang" type="button">English</button></div></header>
+<div id="err" role="alert" hidden></div>
+<main>
+<div class="desk"><div class="in">
+  <h1 data-en="Vietnamese typing. Try it here.">Gõ tiếng Việt. Thử ngay tại đây.</h1>
+  <textarea id="pad" aria-label="Vùng gõ thử" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Tieengs Vieetj…"></textarea>
+  <div class="bar">
+    <div class="seg" id="method" role="group" aria-label="Kiểu gõ">
+      <button type="button" data-v="0">Telex</button><button type="button" data-v="2">VNI</button><button type="button" data-v="3">VIQR</button><button type="button" data-v="1">Simple Telex</button>
+    </div>
+    <button type="button" id="onoff"></button>
+    <button type="button" id="copy" data-en="Copy">Sao chép</button>
+    <button type="button" id="clear" data-en="Clear">Xoá hết</button>
+    <output id="count"></output>
+  </div>
+</div></div>
+<section style="border:0"><div class="in">
+  <h2 data-en="Tap a line to watch it being typed">Bấm một dòng để xem gõ từng phím</h2>
+  <div class="ex" id="examples"></div>
+</div></section>
+<section><div class="in two">
+  <div><h2 data-en="Options">Tuỳ chọn</h2><div id="options"></div></div>
+  <div><h2 data-en="Shortcuts">Gõ tắt</h2>
+    <p class="mute" data-en="One per line, shortcut = text. Type the shortcut, then a space.">Mỗi dòng một mục, viết tắt = nội dung. Gõ chữ viết tắt rồi gõ dấu cách.</p>
+    <textarea id="macros" aria-label="Danh sách gõ tắt" spellcheck="false" autocapitalize="off"></textarea></div>
+</div></section>
+</main>
+<footer><div class="in"><p data-en="Everything runs in this browser tab. What you type is not sent or saved; only options and shortcuts are remembered on this device.">Mọi thứ chạy ngay trong thẻ trình duyệt này. Chữ bạn gõ không được gửi đi hay lưu lại; chỉ tuỳ chọn và danh sách gõ tắt được nhớ trên máy này.</p>
+<p data-en="Turn off your other Vietnamese input method while testing.">Khi thử, hãy tắt bộ gõ tiếng Việt khác đang chạy trên máy.</p></div></footer>
+<script type="module">
+import { TVKey } from './tvkey.js';
+{
+const $ = (id) => document.getElementById(id);
+const pad = $('pad');
+const OPTIONS = [
+  ['modernTone', 'Đặt dấu kiểu mới', 'hoà, thuý thay vì hòa, thúy', 'Modern tone placement', 'hoà, thuý instead of hòa, thúy'],
+  ['spellCheck', 'Kiểm tra âm tiết', 'Chỉ thêm dấu khi còn ra được chữ tiếng Việt', 'Check syllables', 'Add marks only where Vietnamese allows them'],
+  ['restoreInvalid', 'Trả lại từ tiếng Anh', 'windows, meeting giữ nguyên sau dấu cách', 'Restore English words', 'windows, meeting stay as typed after a space'],
+  ['freeMarking', 'Gõ dấu tự do', 'Dấu ở cuối từ cũng được: tiengse', 'Free marking', 'Marks can come last: tiengse'],
+  ['slangInitials', 'Cho phép z, f, j, w đầu từ', 'zậy, dzô', 'Allow initial z, f, j, w', 'zậy, dzô'],
+];
+const EXAMPLES = {
+  0: ['Tieengs Vieetj', 'dduwowngf', 'nguoiwf', 'thuowr', 'tiengse', 'ddc', 'windows', 'tesst', 'vn'],
+  1: ['Tieengs Vieetj', 'dduwowngf', 'nguoiwf', 'wa', 'windows', 'vn'],
+  2: ['Tie6ng1 Vie6t5', 'd9u7o7ng2', 'nguoi72', 'thuo73', 'a11', 'mp3', 'vn'],
+  3: ["Tie^'ng Vie^.t", 'ddu+o+`ng', 'nguo+`i', 'thuo+?', 'vn'],
+};
+const DEFAULTS = { method: 0, modernTone: false, spellCheck: true, restoreInvalid: true, freeMarking: true, slangInitials: false, lang: 'vi',
+  macros: 'vn = Việt Nam\nhcm = Thành phố Hồ Chí Minh\ntks = Xin chân thành cảm ơn!' };
+let cfg = { ...DEFAULTS };
+try { cfg = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('tvkey') ?? '{}') }; } catch {}
+const save = () => { try { localStorage.setItem('tvkey', JSON.stringify(cfg)); } catch {} };
+const T = (vi, en) => (cfg.lang === 'en' ? en : vi);
+
+let live, demo, playing = 0;
+const parseMacros = () => cfg.macros.split('\n').filter((l) => l.includes('=')).map((l) => {
+  const i = l.indexOf('=');
+  return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
+}).filter(([k, v]) => k && v);
+
+const count = () => {
+  const words = pad.value.trim() ? pad.value.trim().split(/\s+/).length : 0;
+  $('count').textContent = T(`${words} từ · ${[...pad.value].length} ký tự`, `${words} words · ${[...pad.value].length} characters`);
+};
+
+const render = () => {
+  document.documentElement.lang = cfg.lang;
+  for (const el of document.querySelectorAll('[data-en]')) {
+    el.dataset.vi ??= el.textContent;
+    el.textContent = el.dataset[cfg.lang];
+  }
+  $('lang').textContent = T('English', 'Tiếng Việt');
+  $('onoff').textContent = live.enabled ? T('Đang gõ tiếng Việt', 'Vietnamese on') : T('Đang gõ tiếng Anh', 'Vietnamese off');
+  for (const b of $('method').children) b.setAttribute('aria-pressed', String(+b.dataset.v === cfg.method));
+  $('options').replaceChildren(...OPTIONS.map(([k, vi, viSub, en, enSub]) => {
+    const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'), d = document.createElement('small');
+    l.className = 'o'; i.type = 'checkbox'; i.id = k; i.checked = cfg[k];
+    i.onchange = () => { cfg[k] = i.checked; apply(); };
+    s.append(T(vi, en), d); d.textContent = T(viSub, enSub); l.append(i, s);
+    return l;
+  }));
+  $('examples').replaceChildren(...EXAMPLES[cfg.method].map((keys) => {
+    const b = document.createElement('button'), k = document.createElement('kbd'), s = document.createElement('span');
+    b.type = 'button'; k.textContent = keys; s.textContent = demo.type(keys + ' ').trim(); b.append(k, s);
+    b.onclick = () => play(keys);
+    return b;
+  }));
+  count();
+};
+const apply = () => {
+  for (const tv of [live, demo]) {
+    tv.set('method', cfg.method);
+    for (const [k] of OPTIONS) tv.set(k, cfg[k]);
+    tv.setMacros(parseMacros());
+  }
+  save(); render();
+};
+
+// Gõ mẫu từng phím vào cuối vùng gõ.
+const play = async (keys) => {
+  const me = ++playing;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = pad.value && !/\s$/.test(pad.value) ? pad.value + ' ' : pad.value;
+  let out = [];
+  demo.reset();
+  pad.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  for (const c of keys + ' ') {
+    const e = demo.key(c);
+    out.splice(out.length - e.del, e.del, ...e.text);
+    if (e.pass) out.push(c);
+    pad.value = base + out.join('');
+    count();
+    if (!still) await new Promise((r) => setTimeout(r, 130));
+    if (me !== playing) return;
+  }
+};
+
+const fail = (e) => { $('err').hidden = false; $('err').textContent = T('Không tải được lõi gõ: ', 'Could not load the typing core: ') + e.message; };
+try {
+  const inline = globalThis.TVKEY_WASM;
+  const bytes = inline ? Uint8Array.from(atob(inline), (c) => c.charCodeAt(0)) : await (await fetch('./tvkey.wasm')).arrayBuffer();
+  live = await TVKey.load(bytes); demo = await TVKey.load(bytes);
+  live.attach(pad);
+  $('macros').value = cfg.macros;
+  $('macros').oninput = () => { cfg.macros = $('macros').value; apply(); };
+  $('method').onclick = (e) => { const b = e.target.closest('button'); if (b) { cfg.method = +b.dataset.v; apply(); pad.focus(); } };
+  $('onoff').onclick = () => { live.enabled = !live.enabled; live.reset(); render(); pad.focus(); };
+  $('lang').onclick = () => { cfg.lang = T('en', 'vi'); save(); render(); };
+  $('clear').onclick = () => { playing++; pad.value = ''; live.reset(); count(); pad.focus(); };
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(pad.value); $('copy').textContent = T('Đã sao chép', 'Copied'); } catch { pad.select(); $('copy').textContent = T('Nhấn Ctrl+C', 'Press Ctrl+C'); }
+    setTimeout(render, 1500);
+  };
+  pad.addEventListener('beforeinput', () => { playing++; });
+  pad.addEventListener('input', count);
+  apply();
+} catch (e) { fail(e); }
+}
+</script>
+</body>
+</html>

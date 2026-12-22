@@ -1,1 +1,39 @@
 # tVKey
+
+**Gõ tiếng Việt, mọi nền tảng.** Bộ gõ tiếng Việt của [tinsoftware](https://tinsoftware.net), thuộc bộ tKit.
+
+> Trạng thái: **giai đoạn 1 – nền móng**. Đã có lõi gõ và bản web gõ thử. **Chưa có** bản cài cho Windows, macOS, Linux, Android, iOS.
+
+## Đã có
+
+- Kiểu gõ Telex, Simple Telex, VNI, VIQR; gõ dấu tự do; đặt dấu kiểu cũ (hòa) hoặc mới (hoà).
+- Kiểm tra cấu trúc âm tiết; từ không phải tiếng Việt (`windows`, `meeting`) tự trả về như đã gõ.
+- Xoá lùi và quay lại sửa dấu từ cũ; gõ tắt cơ bản; Unicode dựng sẵn và tổ hợp.
+- Một lõi Rust không phụ thuộc thư viện ngoài, gọi được từ C, Free Pascal, JavaScript (WebAssembly).
+- Không mạng, không tài khoản, không ghi nhật ký phím gõ.
+
+## Dùng thử trên web
+
+```bash
+bash scripts/build-web.sh
+```
+
+Mở `dist/tvkey-playground.html` bằng trình duyệt. Cần Rust kèm target `wasm32-unknown-unknown` và Node.js.
+
+## Phát triển
+
+```bash
+cargo test
+```
+
+| Đọc gì | Ở đâu |
+|---|---|
+| Quy ước cho người và AI (Codex, Claude) | [AGENTS.md](AGENTS.md) |
+| Kiến trúc, vì sao chọn công nghệ này | [docs/kien-truc.md](docs/kien-truc.md) |
+| Quy tắc gõ mà lõi phải tuân theo | [docs/quy-tac-go.md](docs/quy-tac-go.md) |
+| Lộ trình và tiêu chí xong từng giai đoạn | [docs/lo-trinh.md](docs/lo-trinh.md) |
+
+---
+
+**Vietnamese typing. Everywhere.** tVKey is a Vietnamese input method by tinsoftware. This repository currently holds the shared
+Rust engine (Telex, Simple Telex, VNI, VIQR), its C ABI and a WebAssembly playground. Native apps are not available yet.
