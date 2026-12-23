@@ -76,7 +76,7 @@ Case 'nguowif dduwowngf thuowr' 'người đường thuở' 'Telex: ươ, uở'
 Case 'windows test tesst' 'windows tét test' 'từ tiếng Anh, huỷ dấu'
 Case 'DDAATS NUWOWCS' 'ĐẤT NƯỚC' 'chữ hoa giữ Shift'
 Tap 0x14; Send-Text ' '; Case 'vieetj' 'VIỆT' 'Caps Lock'; Tap 0x14
-Case 'vieetj<<ets' 'viết' 'xoá lùi rồi gõ tiếp'
+Case 'vieetj<<eets' 'viết' 'xoá lùi rồi gõ tiếp'
 Case 'vn ' 'Việt Nam ' 'gõ tắt'
 Case 'cocj 500k' 'cọc 500k' 'chưa nhấn Tab thì không đổi'; Shot 'goi-y'
 Tap 9; Pause-Ms 200; Same $t.Text 'cọc 500.000 đồng (Năm trăm nghìn đồng)' 'Tab chèn số tiền'
