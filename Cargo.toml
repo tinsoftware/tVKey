@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/tvkey-core", "crates/tvkey-ffi"]
+members = ["crates/tvkey-core", "crates/tvkey-tools", "crates/tvkey-ffi"]
 
 [workspace.package]
 version = "0.1.0"

@@ -11,4 +11,12 @@ name = "tvkey-ffi"
 version = "0.1.0"
 dependencies = [
  "tvkey-core",
+ "tvkey-tools",
+]
+
+[[package]]
+name = "tvkey-tools"
+version = "0.1.0"
+dependencies = [
+ "tvkey-core",
 ]

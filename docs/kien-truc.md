@@ -3,6 +3,7 @@
 ```
  vỏ từng nền tảng (mã gốc của hệ điều hành)      Windows · macOS · Linux · Android · iOS · Web
                     │  tvkey.h (C ABI) / WebAssembly
+              tvkey-tools (Rust)                 bảng mã, số tiền, âm lịch, cứu chữ
               tvkey-core (Rust)                  phím vào → xoá mấy ký tự, chèn chữ gì
 ```
 

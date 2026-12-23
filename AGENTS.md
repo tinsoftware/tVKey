@@ -16,17 +16,19 @@ Dành cho người và AI (Codex, Claude Code…). Trả lời, chú thích mã,
 | Thư mục | Vai trò |
 |---|---|
 | `crates/tvkey-core` | Lõi. `chars` ghép / tách chữ · `syllable` âm tiết, vị trí dấu · `method` bảng phím · `engine` máy gõ |
+| `crates/tvkey-tools` | Công cụ văn bản: `charset` bảng mã · `money` số tiền · `lunar` âm lịch · `rescue` cứu chữ · `suggest` gợi ý |
 | `crates/tvkey-ffi` | C ABI + WebAssembly, `include/tvkey.h` |
 | `web/playground` | Bản web; `tvkey.js` là phần gắn vào ô nhập, sẽ thành Web SDK |
 | `tests/ffi`, `tests/web.mjs` | Gọi lõi từ C, Pascal; gõ thật trên trình duyệt |
 
 ## Luật không được phá
 
-1. **Lõi độc lập.** `tvkey-core` không thêm thư viện ngoài, không `unsafe`, không đọc tệp / mạng / đồng hồ. Thứ cần từ hệ điều hành
+1. **Lõi độc lập.** `tvkey-core` và `tvkey-tools` không thêm thư viện ngoài, không `unsafe`, không đọc tệp / mạng / đồng hồ. Thứ cần từ hệ điều hành
    thì vỏ truyền vào.
 2. **Thuật toán chỉ nằm ở lõi.** Vỏ từng nền tảng không tự xử lý dấu; thiếu gì thì thêm vào lõi kèm kiểm thử.
 3. **Không ghi, không gửi phím gõ** – kể cả nhật ký gỡ lỗi, báo lỗi tự động. Ô mật khẩu: gọi `tvk_reset` và cho phím đi thẳng.
-4. **Đổi hành vi gõ** thì sửa `docs/quy-tac-go.md` và thêm ca kiểm thử vào `tests/typing.rs` trong cùng commit.
+4. **Đổi hành vi gõ** thì sửa `docs/quy-tac-go.md` và thêm ca kiểm thử vào `tests/typing.rs` trong cùng commit. Công cụ văn bản: `docs/cong-cu.md` và
+   `crates/tvkey-tools/tests/tools.rs`.
 5. **Đổi C ABI** thì sửa cả `lib.rs` lẫn `tvkey.h`; thay đổi không tương thích phải tăng `tvk_abi_version`.
 6. **Giấy phép.** Không chép mã / từ điển của UniKey, OpenKey, ibus-bamboo, hunspell-vi… Dữ liệu ngoài phải ghi rõ nguồn và giấy phép.
 7. **Không khẳng định quá mức.** Tính năng chưa chạy trên máy thật thì không ghi là đã có.

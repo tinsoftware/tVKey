@@ -57,12 +57,57 @@ await clear();
 await page.click('#examples button');
 await page.waitForFunction(() => document.getElementById('pad').value === 'Tiếng Việt ');
 
+// gõ ra kết quả
+await page.waitForTimeout(200);
+await clear();
+await page.keyboard.type('cocj 500k');
+await page.keyboard.press('Tab');
+await check('cọc 500.000 đồng (Năm trăm nghìn đồng)', 'số tiền thành chữ');
+await clear();
+await page.keyboard.type('hopj rawmf thangs gieeng 2027');
+await page.keyboard.press('Tab');
+await check('họp Thứ Bảy, 20/02/2027', 'ngày âm lịch');
+await clear();
+await page.keyboard.type('aa 100k');
+await page.keyboard.press('Escape');
+assert.equal(await page.locator('#hints button').count(), 0, 'Esc ẩn gợi ý');
+
+// quên bật bộ gõ
+await clear();
+await page.click('#onoff');
+await pad.click();
+await page.keyboard.type('mai minhf hopj nhes');
+await check('mai minhf hopj nhes', 'đang tắt');
+await page.click('#rescue');
+await check('mai mình họp nhé', 'cứu chữ');
+await page.click('#onoff');
+await page.keyboard.press('End');
+await page.keyboard.type(' ddi');
+await check('mai mình họp nhé đi', 'gõ tiếp sau khi cứu');
+
+// chuyển bảng mã
+await page.click('nav a[href="#bang-ma"]');
+await page.fill('#src', 'Ñoäc laäp - Töï do');
+assert.equal(await page.inputValue('#dst'), 'Độc lập - Tự do');
+assert.match(await page.textContent('#cvnote'), /VNI/);
+await page.setInputFiles('#file', { name: 'cu.txt', mimeType: 'text/plain', buffer: Buffer.from('ViÖt Nam ®Êt n­íc', 'latin1') });
+await page.waitForFunction(() => document.getElementById('dst').value === 'Việt Nam đất nước');
+await page.selectOption('#to', '3');
+assert.equal(await page.inputValue('#dst'), 'Vieät Nam ñaát nöôùc');
+
 const shots = process.argv[2];
 for (const [name, width, height, scheme] of [['pc', 1280, 860, 'light'], ['dt', 390, 844, 'dark'], ['hep', 360, 700, 'light']]) {
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ colorScheme: scheme });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `cuộn ngang ở ${width}px`);
+  if (shots) await page.screenshot({ path: `${shots}/${name}-ma.png`, fullPage: true });
+  await page.click('nav a[href="#go"]');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `cuộn ngang (gõ thử) ở ${width}px`);
+  await page.fill('#pad', '');
+  await page.click('#tricks button >> nth=3');
+  assert.ok(await page.locator('#hints button').count());
   if (shots) await page.screenshot({ path: `${shots}/${name}.png`, fullPage: true });
+  await page.click('nav a[href="#bang-ma"]');
 }
 assert.deepEqual(errors, []);
 await browser.close();

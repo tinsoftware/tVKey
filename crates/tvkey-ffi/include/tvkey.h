@@ -48,6 +48,24 @@ uint32_t tvk_load_word(TvkEngine *e, const uint8_t *text, size_t len);
 uint32_t tvk_set_macro(TvkEngine *e, const uint8_t *key, size_t key_len, const uint8_t *text, size_t text_len);
 void tvk_clear_macros(TvkEngine *e);
 
+/* Công cụ văn bản. Kết quả nằm ở tvk_result() / tvk_result_len(). */
+enum TvkCharset {
+  TVK_CS_UNICODE = 0,
+  TVK_CS_DECOMPOSED = 1,
+  TVK_CS_TCVN3 = 2,    /* mỗi byte là một ký tự Windows-1252, như khi dán từ Word cũ */
+  TVK_CS_VNI = 3,
+  TVK_CS_VIQR = 4,
+  TVK_CS_MOJIBAKE = 5, /* chỉ làm nguồn: UTF-8 bị đọc nhầm thành Windows-1252 */
+  TVK_CS_PLAIN = 6     /* chỉ làm đích: bỏ dấu */
+};
+const uint8_t *tvk_result(TvkEngine *e);
+size_t tvk_result_len(TvkEngine *e);
+uint32_t tvk_detect_charset(const uint8_t *text, size_t len);
+uint32_t tvk_convert(TvkEngine *e, const uint8_t *text, size_t len, uint32_t from, uint32_t to);
+uint32_t tvk_rescue(TvkEngine *e, const uint8_t *text, size_t len);
+/* today = năm * 10000 + tháng * 100 + ngày. Trả về số gợi ý; mỗi dòng: số ký tự cần xoá TAB chữ chèn TAB ghi chú. */
+uint32_t tvk_suggest(TvkEngine *e, const uint8_t *before_caret, size_t len, uint32_t today);
+
 uint8_t *tvk_alloc(size_t len);
 void tvk_dealloc(uint8_t *p, size_t len);
 

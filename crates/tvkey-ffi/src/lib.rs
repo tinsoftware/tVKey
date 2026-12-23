@@ -7,6 +7,8 @@
 use std::slice;
 
 use tvkey_core::{Edit, Engine, Method, Options};
+use tvkey_tools::charset::{convert, detect, Charset};
+use tvkey_tools::lunar::Date;
 
 pub struct TvkEngine {
     engine: Engine,
@@ -164,6 +166,72 @@ pub unsafe extern "C" fn tvk_set_macro(
 pub extern "C" fn tvk_clear_macros(e: *mut TvkEngine) {
     if let Some(t) = get(e) {
         t.engine.clear_macros();
+    }
+}
+
+// -------------------------------------------------------------------- công cụ văn bản
+// Kết quả nằm ở tvk_result / tvk_result_len, dùng được tới lần gọi kế tiếp trên cùng máy gõ.
+
+#[no_mangle]
+pub extern "C" fn tvk_result(e: *mut TvkEngine) -> *const u8 {
+    get(e).map_or(std::ptr::null(), |t| t.text.as_ptr())
+}
+
+#[no_mangle]
+pub extern "C" fn tvk_result_len(e: *mut TvkEngine) -> usize {
+    get(e).map_or(0, |t| t.text.len())
+}
+
+/// Đoán bảng mã. Trả về mã `TvkCharset`.
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_detect_charset(p: *const u8, len: usize) -> u32 {
+    text(p, len).map_or(0, |s| detect(s) as u32)
+}
+
+/// Chuyển bảng mã. Trả về 1 nếu được, 0 nếu mã không hợp lệ.
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_convert(e: *mut TvkEngine, p: *const u8, len: usize, from: u32, to: u32) -> u32 {
+    match (get(e), text(p, len), Charset::from_id(from), Charset::from_id(to)) {
+        (Some(t), Some(s), Some(from), Some(to)) => {
+            t.text = convert(s, from, to);
+            1
+        }
+        _ => 0,
+    }
+}
+
+/// Cứu chữ quên bật bộ gõ, theo kiểu gõ đang chọn. Trả về 1 nếu có gì thay đổi.
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_rescue(e: *mut TvkEngine, p: *const u8, len: usize) -> u32 {
+    match (get(e), text(p, len)) {
+        (Some(t), Some(s)) => {
+            t.text = tvkey_tools::rescue(s, &t.engine.options);
+            u32::from(t.text != s)
+        }
+        _ => 0,
+    }
+}
+
+/// Gợi ý cho phần chữ trước con trỏ. `today` = năm * 10000 + tháng * 100 + ngày (giờ địa phương).
+/// Trả về số gợi ý; kết quả mỗi dòng: số ký tự cần xoá, TAB, chữ chèn, TAB, ghi chú.
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_suggest(e: *mut TvkEngine, p: *const u8, len: usize, today: u32) -> u32 {
+    let (y, m, d) = ((today / 10_000) as i32, (today / 100 % 100) as i32, (today % 100) as i32);
+    match (get(e), text(p, len), Date::new(d, m, y)) {
+        (Some(t), Some(s), Some(day)) => {
+            let list = tvkey_tools::suggest(s, day);
+            t.text = list.iter().map(|x| format!("{}\t{}\t{}\n", x.delete, x.insert, x.note)).collect();
+            list.len() as u32
+        }
+        _ => 0,
     }
 }
 

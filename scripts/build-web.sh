@@ -10,7 +10,7 @@ node - <<'JS'
 const fs = require('fs');
 const wasm = fs.readFileSync('dist/web/tvkey.wasm').toString('base64');
 const sdk = fs.readFileSync('web/playground/tvkey.js', 'utf8').replace(/^export /gm, '');
-const line = "import { TVKey } from './tvkey.js';";
+const line = "import { TVKey, CHARSET } from './tvkey.js';";
 const html = fs.readFileSync('web/playground/index.html', 'utf8');
 if (!html.includes(line)) throw new Error('không thấy dòng import trong index.html');
 fs.writeFileSync('dist/tvkey-playground.html', html.replace(line, () => `globalThis.TVKEY_WASM = "${wasm}";\n${sdk}`));

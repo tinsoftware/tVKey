@@ -13,3 +13,4 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 
 [dependencies]
 tvkey-core = { path = "../tvkey-core" }
+tvkey-tools = { path = "../tvkey-tools" }

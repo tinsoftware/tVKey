@@ -1,0 +1,11 @@
+[package]
+name = "tvkey-tools"
+description = "Công cụ văn bản của tVKey: chuyển bảng mã, cứu chữ, số tiền thành chữ, âm lịch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+tvkey-core = { path = "../tvkey-core" }

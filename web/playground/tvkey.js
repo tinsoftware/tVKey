@@ -4,6 +4,8 @@
 export const OPTION = { method: 0, modernTone: 1, spellCheck: 2, restoreInvalid: 3, freeMarking: 4, slangInitials: 5, decomposed: 6, macros: 7 };
 export const METHOD = { telex: 0, simpleTelex: 1, vni: 2, viqr: 3 };
 
+export const CHARSET = { unicode: 0, decomposed: 1, tcvn3: 2, vni: 3, viqr: 4, mojibake: 5, plain: 6 };
+
 const LETTER = /[\p{L}\p{M}]/u;
 
 export class TVKey {
@@ -77,6 +79,34 @@ export class TVKey {
     }
     this.reset();
     return out.join('');
+  }
+
+  result() {
+    return this.read(this.x.tvk_result(this.e), this.x.tvk_result_len(this.e));
+  }
+
+  detectCharset(text) {
+    return this.withText(text, (p, l) => this.x.tvk_detect_charset(p, l));
+  }
+
+  convert(text, from, to) {
+    return this.withText(text, (p, l) => (this.x.tvk_convert(this.e, p, l, from, to) ? this.result() : text));
+  }
+
+  // Cứu chữ quên bật bộ gõ: "tieengs vieetj" → "tiếng việt".
+  rescue(text) {
+    return this.withText(text, (p, l) => (this.x.tvk_rescue(this.e, p, l) ? this.result() : text));
+  }
+
+  // Gợi ý số tiền thành chữ, ngày âm lịch cho phần chữ trước con trỏ.
+  suggest(before, date = new Date()) {
+    const today = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+    const n = this.withText(before, (p, l) => this.x.tvk_suggest(this.e, p, l, today));
+    if (!n) return [];
+    return this.result().trimEnd().split('\n').map((line) => {
+      const [del, insert, note] = line.split('\t');
+      return { del: Number(del), insert, note: note ?? '' };
+    });
   }
 
   // Gắn bộ gõ vào ô nhập. Trả về hàm để tháo ra.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>tVKey gõ thử</title>
-<meta name="description" content="Gõ tiếng Việt Telex, VNI, VIQR ngay trên trình duyệt bằng lõi tVKey. Không cài đặt, không gửi phím gõ đi đâu.">
+<meta name="description" content="Gõ tiếng Việt Telex, VNI, VIQR và chuyển bảng mã TCVN3, VNI Windows, Unicode ngay trên trình duyệt. Không cài đặt, không gửi phím gõ đi đâu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600&display=swap">
 <style>
@@ -33,6 +33,7 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 24px}
 .ex button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--line);width:100%}
 .ex button:hover span{text-decoration:underline}.ex button:focus-visible{outline:3px solid var(--act)}
+.tall button{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 0;justify-content:flex-start}
 kbd{font-size:16px;color:var(--mute)}.ex span{font-weight:600;font-size:19px}
 label.o{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;cursor:pointer}
 label.o input{width:20px;height:20px;margin:2px 0;accent-color:#2563eb}label.o small{display:block;color:var(--mute);font-size:14px}
@@ -40,26 +41,43 @@ p{max-width:68ch;margin:0 0 12px}.mute{color:var(--mute)}
 #macros{min-height:170px}
 footer{padding:22px 0 34px;border-top:1px solid var(--line);color:var(--mute)}a{color:var(--act)}
 #err{background:#b91c1c;color:#fff;padding:10px 20px}
+.name{margin-right:0}nav{display:flex;gap:4px;margin-right:auto}nav a{font:600 16px "Chakra Petch","Exo 2",sans-serif;color:var(--ink);text-decoration:none;padding:9px 12px;min-height:44px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:var(--act);color:var(--act)}
+#hints{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;align-items:center;margin-top:10px;color:#fff}
+#hints button{border:0;background:var(--t);color:#0f172a;text-align:left;padding:7px 14px}#hints small{font:14px "Exo 2",sans-serif;display:block}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.cv textarea{min-height:270px;font-size:18px;border:0;resize:vertical}
+.cv .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:#fff}.cv .top label{font-weight:600}.cv select{flex:1 1 190px;max-width:100%}
+#cvnote{color:#fff;margin:14px 0 0;min-height:1.55em}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media(max-width:480px){header .in{gap:8px;padding-inline:14px}.name{font-size:21px}nav a{padding-inline:7px;font-size:15px}header button{padding:0 10px}}
 </style>
 </head>
 <body>
-<header><div class="in"><span class="name"><b>t</b>VKey</span><button id="lang" type="button">English</button></div></header>
+<header><div class="in"><span class="name"><b>t</b>VKey</span><nav><a href="#go" data-en="Type">Gõ thử</a><a href="#bang-ma" data-en="Convert">Bảng mã</a></nav><button id="lang" type="button">English</button></div></header>
 <div id="err" role="alert" hidden></div>
 <main>
+<div id="v-go">
 <div class="desk"><div class="in">
   <h1 data-en="Vietnamese typing. Try it here.">Gõ tiếng Việt. Thử ngay tại đây.</h1>
   <textarea id="pad" aria-label="Vùng gõ thử" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Tieengs Vieetj…"></textarea>
+  <div id="hints" aria-live="polite"></div>
   <div class="bar">
     <div class="seg" id="method" role="group" aria-label="Kiểu gõ">
       <button type="button" data-v="0">Telex</button><button type="button" data-v="2">VNI</button><button type="button" data-v="3">VIQR</button><button type="button" data-v="1">Simple Telex</button>
     </div>
     <button type="button" id="onoff"></button>
+    <button type="button" id="rescue" data-en="Rescue text">Cứu chữ</button>
     <button type="button" id="copy" data-en="Copy">Sao chép</button>
     <button type="button" id="clear" data-en="Clear">Xoá hết</button>
     <output id="count"></output>
   </div>
 </div></div>
 <section style="border:0"><div class="in">
+  <h2 data-en="Type a phrase, get the result">Gõ một cụm, ra luôn kết quả</h2>
+  <p class="mute" data-en="When a suggestion appears, press Tab or tap it. Keep typing to ignore it, Esc hides it.">Khi có gợi ý, nhấn Tab hoặc bấm vào nó để chèn. Không cần thì cứ gõ tiếp, Esc để ẩn.</p>
+  <div class="ex tall" id="tricks"></div>
+</div></section>
+<section><div class="in">
   <h2 data-en="Tap a line to watch it being typed">Bấm một dòng để xem gõ từng phím</h2>
   <div class="ex" id="examples"></div>
 </div></section>
@@ -69,11 +87,28 @@ footer{padding:22px 0 34px;border-top:1px solid var(--line);color:var(--mute)}a{
     <p class="mute" data-en="One per line, shortcut = text. Type the shortcut, then a space.">Mỗi dòng một mục, viết tắt = nội dung. Gõ chữ viết tắt rồi gõ dấu cách.</p>
     <textarea id="macros" aria-label="Danh sách gõ tắt" spellcheck="false" autocapitalize="off"></textarea></div>
 </div></section>
+</div>
+<div id="v-bang-ma" hidden>
+<div class="desk"><div class="in">
+  <h1 data-en="Convert legacy Vietnamese text">Chuyển bảng mã tiếng Việt</h1>
+  <div class="cv">
+    <div><div class="top"><label for="from" data-en="From">Từ</label><select id="from"></select><span class="file"><button type="button" tabindex="-1" data-en="Open .txt">Mở tệp .txt</button><input type="file" id="file" accept=".txt,text/plain" aria-label="Mở tệp .txt"></span></div>
+      <textarea id="src" spellcheck="false" aria-label="Văn bản nguồn"></textarea></div>
+    <div><div class="top"><label for="to" data-en="To">Sang</label><select id="to"></select><button type="button" id="cvcopy" data-en="Copy">Sao chép</button></div>
+      <textarea id="dst" readonly spellcheck="false" aria-label="Kết quả"></textarea></div>
+  </div>
+  <p id="cvnote" aria-live="polite"></p>
+</div></div>
+<section style="border:0"><div class="in">
+  <h2 data-en="Tap a sample to convert it">Bấm một mẫu để chuyển thử</h2>
+  <div class="ex tall" id="cvex"></div>
+</div></section>
+</div>
 </main>
 <footer><div class="in"><p data-en="Everything runs in this browser tab. What you type is not sent or saved; only options and shortcuts are remembered on this device.">Mọi thứ chạy ngay trong thẻ trình duyệt này. Chữ bạn gõ không được gửi đi hay lưu lại; chỉ tuỳ chọn và danh sách gõ tắt được nhớ trên máy này.</p>
 <p data-en="Turn off your other Vietnamese input method while testing.">Khi thử, hãy tắt bộ gõ tiếng Việt khác đang chạy trên máy.</p></div></footer>
 <script type="module">
-import { TVKey } from './tvkey.js';
+import { TVKey, CHARSET } from './tvkey.js';
 {
 const $ = (id) => document.getElementById(id);
 const pad = $('pad');
@@ -97,7 +132,19 @@ try { cfg = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('tvkey') ?? '{}') 
 const save = () => { try { localStorage.setItem('tvkey', JSON.stringify(cfg)); } catch {} };
 const T = (vi, en) => (cfg.lang === 'en' ? en : vi);
 
-let live, demo, playing = 0;
+const TRICKS = ['1250000', 'cọc 500k', 'giá 1,5 triệu', 'rằm tháng giêng 2027', 'mùng 10 tháng 3', '23 tháng chạp', 'tết 2028', 'hôm nay âm'];
+const SETS = [
+  [CHARSET.unicode, 'Unicode dựng sẵn', 'Unicode precomposed'],
+  [CHARSET.decomposed, 'Unicode tổ hợp', 'Unicode decomposed'],
+  [CHARSET.tcvn3, 'TCVN3 (ABC) – phông .VnTime', 'TCVN3 (ABC) – .VnTime fonts'],
+  [CHARSET.vni, 'VNI Windows – phông VNI-Times', 'VNI Windows – VNI-Times fonts'],
+  [CHARSET.viqr, 'VIQR', 'VIQR'],
+  [CHARSET.mojibake, 'UTF-8 bị lỗi hiển thị (Tiáº¿ng)', 'Broken UTF-8 (Tiáº¿ng)'],
+  [CHARSET.plain, 'Không dấu', 'No diacritics'],
+];
+const SAMPLES = ['Céng hoµ x· héi chñ nghÜa ViÖt Nam', 'Ñoäc laäp - Töï do - Haïnh phuùc', 'Tiáº¿ng Viá»‡t', "Vie^.t Nam que^ hu+o+ng to^i"];
+
+let live, demo, playing = 0, hidden = '';
 const parseMacros = () => cfg.macros.split('\n').filter((l) => l.includes('=')).map((l) => {
   const i = l.indexOf('=');
   return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
@@ -125,13 +172,91 @@ const render = () => {
     return l;
   }));
   $('examples').replaceChildren(...EXAMPLES[cfg.method].map((keys) => {
-    const b = document.createElement('button'), k = document.createElement('kbd'), s = document.createElement('span');
-    b.type = 'button'; k.textContent = keys; s.textContent = demo.type(keys + ' ').trim(); b.append(k, s);
-    b.onclick = () => play(keys);
-    return b;
+    return row(keys, demo.type(keys + ' ').trim(), () => play(keys));
   }));
+  $('tricks').replaceChildren(...TRICKS.map((t) => {
+    const r = demo.suggest(t).at(-1);
+    return row(t, r?.insert ?? '', () => {
+      playing++;
+      const end = pad.value.length;
+      put(end, end, (end && !/\s$/.test(pad.value) ? ' ' : '') + t);
+      showHints(); pad.scrollIntoView({ block: 'center' });
+    });
+  }));
+  renderSets();
   count();
 };
+// ---- gợi ý "gõ ra kết quả"
+let hints = [];
+const showHints = () => {
+  const at = pad.selectionStart;
+  const line = pad.selectionEnd === at ? pad.value.slice(pad.value.lastIndexOf('\n', at - 1) + 1, at) : '';
+  // Đang tắt tiếng Việt mà gõ kiểu Telex thì không gợi ý lung tung: chỉ nút Cứu chữ.
+  hints = line && line !== hidden ? live.suggest(line) : [];
+  $('hints').replaceChildren(...hints.map((h, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = h.insert;
+    if (h.note) { const n = document.createElement('small'); n.textContent = h.note; b.append(n); }
+    if (!i) b.title = 'Tab';
+    b.onpointerdown = (e) => e.preventDefault(); // giữ con trỏ trong vùng gõ
+    b.onclick = () => take(h);
+    return b;
+  }));
+};
+const put = (from, to, text) => {
+  pad.focus(); pad.setSelectionRange(from, to);
+  live.enabled = false; // chữ chèn vào là kết quả, không phải phím gõ
+  if (!document.execCommand('insertText', false, text)) pad.setRangeText(text, from, to, 'end');
+  live.enabled = cfgOn; live.reset(); count();
+};
+let cfgOn = true;
+const take = (h) => { const at = pad.selectionStart; put(at - h.del, at, h.insert); showHints(); };
+
+// Cứu chữ: vùng đang chọn, không chọn thì dòng có con trỏ.
+const rescue = () => {
+  let a = pad.selectionStart, b = pad.selectionEnd;
+  if (a === b) {
+    a = pad.value.lastIndexOf('\n', a - 1) + 1;
+    b = pad.value.indexOf('\n', b); if (b < 0) b = pad.value.length;
+  }
+  const old = pad.value.slice(a, b), now = live.rescue(old);
+  if (now !== old) put(a, b, now);
+  return now !== old;
+};
+const toggle = () => { cfgOn = live.enabled = !live.enabled; live.reset(); render(); pad.focus(); };
+
+// ---- chuyển bảng mã
+const setName = (id) => { const s = SETS.find((x) => x[0] === id); return T(s[1], s[2]); };
+const convert = () => {
+  const src = $('src').value, pick = $('from').value, to = +$('to').value;
+  const from = pick === 'auto' ? demo.detectCharset(src) : +pick;
+  $('dst').value = src ? demo.convert(src, from, to) : '';
+  let note = !src ? T('Dán văn bản vào ô bên trái.', 'Paste text into the first box.') : pick === 'auto' ? T('Nhận ra: ', 'Detected: ') + setName(from) + '.' : '';
+  if (src && to === CHARSET.tcvn3 && /[\p{Lu}]/u.test(src) && demo.convert($('dst').value, to, 0) !== demo.convert(src, from, 0)) {
+    note += T(' TCVN3 không lưu được chữ hoa có dấu thanh; muốn hiện hoa hãy dùng phông .VnTimeH.', ' TCVN3 cannot store toned capitals; use a .VnTimeH font to show them.');
+  }
+  $('cvnote').textContent = note;
+};
+const renderSets = () => {
+  const fill = (el, list) => { const v = el.value; el.replaceChildren(...list.map(([id, t]) => new Option(t, id))); if (v) el.value = v; };
+  const all = SETS.map(([id, vi, en]) => [id, T(vi, en)]);
+  fill($('from'), [['auto', T('Tự nhận biết', 'Detect automatically')], ...all.filter(([id]) => id !== CHARSET.plain)]);
+  fill($('to'), all.filter(([id]) => id !== CHARSET.mojibake));
+  $('cvex').replaceChildren(...SAMPLES.map((t) => row(t, demo.convert(t, demo.detectCharset(t), 0), () => { $('src').value = t; $('from').value = 'auto'; $('to').value = '0'; convert(); })));
+  convert();
+};
+const row = (left, right, run) => {
+  const b = document.createElement('button'), k = document.createElement('kbd'), s = document.createElement('span');
+  b.type = 'button'; k.textContent = left; s.textContent = right; b.append(k, s); b.onclick = run;
+  return b;
+};
+const route = () => {
+  const cv = location.hash === '#bang-ma';
+  $('v-go').hidden = cv; $('v-bang-ma').hidden = !cv;
+  for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', false);
+  document.querySelector(`nav a[href="${cv ? '#bang-ma' : '#go'}"]`).setAttribute('aria-current', 'page');
+};
+
 const apply = () => {
   for (const tv of [live, demo]) {
     tv.set('method', cfg.method);
@@ -169,7 +294,30 @@ try {
   $('macros').value = cfg.macros;
   $('macros').oninput = () => { cfg.macros = $('macros').value; apply(); };
   $('method').onclick = (e) => { const b = e.target.closest('button'); if (b) { cfg.method = +b.dataset.v; apply(); pad.focus(); } };
-  $('onoff').onclick = () => { live.enabled = !live.enabled; live.reset(); render(); pad.focus(); };
+  $('onoff').onclick = toggle;
+  $('rescue').onclick = () => {
+    if (!rescue()) { $('rescue').textContent = T('Không có gì để cứu', 'Nothing to rescue'); setTimeout(render, 1500); }
+  };
+  pad.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && hints.length && !e.shiftKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); take(hints[0]); }
+    else if (e.key === 'Escape' && hints.length) { const at = pad.selectionStart; hidden = pad.value.slice(pad.value.lastIndexOf('\n', at - 1) + 1, at); showHints(); }
+  });
+  for (const ev of ['input', 'click', 'keyup']) pad.addEventListener(ev, showHints);
+  pad.addEventListener('input', () => { hidden = ''; }, true);
+  for (const id of ['src', 'from', 'to']) $(id).addEventListener('input', convert);
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; if (!f) return;
+    const buf = await f.arrayBuffer();
+    let text;
+    // Tệp cũ không phải UTF-8: đọc từng byte như Windows-1252 rồi để bộ chuyển mã xử lý.
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { text = new TextDecoder('windows-1252').decode(buf); }
+    $('src').value = text; $('from').value = 'auto'; $('file').value = ''; convert();
+  };
+  $('cvcopy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('dst').value); $('cvcopy').textContent = T('Đã sao chép', 'Copied'); } catch { $('dst').select(); $('cvcopy').textContent = T('Nhấn Ctrl+C', 'Press Ctrl+C'); }
+    setTimeout(render, 1500);
+  };
+  addEventListener('hashchange', route); route();
   $('lang').onclick = () => { cfg.lang = T('en', 'vi'); save(); render(); };
   $('clear').onclick = () => { playing++; pad.value = ''; live.reset(); count(); pad.focus(); };
   $('copy').onclick = async () => {
