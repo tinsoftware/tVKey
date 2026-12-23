@@ -1,0 +1,3 @@
+# tvkey.dll không được đòi VCRUNTIME140.dll: Windows mới cài chưa có.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

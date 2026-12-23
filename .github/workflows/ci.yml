@@ -61,6 +61,7 @@ jobs:
           New-Item -ItemType Directory -Force pkg | Out-Null
           Copy-Item desktop/bin/tVKey.exe, target/release/tvkey.dll, docs/huong-dan-windows.md, LICENSE*, desktop/assets/fonts/OFL-*.txt pkg/ -ErrorAction SilentlyContinue
           Get-ChildItem pkg | Format-Table Name, Length
+          if ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$PWD/pkg/tvkey.dll")) -match '(?i)vcruntime\d+\.dll') { throw 'tvkey.dll đòi VCRUNTIME – máy mới cài Windows sẽ không mở được' }
       - uses: actions/upload-artifact@v4
         with: { name: tVKey-win64, path: pkg }
       - name: Gõ thật trên Windows
