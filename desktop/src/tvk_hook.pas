@@ -141,6 +141,7 @@ function QueryImageName(p: THandle; fl: DWORD; buf: PWideChar; var n: DWORD): BO
   external 'kernel32.dll' name 'QueryFullProcessImageNameW';
 function WinEventHook(a, b: DWORD; m: HMODULE; f: Pointer; pid, tid, fl: DWORD): THandle; stdcall;
   external 'user32.dll' name 'SetWinEventHook';
+function GetAncestor(h: HWND; fl: UINT): HWND; stdcall; external 'user32.dll';
 function AllowSetForegroundWindow(pid: DWORD): BOOL; stdcall; external 'user32.dll';
 function WinEventUnhook(h: THandle): BOOL; stdcall; external 'user32.dll' name 'UnhookWinEvent';
 
@@ -679,6 +680,17 @@ begin
     T.CheckFocus;
 end;
 
+{ Ứng dụng tự chuyển ô nhập rồi có khi quay lại ngay, không qua phím hay chuột. Chỉ tính ô nằm trong chính cửa sổ đang gõ:
+  danh sách gợi ý của trình duyệt là cửa sổ riêng, không được làm đứt từ đang gõ. }
+procedure FocusProc(h: THandle; ev: DWORD; wnd: HWND; obj, child: LongInt; tid, tm: DWORD); stdcall;
+begin
+  if (T <> nil) and (obj = -4 {OBJID_CLIENT}) and (wnd <> T.FFocus) and (GetAncestor(wnd, 2 {GA_ROOT}) = T.FFg) then
+  begin
+    T.Forget;
+    T.FFocus := 0;
+  end;
+end;
+
 { đặt lại móc: Windows lặng lẽ gỡ móc nếu máy từng bị treo quá lâu }
 procedure THookThread.Hook;
 var
@@ -698,7 +710,7 @@ procedure THookThread.Execute;
 var
   m: TMsg;
   wnd: HWND;
-  ev: THandle;
+  ev, ef: THandle;
 begin
   PeekMessageW(m, 0, 0, 0, PM_NOREMOVE);
   FCore := TCore.Create;
@@ -707,6 +719,7 @@ begin
   GOk := FKb <> 0;
   wnd := CreateWindowExW(0, 'STATIC', WND_TITLE, 0, 0, 0, 0, 0, 0, 0, HInstance, nil);
   ev := WinEventHook(3, 3, 0, @FgProc, 0, 0, 0);     // EVENT_SYSTEM_FOREGROUND
+  ef := WinEventHook($8005, $8005, 0, @FocusProc, 0, 0, 0);     // EVENT_OBJECT_FOCUS
   SetTimer(0, 0, 60000, nil);
   RTLEventSetEvent(GReady);
   while GetMessageW(m, 0, 0, 0) do
@@ -723,6 +736,8 @@ begin
     end;
   if ev <> 0 then
     WinEventUnhook(ev);
+  if ef <> 0 then
+    WinEventUnhook(ef);
   UnhookWindowsHookEx(FKb);
   UnhookWindowsHookEx(FMs);
   DestroyWindow(wnd);
