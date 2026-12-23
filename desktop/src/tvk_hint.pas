@@ -13,7 +13,7 @@ type
   private
     FHints: THints;
     FRects: array of TRect;
-    FHover: Integer;
+    FHover, FW, FH: Integer;
     FShown: Boolean;
     procedure Layout(out W, H: Integer);
   protected
@@ -169,6 +169,8 @@ begin
   end;
   HandleNeeded;
   Layout(w, ht);
+  FW := w;                       // LCL chưa biết cỡ mới khi cửa sổ được đổi thẳng qua Windows
+  FH := ht;
   c := CaretRect;
   wa := Screen.MonitorFromPoint(c.TopLeft).WorkareaRect;
   x := EnsureRange(c.Left, wa.Left, Max(wa.Left, wa.Right - w));
@@ -205,7 +207,7 @@ var
   i, y, w: Integer;
   r: TRect;
 begin
-  r := ClientRect;
+  r := Types.Rect(0, 0, FW, FH);
   Canvas.Brush.Color := clWhite;
   Canvas.Pen.Color := HexToColor('#94A3B8');
   Canvas.Rectangle(r);

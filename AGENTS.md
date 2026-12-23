@@ -9,6 +9,10 @@ Dành cho người và AI (Codex, Claude Code…). Trả lời, chú thích mã,
 | Kiểm thử lõi | `cargo test` |
 | Kiểm mã | `cargo fmt --check` và `cargo clippy --all-targets -- -D warnings` |
 | Dựng web | `bash scripts/build-web.sh` |
+| Dựng bản Windows | `cargo build --release -p tvkey-ffi` rồi `lazbuild desktop/tvkey.lpi` (chép `tvkey.dll` cạnh exe) |
+| Gõ thật trên Windows | `pwsh tests/windows.ps1 <thư mục có tVKey.exe> <thư mục ảnh>` – CI chạy ở job `windows-app` |
+| Chuỗi giao diện máy tính | `python3 desktop/scripts/i18n.py`, dịch `desktop/lang/en.po`, rồi `--check` |
+| Biểu tượng, logo | `bash desktop/scripts/build-assets.sh` |
 | Gõ thật bằng Chromium | `node tests/web.mjs` (dựng web trước; cần Playwright) |
 
 ## Cấu trúc
@@ -18,6 +22,7 @@ Dành cho người và AI (Codex, Claude Code…). Trả lời, chú thích mã,
 | `crates/tvkey-core` | Lõi. `chars` ghép / tách chữ · `syllable` âm tiết, vị trí dấu · `method` bảng phím · `engine` máy gõ |
 | `crates/tvkey-tools` | Công cụ văn bản: `charset` bảng mã · `money` số tiền · `lunar` âm lịch · `rescue` cứu chữ · `suggest` gợi ý |
 | `crates/tvkey-ffi` | C ABI + WebAssembly, `include/tvkey.h` |
+| `desktop` | Bản Windows (Lazarus, tGKIT). `tvk_hook` móc phím, luồng riêng · `tvk_hint` cửa sổ gợi ý · `tvk_main` cài đặt, khay · `tvk_conf` JSON |
 | `web/playground` | Bản web; `tvkey.js` là phần gắn vào ô nhập, sẽ thành Web SDK |
 | `tests/ffi`, `tests/web.mjs` | Gọi lõi từ C, Pascal; gõ thật trên trình duyệt |
 
