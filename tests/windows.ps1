@@ -1,0 +1,136 @@
+# Gõ thật trên Windows: tVKey.exe chạy riêng, phím được gửi như bàn phím thật, đọc lại chữ trong ô nhập và trong Edge.
+# Dùng: pwsh tests/windows.ps1 <thư mục chứa tVKey.exe> <thư mục ảnh>
+param([string]$Bin, [string]$Shots)
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type @'
+using System; using System.Text; using System.Runtime.InteropServices;
+public static class K {
+  [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte sc, uint f, UIntPtr x);
+  [DllImport("user32.dll")] static extern uint MapVirtualKey(uint c, uint t);
+  [DllImport("user32.dll")] static extern short VkKeyScan(char c);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  public static void Down(byte vk) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), 0, UIntPtr.Zero); }
+  public static void Up(byte vk) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), 2, UIntPtr.Zero); }
+  public static int Scan(char c) { return VkKeyScan(c); }
+  public static string Title() { var s = new StringBuilder(1024); GetWindowText(GetForegroundWindow(), s, 1024); return s.ToString(); }
+}
+'@
+New-Item -ItemType Directory -Force $Shots | Out-Null
+$env:TVK_DATA = Join-Path ([IO.Path]::GetTempPath()) "tvk-$PID"
+New-Item -ItemType Directory -Force $env:TVK_DATA | Out-Null
+$exe = Join-Path $Bin 'tVKey.exe'
+$script:bad = 0
+
+function Wait([int]$ms) { $t = [Environment]::TickCount + $ms; do { [Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 3 } while ([Environment]::TickCount -lt $t) }
+function Tap([int]$vk) { [K]::Down($vk); [K]::Up($vk); Wait 12 }
+function Combo([int[]]$vks) { foreach ($v in $vks) { [K]::Down($v) }; Wait 20; [array]::Reverse($vks); foreach ($v in $vks) { [K]::Up($v) }; Wait 60 }
+function Type([string]$s) {
+  foreach ($c in $s.ToCharArray()) {
+    if ($c -eq '<') { Tap 8; continue }          # < = xoá lùi
+    if ($c -eq '|') { Tap 9; continue }          # | = Tab
+    $r = [K]::Scan($c); $sh = $r -band 0x100
+    if ($sh) { [K]::Down(0x10) }
+    Tap ($r -band 0xFF)
+    if ($sh) { [K]::Up(0x10) }
+  }
+  Wait 80
+}
+function Same($got, $want, $name) {
+  if ($got -ceq $want) { Write-Host "đạt  $name" }
+  else { Write-Host "::error::$name — được '$got', cần '$want'"; $script:bad++ }
+}
+function Shot($name) {
+  $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $m = New-Object Drawing.Bitmap $b.Width, $b.Height
+  $g = [Drawing.Graphics]::FromImage($m); $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+  $m.Save((Join-Path $Shots "$name.png")); $g.Dispose(); $m.Dispose()
+}
+function Start-Key($conf, $page = '') {
+  $conf | ConvertTo-Json | Out-File -Encoding utf8NoBOM (Join-Path $env:TVK_DATA 'tvkey.json')
+  $env:TVK_PAGE = $page
+  $a = if ($page -eq '') { '--tray' } else { '--show' }
+  $script:p = Start-Process $exe -ArgumentList $a -PassThru
+  Wait 2500
+  if ($script:p.HasExited) { throw "tVKey thoát ngay (mã $($script:p.ExitCode))" }
+}
+function Stop-Key { Stop-Process -Id $script:p.Id -Force; $script:p.WaitForExit(); Wait 200 }
+
+# ảnh giao diện
+foreach ($i in 0..3) { Start-Key @{ lang = 'vi' } "$i"; Shot "cai-dat-$i"; Stop-Key }
+
+$f = New-Object Windows.Forms.Form -Property @{ Text = 'tVKey thử'; Width = 700; Height = 420; TopMost = $true; StartPosition = 'CenterScreen' }
+$t = New-Object Windows.Forms.TextBox -Property @{ Multiline = $true; AcceptsTab = $true; Dock = 'Top'; Height = 200; Font = (New-Object Drawing.Font 'Segoe UI', 16) }
+$pw = New-Object Windows.Forms.TextBox -Property @{ UseSystemPasswordChar = $true; Dock = 'Bottom' }
+$f.Controls.Add($t); $f.Controls.Add($pw); $f.Show(); $f.Activate(); [void][K]::SetForegroundWindow($f.Handle); Wait 500
+function Fresh { [void][K]::SetForegroundWindow($f.Handle); [void]$pw.Focus(); Wait 40; $t.Text = ''; [void]$t.Focus(); Wait 80 }
+function Case($keys, $want, $name) { Fresh; Type $keys; Same $t.Text $want $name }
+
+Start-Key @{ method = 0; macros = "vn = Việt Nam`n" }
+Fresh
+Case 'Tieengs Vieetj raats giauf ddepj' 'Tiếng Việt rất giàu đẹp' 'Telex'
+Case 'nguowif dduwowngf thuowr' 'người đường thuở' 'Telex: ươ, uở'
+Case 'windows test tesst' 'windows tét test' 'từ tiếng Anh, huỷ dấu'
+Case 'DDAATS NUWOWCS' 'ĐẤT NƯỚC' 'chữ hoa giữ Shift'
+Tap 0x14; Type ' '; Case 'vieetj' 'VIỆT' 'Caps Lock'; Tap 0x14
+Case 'vieetj<<ets' 'viết' 'xoá lùi rồi gõ tiếp'
+Case 'vn ' 'Việt Nam ' 'gõ tắt'
+Case 'cocj 500k' 'cọc 500k' 'chưa nhấn Tab thì không đổi'; Shot 'goi-y'
+Tap 9; Wait 200; Same $t.Text 'cọc 500.000 đồng (Năm trăm nghìn đồng)' 'Tab chèn số tiền'
+Case 'rawmf thangs gieeng 2027|' 'Thứ Bảy, 20/02/2027' 'Tab chèn ngày âm lịch'
+Case 'abc|x' "abc`tx" 'không có gợi ý thì Tab vẫn là Tab'
+Case 'tieengs' 'tiếng' 'trước Enter'; Tap 13; Type 'vieetj'; Same $t.Text "tiếng`r`nviệt" 'Enter giữ đúng thứ tự'
+Case 'tieng' 'tieng' 'trước mũi tên'; Tap 0x25; Type 's'; Same $t.Text 'tiensg' 'di chuyển con trỏ thì bắt đầu từ mới'
+Fresh; [void]$pw.Focus(); $pw.Text = ''; Wait 60; Type 'aas'; Same $pw.Text 'aas' 'ô mật khẩu: phím đi thẳng'
+
+Fresh; Combo 0x11, 0x10; Type 'mai minhf hopj'; Same $t.Text 'mai minhf hopj' 'Ctrl+Shift tắt tiếng Việt'
+Combo 0x11, 0x12, 0x5A; Wait 400; Same $t.Text 'mai mình họp' 'cứu dòng vừa gõ'
+Type ' nhes'; Same $t.Text 'mai mình họp nhé' 'cứu chữ xong thì bật tiếng Việt'
+Fresh; [Windows.Forms.Clipboard]::SetText('giữ nguyên'); $t.Text = 'chuwx cux ddaays'; Combo 0x11, 0x41
+Combo 0x11, 0x12, 0x5A; Wait 1500
+Same $t.Text 'chữ cũ đấy' 'cứu vùng đang chọn'
+Same ([Windows.Forms.Clipboard]::GetText()) 'giữ nguyên' 'trả lại clipboard'
+Fresh; $t.Text = ''; Type 'Hoom nay troiwf ddepj quas, chungs ta ddi chowi nhes. '; Type 'Hoom nay troiwf ddepj quas, chungs ta ddi chowi nhes.'
+Same $t.Text 'Hôm nay trời đẹp quá, chúng ta đi chơi nhé. Hôm nay trời đẹp quá, chúng ta đi chơi nhé.' 'câu dài'
+# gõ dồn: không chờ giữa các phím
+Fresh; foreach ($c in 'tieengs vieetj nhanh nhuw gios'.ToCharArray()) { $v = [K]::Scan($c) -band 0xFF; [K]::Down($v); [K]::Up($v) }
+Wait 800; Same $t.Text 'tiếng việt nhanh như gió' 'gõ dồn không mất phím, không đảo thứ tự'
+Stop-Key
+
+Start-Key @{ method = 2; hotToggle = 1 }
+Case 'Tie6ng1 Vie6t5 d9u7o7ng2' 'Tiếng Việt đường' 'VNI'
+Fresh; Type 'a'; Tap 0x61; Same $t.Text 'a1' 'VNI: bàn phím số vẫn là số'
+Fresh; Combo 0x12, 0x5A; Type 'a1'; Same $t.Text 'a1' 'Alt+Z tắt'; Combo 0x12, 0x5A; Fresh; Type 'a1'; Same $t.Text 'á' 'Alt+Z bật lại'
+Stop-Key
+Start-Key @{ exclude = 'abc.exe, pwsh.exe' }
+Case 'aas' 'aas' 'ứng dụng bị loại trừ'
+Stop-Key
+
+# trình duyệt thật
+$edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($edge) {
+  $f.TopMost = $false
+  $html = Join-Path $env:TVK_DATA 'thu.html'
+  '<!doctype html><meta charset=utf-8><title>trong</title><textarea autofocus style="font-size:24px;width:90%;height:200px" oninput="document.title=this.value"></textarea>' | Out-File -Encoding utf8NoBOM $html
+  Start-Key @{ method = 0 }
+  Start-Process $edge -ArgumentList '--no-first-run', '--no-default-browser-check', '--disable-sync', "--user-data-dir=`"$env:TVK_DATA\edge`"", '--new-window', "`"file:///$($html.Replace('\','/'))`""
+  Wait 9000; Shot 'edge-0'
+  if ([K]::Title() -notlike 'trong*') { Write-Host "::error::Edge không mở được trang thử: '$([K]::Title())'"; $script:bad++ }
+  else {
+    Type 'Tieengs Vieetj trong Edge ddaays'; Wait 400
+    Same ([K]::Title() -replace ' [-–] .*$', '') 'Tiếng Việt trong Edge đấy' 'ô nhập trong Edge'
+    Type ' 500k'; Wait 400; Shot 'edge-1'
+    # thanh địa chỉ có tự điền: gõ địa chỉ vừa vào rồi thử dấu
+    Combo 0x11, 0x4C; Type 'tieengs vieetj'; Wait 400; Combo 0x11, 0x41; Combo 0x11, 0x43; Wait 300
+    Same ([Windows.Forms.Clipboard]::GetText()) 'tiếng việt' 'thanh địa chỉ Edge'
+    Shot 'edge-2'
+  }
+  Stop-Key
+  Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force
+}
+$f.Close()
+if ($script:bad) { Write-Host "$($script:bad) mục chưa đạt"; exit 1 }
+Write-Host 'Windows: đạt'

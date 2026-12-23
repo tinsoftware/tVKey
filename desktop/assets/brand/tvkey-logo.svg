@@ -1,0 +1,28 @@
+<!-- tVKey – logo tạm: khung lục giác + nét chữ t của bộ tKit, phím bấm có chữ V. Chờ bản thiết kế chính thức. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850.4 850.4" xml:space="preserve" width="850.4" height="850.4">
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="237.643" y1="750.0236" x2="612.7805" y2="100.2874" gradientTransform="matrix(1 0 0 -1 0 850.39)">
+	<stop offset="0" stop-color="#FFFB59" />
+	<stop offset="5.000000e-02" stop-color="#EFF16A" />
+	<stop offset="0.21" stop-color="#C6D697" />
+	<stop offset="0.38" stop-color="#A3C0BD" />
+	<stop offset="0.54" stop-color="#88AFDA" />
+	<stop offset="0.69" stop-color="#75A3EE" />
+	<stop offset="0.85" stop-color="#6A9BFB" />
+	<stop offset="1" stop-color="#6699FF" />
+</linearGradient>
+<path d="M748.3,178.7L477.1,22.1c-32.2-18.5-71.7-18.5-103.9,0L102.1,178.7c-32.1,18.6-51.9,52.9-51.9,90v313.1  c0,37.1,19.8,71.4,51.9,90l271.2,156.5c32.2,18.5,71.7,18.5,103.9,0l271.2-156.5c32.1-18.6,51.9-52.9,51.9-90V268.6  C800.2,231.5,780.4,197.3,748.3,178.7z M734.2,581.8c0,13.5-7.2,26-18.9,32.8L444.1,771.1c-11.7,6.7-26.1,6.7-37.9,0L208.4,656.9  h-0.9l0.1-0.4L135,614.6c-11.7-6.8-18.9-19.3-18.9-32.8V268.6c0-13.5,7.2-26,18.9-32.8L406.3,79.3c11.7-6.7,26.1-6.7,37.9,0  l195.8,113l0.2-0.1l-0.1,0.2l75.2,43.4c11.7,6.8,18.9,19.3,18.9,32.8L734.2,581.8z" fill="url(#SVGID_1_)" />
+<polygon points="207.6,656.9 208.4,656.9 207.7,656.5 " />
+<polygon points="640.1,192.2 639.9,192.3 640.1,192.4 " />
+<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="377.4124" y1="506.5485" x2="536.5637" y2="230.8799" gradientTransform="matrix(1 0 0 -1 0 850.39)">
+	<stop offset="0" stop-color="#FFFB59" />
+	<stop offset="5.000000e-02" stop-color="#EFF16A" />
+	<stop offset="0.21" stop-color="#C6D697" />
+	<stop offset="0.38" stop-color="#A3C0BD" />
+	<stop offset="0.54" stop-color="#88AFDA" />
+	<stop offset="0.69" stop-color="#75A3EE" />
+	<stop offset="0.85" stop-color="#6A9BFB" />
+	<stop offset="1" stop-color="#6699FF" />
+</linearGradient>
+<path d="M587.1,339.8l53-147.4l-0.2-0.1L483.2,283c9.9,23.5,15,48.8,15,74.3c0,105.6-85.6,191.1-191.1,191.1  c-19.4,0-38.7-2.9-57.2-8.7l-42.1,116.8l0.7,0.4h263.3l72-199.6H599l114.2-117.4H587.1V339.8z" fill="url(#SVGID_2_)" />
+<path fill="#FF6666" fill-rule="evenodd" d="M115.9,357.3a191.1,191.1 0 1,0 382.2,0a191.1,191.1 0 1,0 -382.2,0zM235,247h144a38,38 0 0,1 38,38v144a38,38 0 0,1 -38,38h-144a38,38 0 0,1 -38,-38v-144a38,38 0 0,1 38,-38zM245,263h124a26,26 0 0,1 26,26v124a26,26 0 0,1 -26,26h-124a26,26 0 0,1 -26,-26v-124a26,26 0 0,1 26,-26zM249,293h34l24,79l24,-79h34l-42,118h-32z"/>
+</svg>

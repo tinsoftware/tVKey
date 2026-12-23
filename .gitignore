@@ -4,3 +4,9 @@ lib/
 *.o
 *.ppu
 .DS_Store
+desktop/bin/
+desktop/assets/gen/
+__pycache__/
+*.lps
+*.res.tmp
+desktop/tvkey.res

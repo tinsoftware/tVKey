@@ -38,6 +38,37 @@ jobs:
           ./target/release/smoke
           ls -l target/release/*tvkey.*
 
+  windows-app:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release -p tvkey-ffi
+      - run: python desktop/scripts/i18n.py --check
+      - uses: gcarreno/setup-lazarus@v3
+        with:
+          lazarus-version: stable
+          with-cache: true
+      - name: Dựng tVKey.exe
+        run: |
+          lazbuild --build-all desktop/tvkey.lpi *> build.log
+          if (($LASTEXITCODE -ne 0) -or -not (Test-Path desktop/bin/tVKey.exe)) {
+            Select-String -Path build.log -Pattern 'Error:|Fatal:' | Select-Object -First 30 | ForEach-Object { Write-Output "::error::$($_.Line)" }
+            throw 'lazbuild lỗi'
+          }
+          New-Item -ItemType Directory -Force pkg | Out-Null
+          Copy-Item desktop/bin/tVKey.exe, target/release/tvkey.dll, docs/huong-dan-windows.md, LICENSE*, desktop/assets/fonts/OFL-*.txt pkg/ -ErrorAction SilentlyContinue
+          Get-ChildItem pkg | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        with: { name: tVKey-win64, path: pkg }
+      - name: Gõ thật trên Windows
+        run: ./tests/windows.ps1 pkg shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: anh-windows, path: shots }
+
   web:
     runs-on: ubuntu-24.04
     steps:

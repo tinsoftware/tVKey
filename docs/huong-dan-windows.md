@@ -1,0 +1,26 @@
+# tVKey cho Windows – hướng dẫn nhanh
+
+Bản thử nghiệm, Windows 10 / 11 64-bit.
+
+## Mở lên là dùng
+1. Giải nén cả thư mục, để `tVKey.exe` và `tvkey.dll` cạnh nhau.
+2. Thoát UniKey, EVKey hoặc bộ gõ khác đang chạy.
+3. Mở `tVKey.exe`. Biểu tượng ở khay: **V** đỏ là đang gõ tiếng Việt, **E** là đang tắt.
+
+Bản này chưa ký số nên Windows SmartScreen có thể cảnh báo khi mở lần đầu.
+
+## Phím tắt
+| Phím | Việc |
+|---|---|
+| `Ctrl + Shift` | Bật / tắt tiếng Việt (đổi được sang `Alt + Z`) |
+| `Ctrl + Alt + Z` | Cứu chữ: sửa dòng vừa gõ khi quên bật, hoặc vùng đang bôi đen |
+| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch); `Esc` để ẩn |
+
+Bấm biểu tượng ở khay cũng bật / tắt; chuột phải để chọn kiểu gõ, chuyển bảng mã, mở cài đặt, thoát.
+
+## Cần biết
+- Không gõ được vào cửa sổ chạy quyền quản trị, trừ khi tVKey cũng chạy quyền đó.
+- Ô mật khẩu chuẩn của Windows: phím đi thẳng. Ô mật khẩu trong trình duyệt không nhận ra được, hãy tắt tiếng Việt khi gõ.
+- Cứu chữ ở vùng bôi đen dùng clipboard rồi trả lại phần chữ cũ; định dạng (đậm, màu…) của clipboard cũ không giữ được.
+- Cài đặt nằm ở `tvkey.json` cạnh chương trình; chỗ đó không ghi được thì ở `%APPDATA%\tinsoftware\tVKey`.
+- Gỡ: thoát tVKey, tắt *Khởi động cùng Windows* nếu đã bật, rồi xoá thư mục.
