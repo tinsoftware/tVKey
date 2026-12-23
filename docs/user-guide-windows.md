@@ -1,0 +1,26 @@
+# tVKey for Windows – quick guide
+
+Early version, Windows 10 / 11 64-bit.
+
+## Getting started
+1. Extract the whole folder and keep `tVKey.exe` and `tvkey.dll` side by side.
+2. Quit UniKey, EVKey or any other Vietnamese input method.
+3. Open `tVKey.exe`. Tray icon: red **V** means Vietnamese is on, **E** means it is off.
+
+This version is not code-signed, so Windows SmartScreen may show a warning the first time.
+
+## Shortcuts
+| Key | Action |
+|---|---|
+| `Ctrl + Shift` | Turn Vietnamese on / off (can be changed to `Alt + Z`) |
+| `Ctrl + Alt + Z` | Rescue text typed with Vietnamese off: the current line, or the selection |
+| `Tab` | Insert the suggestion shown (amounts in words, lunar dates); `Esc` hides it |
+
+Clicking the tray icon also switches on / off. Right-click it for the input method, text conversion, settings and quit.
+
+## Good to know
+- tVKey cannot type into windows running as administrator unless it also runs as administrator.
+- Standard Windows password boxes: keys pass straight through. Password boxes in browsers cannot be detected, so turn Vietnamese off there.
+- Rescuing a selection uses the clipboard and then restores the old text, but not its formatting.
+- Settings are in `tvkey.json` next to the program, or in `%APPDATA%\tinsoftware\tVKey` if that folder is read-only.
+- To remove: quit tVKey, turn off *Start with Windows* if you enabled it, then delete the folder.

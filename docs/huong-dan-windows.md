@@ -1,6 +1,6 @@
 # tVKey cho Windows – hướng dẫn nhanh
 
-Bản thử nghiệm, Windows 10 / 11 64-bit.
+Bản đầu tiên, còn đang hoàn thiện. Windows 10 / 11 64-bit.
 
 ## Mở lên là dùng
 1. Giải nén cả thư mục, để `tVKey.exe` và `tvkey.dll` cạnh nhau.

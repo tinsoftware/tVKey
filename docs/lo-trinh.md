@@ -10,7 +10,7 @@ Chỉ đánh dấu xong khi đã chạy trên máy thật hoặc CI của đúng
 - [ ] Người dùng thật gõ thử, sửa theo phản hồi
 
 ## 2. Máy tính
-- [x] **Windows** portable, bản thử nghiệm: khay hệ thống, phím tắt Việt / Anh, loại trừ ứng dụng, gõ tắt, gợi ý, cứu chữ, bảng mã (CI gõ thật trong ô nhập Windows và Edge)
+- [x] **Windows** portable, phát hành 0.1.0: khay hệ thống, phím tắt Việt / Anh, loại trừ ứng dụng, gõ tắt, gợi ý, cứu chữ, bảng mã (CI gõ thật trong ô nhập Windows và Edge)
 - [ ] Windows: thử tay nhớ theo ứng dụng, khởi động cùng máy, Word, Excel, VS Code, Windows Terminal, Zalo; tự cập nhật; tkit-link; logo chính thức; ký số
 - [ ] **Linux** IBus, rồi Fcitx5
 - [ ] **macOS** InputMethodKit (cần tài khoản Apple Developer để ký và công chứng)
