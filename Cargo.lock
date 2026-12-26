@@ -4,11 +4,11 @@ version = 3
 
 [[package]]
 name = "tvkey-core"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "tvkey-ffi"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "tvkey-core",
  "tvkey-tools",
@@ -16,7 +16,7 @@ dependencies = [
 
 [[package]]
 name = "tvkey-tools"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "tvkey-core",
 ]
