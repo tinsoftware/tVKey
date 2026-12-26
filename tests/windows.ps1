@@ -16,6 +16,24 @@ public static class K {
   public static void Down(byte vk) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), 0, UIntPtr.Zero); }
   public static void Up(byte vk) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), 2, UIntPtr.Zero); }
   public static int Scan(char c) { return VkKeyScan(c); }
+  [StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rt, B; }
+  delegate bool EnumCb(IntPtr h, IntPtr p);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr h, EnumCb cb, IntPtr p);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out R r);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, StringBuilder s);
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
+  // các ô nhập đang hiện, từ trên xuống
+  public static IntPtr[] Edits(IntPtr w) {
+    var l = new System.Collections.Generic.List<IntPtr>();
+    EnumChildWindows(w, (h, p) => { var c = new StringBuilder(64); GetClassName(h, c, 64); if (IsWindowVisible(h) && c.ToString() == "Edit") l.Add(h); return true; }, IntPtr.Zero);
+    l.Sort((a, b) => { R x, y; GetWindowRect(a, out x); GetWindowRect(b, out y); return x.T.CompareTo(y.T); });
+    return l.ToArray();
+  }
+  public static void Click(IntPtr h) { R r; GetWindowRect(h, out r); SetCursorPos(r.L + 40, r.T + 30); mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero); }
+  public static string Text(IntPtr h) { var s = new StringBuilder(65536); SendMessage(h, 0x0D, (IntPtr)65535, s); return s.ToString(); }
   public static string Title() { var s = new StringBuilder(1024); GetWindowText(GetForegroundWindow(), s, 1024); return s.ToString(); }
 }
 '@
@@ -67,15 +85,13 @@ Start-Key @{ suggest = $true; spellCheck = $true } '0'; Stop-Key
 $j = Get-Content -Raw (Join-Path $env:TVK_DATA 'tvkey.json') | ConvertFrom-Json
 Same "$($j.suggest) $($j.spellCheck)" 'True True' 'mở lên không làm mất cài đặt'
 
-# trang Địa chỉ: dán danh sách như từ Excel, đọc kết quả qua UI Automation
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+# trang Địa chỉ: dán danh sách như từ Excel, đọc kết quả trong ô bên dưới
 Start-Key @{ lang = 'vi' } '3'
-$win = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ProcessIdProperty), $script:p.Id))
-$boxes = $win.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ClassNameProperty), 'Edit')) | Where-Object { $_.Current.IsKeyboardFocusable -and -not $_.Current.IsOffscreen } | Sort-Object { $_.Current.BoundingRectangle.Top }
+$script:p.Refresh(); $top = [K]::GetForegroundWindow(); $boxes = [K]::Edits($top)
+if ($boxes.Count -ne 2) { Shot 'cai-dat-3'; throw "thẻ Địa chỉ: thấy $($boxes.Count) ô trong '$([K]::Title())'" }
 [Windows.Forms.Clipboard]::SetText("12 Lê Lợi`tP. Bến Nghé`tQ.1`tTP.HCM`r`nP. Đa Kao, Quận 1, TP.HCM`r`n5 Lê Duẩn, Phường Bến Thành, TP.HCM`r`nThôn 3, xã Tam Hợp, huyện Bình Xuyên, Vĩnh Phúc`r`nQuận 1, TP.HCM")
-Write-Host "thẻ Địa chỉ: $($boxes.Count) ô"
-[void][K]::SetForegroundWindow($script:p.MainWindowHandle); $boxes[0].SetFocus(); Combo 0x11, 0x56; Pause-Ms 700
-$out = $boxes[1].GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value -split "`r?`n"
+[K]::Click($boxes[0]); Pause-Ms 200; Combo 0x11, 0x56; Pause-Ms 700
+$out = [K]::Text($boxes[1]) -split "`r?`n"
 Same $out[0] '12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh' 'địa chỉ: dán cột từ Excel'
 Same $out[1] "Phường Sài Gòn, Thành phố Hồ Chí Minh`tCó thể là: Phường Tân Định" 'địa chỉ: phường bị chia có ghi chú'
 Same $out[4] "Quận 1, TP.HCM`tThiếu hoặc không thấy phường, xã" 'địa chỉ: thiếu phường thì giữ nguyên'
