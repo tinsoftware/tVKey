@@ -2,6 +2,7 @@
 
 use tvkey_core::{nfc, strip_marks};
 
+use crate::address::{self, Outcome};
 use crate::lunar::{describe, from_solar, to_solar, Date, LunarDate, YEARS};
 use crate::money;
 
@@ -16,6 +17,7 @@ pub struct Suggestion {
 
 /// Cụm dài nhất được xét ("hai ba tháng chạp nhuận năm 2027").
 const MAX_WORDS: usize = 8;
+const MAX_ADDRESSES: usize = 4;
 
 /// `before`: chữ của dòng hiện tại, tới con trỏ. `today`: để hiểu "hôm nay" và ngày thiếu năm.
 pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
@@ -29,6 +31,9 @@ pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
         .filter(|&(i, c)| !c.is_whitespace() && (i == 0 || before[..i].ends_with(char::is_whitespace)))
         .map(|(i, _)| i)
         .collect();
+    if let Some(list) = address_phrase(before, chars) {
+        return list;
+    }
     let skip = starts.len().saturating_sub(MAX_WORDS);
     starts.drain(..skip);
 
@@ -52,6 +57,27 @@ pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
         ];
     }
     Vec::new()
+}
+
+/// Địa chỉ cũ vừa gõ xong → địa chỉ mới. Chỉ khi tên khớp hẳn, để không làm phiền giữa câu.
+fn address_phrase(before: &str, chars: usize) -> Option<Vec<Suggestion>> {
+    // địa chỉ ngắn nhất có ích cũng có hai cấp
+    if chars < 8 {
+        return None;
+    }
+    let Outcome::Found { start, choices, exact: true } = address::parse(before) else { return None };
+    let delete = chars - before[..start].chars().count();
+    let several = choices.len() > 1;
+    let list = choices.into_iter().take(MAX_ADDRESSES).map(|c| Suggestion {
+        delete,
+        insert: c.new,
+        note: if several {
+            "phường, xã cũ bị chia: chọn theo vị trí nhà".into()
+        } else {
+            "địa chỉ mới từ 01/07/2025".into()
+        },
+    });
+    Some(list.collect())
 }
 
 fn long(d: Date) -> String {

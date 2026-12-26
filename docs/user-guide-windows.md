@@ -14,9 +14,13 @@ This version is not code-signed, so Windows SmartScreen may show a warning the f
 |---|---|
 | `Ctrl + Shift` | Turn Vietnamese on / off (can be changed to `Alt + Z`) |
 | `Ctrl + Alt + Z` | Rescue text typed with Vietnamese off: the current line, or the selection |
-| `Tab` | Insert the suggestion shown (amounts in words, lunar dates); `Esc` hides it |
+| `Tab` | Insert the suggestion shown (amounts in words, lunar dates, new addresses); `Esc` hides it |
 
 Clicking the tray icon also switches on / off. Right-click it for the input method, text conversion, settings and quit.
+
+## Old addresses to new ones
+- **While typing:** finish `P. Bến Nghé, Q.1` and the address in force since 1 July 2025 appears; press `Tab` to replace it.
+- **Whole lists:** open the *Address* tab, paste a column from Excel, press *Copy* and paste it back. Lines to check carry a note in the next column.
 
 ## Good to know
 - tVKey cannot type into windows running as administrator unless it also runs as administrator.

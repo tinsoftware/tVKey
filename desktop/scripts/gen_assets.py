@@ -16,8 +16,8 @@ SIZES = [16, 20, 24, 32, 40]
 ICONS = {
     'W': 'languages check power',
     'D': 'folder-open copy clipboard-paste external-link',
-    'M': 'chevron-down chevron-up minus plus keyboard zap languages info',
-    'B': 'check keyboard zap languages info',
+    'M': 'chevron-down chevron-up minus plus keyboard zap languages map-pin info',
+    'B': 'check keyboard zap languages map-pin info',
 }
 entries = []
 

@@ -14,9 +14,13 @@ Bản này chưa ký số nên Windows SmartScreen có thể cảnh báo khi m�
 |---|---|
 | `Ctrl + Shift` | Bật / tắt tiếng Việt (đổi được sang `Alt + Z`) |
 | `Ctrl + Alt + Z` | Cứu chữ: sửa dòng vừa gõ khi quên bật, hoặc vùng đang bôi đen |
-| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch); `Esc` để ẩn |
+| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch, địa chỉ mới); `Esc` để ẩn |
 
-Bấm biểu tượng ở khay cũng bật / tắt; chuột phải để chọn kiểu gõ, chuyển bảng mã, mở cài đặt, thoát.
+Bấm biểu tượng ở khay cũng bật / tắt; chuột phải để chọn kiểu gõ, chuyển bảng mã, đổi địa chỉ, mở cài đặt, thoát.
+
+## Đổi địa chỉ cũ sang mới
+- **Khi đang gõ:** gõ xong `P. Bến Nghé, Q.1` thì địa chỉ mới hiện ra, nhấn `Tab` để thay.
+- **Cả danh sách:** mở thẻ *Địa chỉ*, dán cột từ Excel, bấm *Sao chép* rồi dán lại. Dòng cần xem lại có ghi chú ở cột bên cạnh.
 
 ## Cần biết
 - Không gõ được vào cửa sổ chạy quyền quản trị, trừ khi tVKey cũng chạy quyền đó.

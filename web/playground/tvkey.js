@@ -98,6 +98,16 @@ export class TVKey {
     return this.withText(text, (p, l) => (this.x.tvk_rescue(this.e, p, l) ? this.result() : text));
   }
 
+  // Địa chỉ cũ → mới, mỗi dòng một địa chỉ. status: 0 trống, 1 đã đổi, 2 cần xem lại, 3 vốn đã mới, 4 không đổi được.
+  address(text) {
+    const n = this.withText(text, (p, l) => this.x.tvk_address(this.e, p, l));
+    if (!n) return [];
+    return this.result().split('\n').slice(0, n).map((line) => {
+      const [status, address, note] = line.split('\t');
+      return { status: Number(status), text: address, note };
+    });
+  }
+
   // Gợi ý số tiền thành chữ, ngày âm lịch cho phần chữ trước con trỏ.
   suggest(before, date = new Date()) {
     const today = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();

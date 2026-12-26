@@ -37,6 +37,20 @@ tiết đúng vẫn bị đổi, nên luôn phải do người dùng bấm.
 Quy tắc cho vỏ: chỉ gợi ý, không tự chèn; chỉ giữ phím Tab khi đang có gợi ý; Esc để ẩn; tắt được; không bao giờ chạy trong ô mật khẩu.
 Không gợi ý cho số trần dưới 100.000, số bắt đầu bằng 0 (điện thoại), "23 tháng 3" (ngày dương).
 
+## Địa chỉ cũ → địa chỉ mới
+
+Địa chỉ trước 01/07/2025 (xã, huyện, tỉnh) → hai cấp. Dùng khi đang gõ (gợi ý, nhấn Tab) hoặc cho cả danh sách.
+
+- Đọc được `P. Bến Nghé, Q.1, TP.HCM`, `p ben nghe q1 hcm`, cột dán từ Excel, tên tỉnh hay viết tắt. Số nhà, tên đường giữ nguyên.
+- **Phường, xã cũ bị chia:** khi gõ thì hiện các phương án; trong danh sách thì điền nơi nhận phần lớn và ghi chú các nơi còn lại.
+- Thiếu phường xã, trùng tên quá nhiều, không nhận ra: giữ nguyên dòng và ghi lý do. Vốn đã là địa chỉ mới: giữ nguyên.
+- Khi gõ chỉ gợi ý nếu tên khớp hẳn; tên sai dấu chỉ được đổi trong danh sách, kèm nhắc xem lại.
+- Chưa có: mới → cũ, tra theo tên đường để biết phường bị chia thuộc bên nào.
+
+Dữ liệu: `crates/tvkey-tools/data/NGUON.md`, cập nhật bằng `scripts/gen_address.py`. Kiểm thử đọc lại toàn bộ 10.926 tên cũ, có dấu và không dấu.
+Đối chiếu ngày 26/12/2026 với nguồn độc lập vietnamadminunits: 10.068 mục có ở cả hai đều khớp tên. Hồ sơ pháp lý vẫn nên tra lại ở
+https://danhmuchanhchinh.nso.gov.vn.
+
 ## Âm lịch
 
 Tính theo thiên văn ở múi giờ +7, từ 1968 tới 2100, nên Tết 1985, 2007, 2030 khác lịch Trung Quốc như thực tế. Đối chiếu với một thuật toán khác

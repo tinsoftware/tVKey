@@ -60,7 +60,20 @@ function Start-Key($conf, $page = '') {
 function Stop-Key { Stop-Process -Id $script:p.Id -Force; $script:p.WaitForExit(); Pause-Ms 200 }
 
 # ảnh giao diện
-foreach ($i in 0..3) { Start-Key @{ lang = 'vi' } "$i"; Shot "cai-dat-$i"; Stop-Key }
+foreach ($i in 0, 1, 2, 4) { Start-Key @{ lang = 'vi' } "$i"; Shot "cai-dat-$i"; Stop-Key }
+
+# trang Địa chỉ: dán danh sách như từ Excel, đọc kết quả qua UI Automation
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Start-Key @{ lang = 'vi' } '3'
+$win = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ProcessIdProperty), $script:p.Id))
+$boxes = $win.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ClassNameProperty), 'Edit')) | Sort-Object { $_.Current.BoundingRectangle.Top }
+[Windows.Forms.Clipboard]::SetText("12 Lê Lợi`tP. Bến Nghé`tQ.1`tTP.HCM`r`nP. Đa Kao, Quận 1, TP.HCM`r`n5 Lê Duẩn, Phường Bến Thành, TP.HCM`r`nThôn 3, xã Tam Hợp, huyện Bình Xuyên, Vĩnh Phúc`r`nQuận 1, TP.HCM")
+$boxes[0].SetFocus(); Combo 0x11, 0x56; Pause-Ms 700
+$out = $boxes[1].GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value -split "`r?`n"
+Same $out[0] '12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh' 'địa chỉ: dán cột từ Excel'
+Same $out[1] "Phường Sài Gòn, Thành phố Hồ Chí Minh`tCó thể là: Phường Tân Định" 'địa chỉ: phường bị chia có ghi chú'
+Same $out[4] "Quận 1, TP.HCM`tThiếu hoặc không thấy phường, xã" 'địa chỉ: thiếu phường thì giữ nguyên'
+Shot 'cai-dat-3'; Stop-Key
 
 $f = New-Object Windows.Forms.Form -Property @{ Text = 'tVKey thử'; Width = 700; Height = 420; TopMost = $true; StartPosition = 'CenterScreen' }
 $t = New-Object Windows.Forms.TextBox -Property @{ Multiline = $true; AcceptsTab = $true; Dock = 'Top'; Height = 200; Font = (New-Object Drawing.Font 'Segoe UI', 16) }
@@ -81,6 +94,7 @@ Case 'vn ' 'Việt Nam ' 'gõ tắt'
 Case 'cocj 500k' 'cọc 500k' 'chưa nhấn Tab thì không đổi'; Shot 'goi-y'
 Tap 9; Pause-Ms 200; Same $t.Text 'cọc 500.000 đồng (Năm trăm nghìn đồng)' 'Tab chèn số tiền'
 Case 'rawmf thangs gieeng 2027|' 'Thứ Bảy, 20/02/2027' 'Tab chèn ngày âm lịch'
+Case 'soos 5 Lee Lowij, P. Beens Nghes, Q.1|' 'số 5 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh' 'Tab đổi địa chỉ cũ sang mới'
 Case 'abc|x' "abc`tx" 'không có gợi ý thì Tab vẫn là Tab'
 Case 'tieengs' 'tiếng' 'trước Enter'; Tap 13; Send-Text 'vieetj'; Same $t.Text "tiếng`r`nviệt" 'Enter giữ đúng thứ tự'
 Case 'tieng' 'tieng' 'trước mũi tên'; Tap 0x25; Send-Text 's'; Same $t.Text 'tiensg' 'di chuyển con trỏ thì bắt đầu từ mới'

@@ -24,7 +24,8 @@ Xong khi: gõ đúng trong Word, Excel, Chrome, Edge, VS Code, Windows Terminal,
 - [ ] Gợi ý từ – cần nguồn dữ liệu từ có giấy phép phù hợp
 
 ## 4. Mở rộng
-- [ ] Địa chỉ cũ → địa chỉ mới sau sáp nhập (cần đối chiếu dữ liệu với nghị quyết chính thức)
+- [x] Địa chỉ cũ → địa chỉ mới: gợi ý khi gõ và đổi cả danh sách (web, Windows)
+- [ ] Địa chỉ mới → cũ
 - [ ] Tiện ích trình duyệt, Web SDK · gõ tắt nâng cao (biến ngày giờ, vị trí con trỏ) · clipboard (mặc định tắt) · đồng bộ mã hoá đầu cuối
 - [ ] ChromeOS: chỉ làm sau khi thử được API trên máy thật
 

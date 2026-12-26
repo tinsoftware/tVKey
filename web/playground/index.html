@@ -46,14 +46,14 @@ nav a[aria-current=page]{border-color:var(--act);color:var(--act)}
 #hints{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;align-items:center;margin-top:10px;color:#fff}
 #hints button{border:0;background:var(--t);color:#0f172a;text-align:left;padding:7px 14px}#hints small{font:14px "Exo 2",sans-serif;display:block}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.cv textarea{min-height:270px;font-size:18px;border:0;resize:vertical}
-.cv .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:#fff}.cv .top label{font-weight:600}.cv select{flex:1 1 190px;max-width:100%}
-#cvnote{color:#fff;margin:14px 0 0;min-height:1.55em}
+.cv .top{min-height:44px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:#fff}.cv .top label{font-weight:600}.cv select{flex:1 1 190px;max-width:100%}
+#cvnote,#adnote{color:#fff;margin:14px 0 0;min-height:1.55em}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(max-width:480px){header .in{gap:8px;padding-inline:14px}.name{font-size:21px}nav a{padding-inline:7px;font-size:15px}header button{padding:0 10px}}
 </style>
 </head>
 <body>
-<header><div class="in"><span class="name"><b>t</b>VKey</span><nav><a href="#go" data-en="Type">Gõ thử</a><a href="#bang-ma" data-en="Convert">Bảng mã</a></nav><button id="lang" type="button">English</button></div></header>
+<header><div class="in"><span class="name"><b>t</b>VKey</span><nav><a href="#go" data-en="Type">Gõ thử</a><a href="#bang-ma" data-en="Convert">Bảng mã</a><a href="#dia-chi" data-en="Address">Địa chỉ</a></nav><button id="lang" type="button">English</button></div></header>
 <div id="err" role="alert" hidden></div>
 <main>
 <div id="v-go">
@@ -104,6 +104,23 @@ nav a[aria-current=page]{border-color:var(--act);color:var(--act)}
   <div class="ex tall" id="cvex"></div>
 </div></section>
 </div>
+<div id="v-dia-chi" hidden>
+<div class="desk"><div class="in">
+  <h1 data-en="Old address to new address">Đổi địa chỉ cũ sang địa chỉ mới</h1>
+  <div class="cv">
+    <div><div class="top"><label for="old" data-en="Before 1 July 2025">Trước 01/07/2025</label></div>
+      <textarea id="old" spellcheck="false" wrap="off" placeholder="12 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM"></textarea></div>
+    <div><div class="top"><label for="new" data-en="Now">Hiện nay</label><button type="button" id="adcopy" data-en="Copy">Sao chép</button></div>
+      <textarea id="new" readonly spellcheck="false" wrap="off"></textarea></div>
+  </div>
+  <p id="adnote" aria-live="polite"></p>
+</div></div>
+<section style="border:0"><div class="in">
+  <h2 data-en="Tap an address to add it">Bấm một địa chỉ để thêm vào</h2>
+  <p class="mute" data-en="One address per line; you can paste columns straight from Excel. When an old ward was split, the main successor is filled in and the others are listed for you to check.">Mỗi dòng một địa chỉ, dán thẳng cột từ Excel được. Phường, xã cũ bị chia thì điền nơi nhận phần lớn và ghi các nơi còn lại để bạn xem.</p>
+  <div class="ex tall" id="adex"></div>
+</div></section>
+</div>
 </main>
 <footer><div class="in"><p data-en="Everything runs in this browser tab. What you type is not sent or saved; only options and shortcuts are remembered on this device.">Mọi thứ chạy ngay trong thẻ trình duyệt này. Chữ bạn gõ không được gửi đi hay lưu lại; chỉ tuỳ chọn và danh sách gõ tắt được nhớ trên máy này.</p>
 <p data-en="Turn off your other Vietnamese input method while testing.">Khi thử, hãy tắt bộ gõ tiếng Việt khác đang chạy trên máy.</p></div></footer>
@@ -132,7 +149,8 @@ try { cfg = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('tvkey') ?? '{}') 
 const save = () => { try { localStorage.setItem('tvkey', JSON.stringify(cfg)); } catch {} };
 const T = (vi, en) => (cfg.lang === 'en' ? en : vi);
 
-const TRICKS = ['1250000', 'cọc 500k', 'giá 1,5 triệu', 'rằm tháng giêng 2027', 'mùng 10 tháng 3', '23 tháng chạp', 'tết 2028', 'hôm nay âm'];
+const TRICKS = ['1250000', 'cọc 500k', 'giá 1,5 triệu', 'rằm tháng giêng 2027', 'mùng 10 tháng 3', '23 tháng chạp', 'tết 2028', 'hôm nay âm', 'P. Bến Nghé, Q.1, TP.HCM'];
+const ADDRESSES = ['12 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM', 'Thôn 3, xã Tam Hợp, huyện Bình Xuyên, Vĩnh Phúc', 'P. Đa Kao, Quận 1, TP.HCM', 'Cầu cảng, huyện Côn Đảo, Bà Rịa - Vũng Tàu'];
 const SETS = [
   [CHARSET.unicode, 'Unicode dựng sẵn', 'Unicode precomposed'],
   [CHARSET.decomposed, 'Unicode tổ hợp', 'Unicode decomposed'],
@@ -184,6 +202,7 @@ const render = () => {
     });
   }));
   renderSets();
+  renderAddress();
   count();
 };
 // ---- gợi ý "gõ ra kết quả"
@@ -245,16 +264,31 @@ const renderSets = () => {
   $('cvex').replaceChildren(...SAMPLES.map((t) => row(t, demo.convert(t, demo.detectCharset(t), 0), () => { $('src').value = t; $('from').value = 'auto'; $('to').value = '0'; convert(); })));
   convert();
 };
+// ---- địa chỉ
+const address = () => {
+  const list = demo.address($('old').value), n = [0, 0, 0, 0, 0];
+  for (const l of list) n[l.status]++;
+  $('new').value = list.map((l) => (l.note ? `${l.text}\t${l.note}` : l.text)).join('\n');
+  $('adnote').textContent = list.length > n[0]
+    ? T(`Đã đổi ${n[1]} · cần xem lại ${n[2]} · vốn đã mới ${n[3]} · chưa đổi được ${n[4]}`, `Converted ${n[1]} · to check ${n[2]} · already new ${n[3]} · not converted ${n[4]}`)
+    : T('Dán địa chỉ vào ô bên trái.', 'Paste addresses into the first box.');
+};
+const renderAddress = () => {
+  $('adex').replaceChildren(...ADDRESSES.map((t) => row(t, demo.address(t)[0].text, () => {
+    const o = $('old'); o.value = (o.value.trimEnd() + '\n' + t).trimStart(); address();
+  })));
+  address();
+};
 const row = (left, right, run) => {
   const b = document.createElement('button'), k = document.createElement('kbd'), s = document.createElement('span');
   b.type = 'button'; k.textContent = left; s.textContent = right; b.append(k, s); b.onclick = run;
   return b;
 };
 const route = () => {
-  const cv = location.hash === '#bang-ma';
-  $('v-go').hidden = cv; $('v-bang-ma').hidden = !cv;
+  const at = ['bang-ma', 'dia-chi'].find((v) => location.hash === '#' + v) ?? 'go';
+  for (const v of ['go', 'bang-ma', 'dia-chi']) $('v-' + v).hidden = v !== at;
   for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', false);
-  document.querySelector(`nav a[href="${cv ? '#bang-ma' : '#go'}"]`).setAttribute('aria-current', 'page');
+  document.querySelector(`nav a[href="#${at}"]`).setAttribute('aria-current', 'page');
 };
 
 const apply = () => {
@@ -312,6 +346,11 @@ try {
     // Tệp cũ không phải UTF-8: đọc từng byte như Windows-1252 rồi để bộ chuyển mã xử lý.
     try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { text = new TextDecoder('windows-1252').decode(buf); }
     $('src').value = text; $('from').value = 'auto'; $('file').value = ''; convert();
+  };
+  $('old').addEventListener('input', address);
+  $('adcopy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('new').value); $('adcopy').textContent = T('Đã sao chép', 'Copied'); } catch { $('new').select(); $('adcopy').textContent = T('Nhấn Ctrl+C', 'Press Ctrl+C'); }
+    setTimeout(render, 1500);
   };
   $('cvcopy').onclick = async () => {
     try { await navigator.clipboard.writeText($('dst').value); $('cvcopy').textContent = T('Đã sao chép', 'Copied'); } catch { $('dst').select(); $('cvcopy').textContent = T('Nhấn Ctrl+C', 'Press Ctrl+C'); }

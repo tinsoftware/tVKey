@@ -25,10 +25,10 @@ type
     BState: TTvkButton;
     LState: TLabel;
     CbMethod, CbToggle, CbRescue, CbFrom, CbTo: TTvkCombo;
-    XTone, XSpell, XRestore, XFree, XSuggest, XFix, XPerApp, XAuto, XMacro: TCheckBox;
+    XTone, XSpell, XRestore, XFree, XSuggest, XFix, XPerApp, XAuto, XMacro, XNote: TCheckBox;
     EExclude: TEdit;
-    MMacro, MSrc, MDst: TMemo;
-    LDetect: TLabel;
+    MMacro, MSrc, MDst, MOld, MNew: TMemo;
+    LDetect, LAddr: TLabel;
     SaveTimer, RescueTimer: TTimer;
     RescueStep, RescueTry: Integer;
     RescueOld: string;
@@ -50,6 +50,7 @@ type
     procedure TrayClick(Sender: TObject);
     procedure OpenClick(Sender: TObject);
     procedure OpenConvert(Sender: TObject);
+    procedure OpenAddress(Sender: TObject);
     procedure QuitClick(Sender: TObject);
     procedure LangClick(Sender: TObject);
     procedure AboutClick(Sender: TObject);
@@ -58,6 +59,10 @@ type
     procedure OpenTxt(Sender: TObject);
     procedure CopyOut(Sender: TObject);
     procedure ClipConv(Sender: TObject);
+    procedure AddrChange(Sender: TObject);
+    procedure OpenAddr(Sender: TObject);
+    procedure CopyAddr(Sender: TObject);
+    function ReadTxt(const Filter: string; out S: string): Boolean;
     procedure RescueTick(Sender: TObject);
     procedure Balloon(const S: string);
   protected
@@ -304,7 +309,7 @@ begin
   Tabs.Height := S(44);
   Tabs.Top := S(61);
   Tabs.Align := alTop;
-  Tabs.Icons := ['keyboard', 'zap', 'languages', 'info'];
+  Tabs.Icons := ['keyboard', 'zap', 'languages', 'map-pin', 'info'];
 
   { ---- Bộ gõ ---- }
   p := Page(_('Bộ gõ'));
@@ -317,7 +322,7 @@ begin
   Row(_('Phím cứu chữ'), CbRescue, ['Ctrl + Alt + Z', 'Ctrl + Shift + Z', _('Không dùng')]);
   Note(_('Quên bật bộ gõ, lỡ gõ "tieengs vieetj"? Nhấn phím cứu chữ là thành "tiếng việt". Chữ cũ hơn thì bôi đen rồi nhấn.'));
   Sec(_('Khi gõ'));
-  Tick(XSuggest, _('Gợi ý số tiền thành chữ và ngày âm lịch (nhấn Tab để chèn)'));
+  Tick(XSuggest, _('Gợi ý số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)'));
   Tick(XSpell, _('Kiểm tra chính tả âm tiết'));
   Tick(XRestore, _('Tự trả lại phím gốc khi từ không phải tiếng Việt'));
   Tick(XFree, _('Cho gõ dấu ở cuối từ'));
@@ -385,6 +390,39 @@ begin
   Inc(y, S(152));
   Btn(p, _('Chuyển chữ đang sao chép (clipboard)'), 'clipboard-paste', bkLight, S(L), y, @ClipConv);
 
+  { ---- Địa chỉ ---- }
+  p := Page(_('Địa chỉ'));
+  y := S(14);
+  Note(_('Đổi địa chỉ trước 01/07/2025 sang địa chỉ hai cấp. Mỗi dòng một địa chỉ; dán thẳng cột từ Excel được.'));
+  MOld := TMemo.Create(p);
+  MOld.Parent := p;
+  MOld.Font.Size := FS(9);
+  MOld.WordWrap := False;
+  MOld.ScrollBars := ssAutoBoth;
+  MOld.TextHint := '12 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM';   // {noi18n}
+  MOld.SetBounds(S(L), y, cx, S(130));
+  MOld.OnChange := @AddrChange;
+  Inc(y, S(138));
+  LAddr := Lab(p, ' ', S(L), y, cx, True);
+  LAddr.Height := S(36);
+  Inc(y, S(40));
+  MNew := TMemo.Create(p);
+  MNew.Parent := p;
+  MNew.Font.Size := FS(9);
+  MNew.ReadOnly := True;
+  MNew.WordWrap := False;
+  MNew.ScrollBars := ssAutoBoth;
+  MNew.SetBounds(S(L), y, cx, S(150));
+  Inc(y, S(158));
+  XNote := Chk(p, _('Thêm cột ghi chú cho dòng cần xem lại'), S(L), y);
+  XNote.Checked := True;
+  XNote.OnChange := @AddrChange;
+  Inc(y, S(36));
+  b := Btn(p, _('Sao chép'), 'copy', bkLight, S(L), y, @CopyAddr);
+  Btn(p, _('Mở tệp .txt, .csv'), 'folder-open', bkLight, b.Left + b.Width + S(10), y, @OpenAddr);
+  Inc(y, S(46));
+  Note(_('Phường, xã cũ bị chia cho nhiều nơi: tVKey điền nơi nhận phần lớn và ghi các nơi còn lại để bạn xem.'));
+
   { ---- Giới thiệu ---- }
   p := Page(_('Giới thiệu'));
   y := S(16);
@@ -428,6 +466,7 @@ begin
     Item(TrayMenu.Items, M[i], @MethodMenu, i).RadioItem := True;
   Item(TrayMenu.Items, '-', nil);
   Item(TrayMenu.Items, _('Chuyển bảng mã'), @OpenConvert);
+  Item(TrayMenu.Items, _('Đổi địa chỉ cũ sang mới'), @OpenAddress);
   Item(TrayMenu.Items, _('Cài đặt'), @OpenClick);
   Item(TrayMenu.Items, '-', nil);
   Item(TrayMenu.Items, _('Thoát tVKey'), @QuitClick);
@@ -584,9 +623,15 @@ begin
   OpenWindow;
 end;
 
-procedure TMainForm.AboutClick(Sender: TObject);
+procedure TMainForm.OpenAddress(Sender: TObject);
 begin
   Pages.ActivePageIndex := 3;
+  OpenWindow;
+end;
+
+procedure TMainForm.AboutClick(Sender: TObject);
+begin
+  Pages.ActivePageIndex := 4;
   Tabs.Sync;
 end;
 
@@ -787,15 +832,17 @@ begin
   LDetect.Caption := note;
 end;
 
-procedure TMainForm.OpenTxt(Sender: TObject);
+{ Đọc tệp chữ người dùng chọn, trả về UTF-8. }
+function TMainForm.ReadTxt(const Filter: string; out S: string): Boolean;
 var
   d: TOpenDialog;
   f: TFileStream;
-  s: string;
 begin
+  Result := False;
+  S := '';
   d := TOpenDialog.Create(Self);
   try
-    d.Filter := _('Tệp văn bản') + '|*.txt|' + _('Mọi tệp') + '|*.*';
+    d.Filter := Filter + '|' + _('Mọi tệp') + '|*.*';
     if not d.Execute then
       Exit;
     try
@@ -803,21 +850,19 @@ begin
       try
         if f.Size > 5 * 1024 * 1024 then
           raise Exception.Create(_('Tệp lớn hơn 5 MB.'));
-        SetLength(s, f.Size);
-        if s <> '' then
-          f.ReadBuffer(s[1], Length(s));
+        SetLength(S, f.Size);
+        if S <> '' then
+          f.ReadBuffer(S[1], Length(S));
       finally
         f.Free;
       end;
-      if Copy(s, 1, 3) = #$EF#$BB#$BF then
-        System.Delete(s, 1, 3)
-      else if Copy(s, 1, 2) = #$FF#$FE then
-        s := UCS2LEToUTF8(Copy(s, 3, MaxInt))
-      else if FindInvalidUTF8Codepoint(PChar(s), Length(s)) >= 0 then
-        s := CP1252ToUTF8(s);        // tệp cũ: đọc từng byte, bộ chuyển mã lo phần còn lại
-      CbFrom.ItemIndex := 0;
-      MSrc.Text := s;
-      ConvChange(nil);
+      if Copy(S, 1, 3) = #$EF#$BB#$BF then
+        System.Delete(S, 1, 3)
+      else if Copy(S, 1, 2) = #$FF#$FE then
+        S := UCS2LEToUTF8(Copy(S, 3, MaxInt))
+      else if FindInvalidUTF8Codepoint(PChar(S), Length(S)) >= 0 then
+        S := CP1252ToUTF8(S);        // tệp cũ: đọc từng byte, bộ chuyển mã lo phần còn lại
+      Result := True;
     except
       on E: Exception do
         MessageDlg(AppName, _('Không mở được tệp.') + LineEnding + E.Message, mtError, [mbOK], 0);
@@ -825,6 +870,17 @@ begin
   finally
     d.Free;
   end;
+end;
+
+procedure TMainForm.OpenTxt(Sender: TObject);
+var
+  t: string;
+begin
+  if not ReadTxt(_('Tệp văn bản') + '|*.txt', t) then
+    Exit;
+  CbFrom.ItemIndex := 0;
+  MSrc.Text := t;
+  ConvChange(nil);
 end;
 
 procedure TMainForm.CopyOut(Sender: TObject);
@@ -840,12 +896,61 @@ begin
     Clipboard.AsText := MDst.Text;
 end;
 
+{ ===== địa chỉ ===== }
+
+procedure TMainForm.AddrChange(Sender: TObject);
+var
+  src, dst: TStringList;
+  p: TStringArray;
+  n: array[0..4] of Integer;
+  i, k: Integer;
+begin
+  src := TStringList.Create;
+  dst := TStringList.Create;
+  try
+    src.Text := Core.Address(MOld.Text);
+    FillChar(n, SizeOf(n), 0);
+    for i := 0 to src.Count - 1 do
+    begin
+      p := src[i].Split([#9]);
+      k := EnsureRange(StrToIntDef(p[0], 0), 0, 4);
+      Inc(n[k]);
+      if XNote.Checked and (p[2] <> '') then
+        dst.Add(p[1] + #9 + p[2])
+      else
+        dst.Add(p[1]);
+    end;
+    MNew.Text := dst.Text;
+    if n[1] + n[2] + n[3] + n[4] = 0 then
+      LAddr.Caption := _('Dán địa chỉ vào ô trên.')
+    else
+      LAddr.Caption := Format(_('Đã đổi %d · cần xem lại %d · vốn đã mới %d · chưa đổi được %d'), [n[1], n[2], n[3], n[4]]);
+  finally
+    src.Free;
+    dst.Free;
+  end;
+end;
+
+procedure TMainForm.OpenAddr(Sender: TObject);
+var
+  t: string;
+begin
+  if ReadTxt(_('Tệp văn bản') + '|*.txt;*.csv', t) then
+    MOld.Text := t;
+end;
+
+procedure TMainForm.CopyAddr(Sender: TObject);
+begin
+  Clipboard.AsText := MNew.Text;
+end;
+
 function TMainForm.Start(Hidden: Boolean): Boolean;
 begin
   Result := HookStart(C, @OnHook);
+  AddrChange(nil);
   ShowState;
   Tray.Visible := True;
-  Pages.ActivePageIndex := EnsureRange(StrToIntDef(SysUtils.GetEnvironmentVariable('TVK_PAGE'), 0), 0, 3);   // chụp ảnh kiểm thử
+  Pages.ActivePageIndex := EnsureRange(StrToIntDef(SysUtils.GetEnvironmentVariable('TVK_PAGE'), 0), 0, 4);   // chụp ảnh kiểm thử
   if not Hidden then
     OpenWindow;
 end;

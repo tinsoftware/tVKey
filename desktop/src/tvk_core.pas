@@ -43,6 +43,8 @@ type
     procedure LoadWord(const S: string);
     function Convert(const S: string; FromCs, ToCs: LongWord): string;
     function Rescue(const S: string): string;
+    { mỗi dòng ra: trạng thái (0–4, xem tvkey.h), TAB, địa chỉ, TAB, ghi chú }
+    function Address(const S: string): string;
     function Suggest(const Before: string; Y, M, D: Word): THints;
   end;
 
@@ -75,6 +77,7 @@ function tvk_result_len(e: Pointer): SizeUInt; cdecl; external LIB;
 function tvk_detect_charset(p: PAnsiChar; n: SizeUInt): LongWord; cdecl; external LIB;
 function tvk_convert(e: Pointer; p: PAnsiChar; n: SizeUInt; f, t: LongWord): LongWord; cdecl; external LIB;
 function tvk_rescue(e: Pointer; p: PAnsiChar; n: SizeUInt): LongWord; cdecl; external LIB;
+function tvk_address(e: Pointer; p: PAnsiChar; n: SizeUInt): LongWord; cdecl; external LIB;
 function tvk_suggest(e: Pointer; p: PAnsiChar; n: SizeUInt; today: LongWord): LongWord; cdecl; external LIB;
 
 function Str(P: PAnsiChar; N: SizeUInt): string;
@@ -179,6 +182,13 @@ function TCore.Rescue(const S: string): string;
 begin
   Result := S;
   if (S <> '') and (tvk_rescue(FE, PAnsiChar(S), Length(S)) <> 0) then
+    Result := ResultText;
+end;
+
+function TCore.Address(const S: string): string;
+begin
+  Result := '';
+  if (S <> '') and (tvk_address(FE, PAnsiChar(S), Length(S)) <> 0) then
     Result := ResultText;
 end;
 

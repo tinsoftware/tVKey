@@ -65,6 +65,9 @@ uint32_t tvk_convert(TvkEngine *e, const uint8_t *text, size_t len, uint32_t fro
 uint32_t tvk_rescue(TvkEngine *e, const uint8_t *text, size_t len);
 /* today = năm * 10000 + tháng * 100 + ngày. Trả về số gợi ý; mỗi dòng: số ký tự cần xoá TAB chữ chèn TAB ghi chú. */
 uint32_t tvk_suggest(TvkEngine *e, const uint8_t *before_caret, size_t len, uint32_t today);
+/* Địa chỉ cũ → mới, mỗi dòng một địa chỉ. Trả về số dòng; mỗi dòng: trạng thái TAB địa chỉ TAB ghi chú.
+   0 trống, 1 đã đổi, 2 cần xem lại, 3 vốn đã mới, 4 không đổi được (giữ nguyên). */
+uint32_t tvk_address(TvkEngine *e, const uint8_t *text, size_t len);
 
 uint8_t *tvk_alloc(size_t len);
 void tvk_dealloc(uint8_t *p, size_t len);

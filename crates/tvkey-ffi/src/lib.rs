@@ -235,6 +235,23 @@ pub unsafe extern "C" fn tvk_suggest(e: *mut TvkEngine, p: *const u8, len: usize
     }
 }
 
+/// Đổi danh sách địa chỉ cũ (mỗi dòng một địa chỉ, cột cách nhau bằng TAB) sang địa chỉ mới. Trả về số dòng.
+/// Kết quả mỗi dòng: trạng thái, TAB, địa chỉ, TAB, ghi chú.
+/// Trạng thái: 0 trống, 1 đã đổi, 2 đã đổi nhưng cần xem lại, 3 vốn là địa chỉ mới, 4 không đổi được (giữ nguyên).
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_address(e: *mut TvkEngine, p: *const u8, len: usize) -> u32 {
+    let (Some(t), Some(s)) = (get(e), text(p, len)) else { return 0 };
+    t.text.clear();
+    let mut n = 0;
+    for l in s.lines().map(tvkey_tools::address::convert_line) {
+        t.text.push_str(&format!("{}\t{}\t{}\n", l.status as u32, l.text, l.note));
+        n += 1;
+    }
+    n
+}
+
 /// Cấp vùng nhớ để JavaScript ghi chuỗi vào WebAssembly. Trả lại bằng `tvk_dealloc` cùng độ dài.
 #[no_mangle]
 pub extern "C" fn tvk_alloc(len: usize) -> *mut u8 {
