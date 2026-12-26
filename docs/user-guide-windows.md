@@ -14,9 +14,12 @@ This version is not code-signed, so Windows SmartScreen may show a warning the f
 |---|---|
 | `Ctrl + Shift` | Turn Vietnamese on / off (can be changed to `Alt + Z`) |
 | `Ctrl + Alt + Z` | Rescue text typed with Vietnamese off: the current line, or the selection |
-| `Tab` | Insert the suggestion shown (amounts in words, lunar dates, new addresses); `Esc` hides it |
+| `Tab` | Insert the suggestion shown (amounts in words, lunar dates, new addresses, spelling); `Esc` hides it |
 
 Clicking the tray icon also switches on / off. Right-click it for the input method, text conversion, settings and quit.
+
+## Clean up data
+Open the *Clean up* tab, paste an Excel column, pick the kind (text, names, phones, dates, amounts, tax / ID numbers), press *Copy* and paste it back. Lines to check carry a note. Data never leaves your computer.
 
 ## Old addresses to new ones
 - **While typing:** finish `P. Bến Nghé, Q.1` and the address in force since 1 July 2025 appears; press `Tab` to replace it.

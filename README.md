@@ -11,6 +11,8 @@
 - Xoá lùi và quay lại sửa dấu từ cũ; gõ tắt cơ bản; Unicode dựng sẵn và tổ hợp.
 - **Gõ ra kết quả:** `500k` → *Năm trăm nghìn đồng*, `rằm tháng giêng 2027` → *Thứ Bảy, 20/02/2027*. Gợi ý, nhấn Tab mới chèn.
 - **Cứu chữ:** lỡ gõ `tieengs vieetj` khi quên bật bộ gõ, bấm một nút là thành *tiếng việt*.
+- **Địa chỉ mới:** gõ `P. Bến Nghé, Q.1` ra *Phường Sài Gòn, Thành phố Hồ Chí Minh*; đổi cả danh sách từ Excel.
+- **Làm sạch dữ liệu:** họ tên, số điện thoại, ngày, số tiền, mã số thuế, dòng trùng; sửa lỗi chính tả thường gặp.
 - **Chuyển bảng mã:** Unicode dựng sẵn / tổ hợp, TCVN3 (ABC), VNI Windows, VIQR; sửa UTF-8 lỗi hiển thị; tự nhận biết bảng mã nguồn.
 - Một lõi Rust không phụ thuộc thư viện ngoài, gọi được từ C, Free Pascal, JavaScript (WebAssembly).
 - Không mạng, không tài khoản, không ghi nhật ký phím gõ.

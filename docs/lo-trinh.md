@@ -25,6 +25,8 @@ Xong khi: gõ đúng trong Word, Excel, Chrome, Edge, VS Code, Windows Terminal,
 
 ## 4. Mở rộng
 - [x] Địa chỉ cũ → địa chỉ mới: gợi ý khi gõ và đổi cả danh sách (web, Windows)
+- [x] Làm sạch dữ liệu, chính tả chắc chắn (web, Windows)
+- [ ] Hỏi / ngã, s / x, ch / tr theo từ ghép: cần danh sách từ có giấy phép phù hợp
 - [ ] Địa chỉ mới → cũ
 - [ ] Tiện ích trình duyệt, Web SDK · gõ tắt nâng cao (biến ngày giờ, vị trí con trỏ) · clipboard (mặc định tắt) · đồng bộ mã hoá đầu cuối
 - [ ] ChromeOS: chỉ làm sau khi thử được API trên máy thật
