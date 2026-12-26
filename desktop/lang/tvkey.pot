@@ -14,291 +14,291 @@ msgstr ""
 msgid "Bộ gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:290
+#: src/tvk_main.pas:291
 msgid "Giới thiệu tVKey"
 msgstr ""
 
-#: src/tvk_main.pas:297
+#: src/tvk_main.pas:298
 msgid "Đổi ngôn ngữ giao diện"
 msgstr ""
 
-#: src/tvk_main.pas:315
+#: src/tvk_main.pas:316
 msgid "Bộ gõ"
 msgstr ""
 
-#: src/tvk_main.pas:317 src/tvk_main.pas:553
+#: src/tvk_main.pas:318 src/tvk_main.pas:554
 msgid "Đang gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:320
+#: src/tvk_main.pas:321
 msgid "Kiểu gõ"
 msgstr ""
 
-#: src/tvk_main.pas:321
+#: src/tvk_main.pas:322
 msgid "Phím bật / tắt tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:321 src/tvk_main.pas:322
+#: src/tvk_main.pas:322 src/tvk_main.pas:323
 msgid "Không dùng"
 msgstr ""
 
-#: src/tvk_main.pas:322
+#: src/tvk_main.pas:323
 msgid "Phím cứu chữ"
 msgstr ""
 
-#: src/tvk_main.pas:323
+#: src/tvk_main.pas:324
 msgid "Quên bật bộ gõ, lỡ gõ \"tieengs vieetj\"? Nhấn phím cứu chữ là thành \"tiếng việt\". Chữ cũ hơn thì bôi đen rồi nhấn."
 msgstr ""
 
-#: src/tvk_main.pas:324
+#: src/tvk_main.pas:325
 msgid "Khi gõ"
 msgstr ""
 
-#: src/tvk_main.pas:325
+#: src/tvk_main.pas:326
 msgid "Gợi ý số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)"
 msgstr ""
 
-#: src/tvk_main.pas:326
+#: src/tvk_main.pas:327
 msgid "Kiểm tra chính tả âm tiết"
 msgstr ""
 
-#: src/tvk_main.pas:327
+#: src/tvk_main.pas:328
 msgid "Tự trả lại phím gốc khi từ không phải tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:328
+#: src/tvk_main.pas:329
 msgid "Cho gõ dấu ở cuối từ"
 msgstr ""
 
-#: src/tvk_main.pas:329
+#: src/tvk_main.pas:330
 msgid "Đặt dấu kiểu mới: hoà, thuý (tắt: hòa, thúy)"
 msgstr ""
 
-#: src/tvk_main.pas:330
+#: src/tvk_main.pas:331
 msgid "Ứng dụng"
 msgstr ""
 
-#: src/tvk_main.pas:331
+#: src/tvk_main.pas:332
 msgid "Khởi động cùng Windows"
 msgstr ""
 
-#: src/tvk_main.pas:332
+#: src/tvk_main.pas:333
 msgid "Nhớ bật / tắt riêng cho từng ứng dụng"
 msgstr ""
 
-#: src/tvk_main.pas:333
+#: src/tvk_main.pas:334
 msgid "Sửa lỗi lặp chữ ở thanh địa chỉ trình duyệt và Excel"
 msgstr ""
 
-#: src/tvk_main.pas:334
+#: src/tvk_main.pas:335
 msgid "Không gõ tiếng Việt trong"
 msgstr ""
 
-#: src/tvk_main.pas:342
+#: src/tvk_main.pas:343
 msgid "Tên tệp chương trình, cách nhau bằng dấu phẩy."
 msgstr ""
 
-#: src/tvk_main.pas:345
+#: src/tvk_main.pas:346
 msgid "Gõ tắt"
 msgstr ""
 
-#: src/tvk_main.pas:347
+#: src/tvk_main.pas:348
 msgid "Bật gõ tắt"
 msgstr ""
 
-#: src/tvk_main.pas:348
+#: src/tvk_main.pas:349
 msgid "Mỗi dòng một mục: chữ tắt = chữ đầy đủ. Gõ chữ tắt rồi nhấn phím cách. Dùng \\n để xuống dòng."
 msgstr ""
 
-#: src/tvk_main.pas:357
+#: src/tvk_main.pas:358
 msgid "Bảng mã"
 msgstr ""
 
-#: src/tvk_main.pas:360
+#: src/tvk_main.pas:361
 msgid "Từ"
 msgstr ""
 
-#: src/tvk_main.pas:361
+#: src/tvk_main.pas:362
 msgid "Tự nhận biết"
 msgstr ""
 
-#: src/tvk_main.pas:361 src/tvk_main.pas:378
+#: src/tvk_main.pas:362 src/tvk_main.pas:379
 msgid "Unicode dựng sẵn"
 msgstr ""
 
-#: src/tvk_main.pas:361 src/tvk_main.pas:378
+#: src/tvk_main.pas:362 src/tvk_main.pas:379
 msgid "Unicode tổ hợp"
 msgstr ""
 
-#: src/tvk_main.pas:362
+#: src/tvk_main.pas:363
 msgid "UTF-8 bị lỗi hiển thị"
 msgstr ""
 
-#: src/tvk_main.pas:365
+#: src/tvk_main.pas:366
 msgid "Mở tệp .txt"
 msgstr ""
 
-#: src/tvk_main.pas:377
+#: src/tvk_main.pas:378
 msgid "Sang"
 msgstr ""
 
-#: src/tvk_main.pas:379
+#: src/tvk_main.pas:380
 msgid "Không dấu"
 msgstr ""
 
-#: src/tvk_main.pas:382 src/tvk_main.pas:421
+#: src/tvk_main.pas:383 src/tvk_main.pas:422
 msgid "Sao chép"
 msgstr ""
 
-#: src/tvk_main.pas:391
+#: src/tvk_main.pas:392
 msgid "Chuyển chữ đang sao chép (clipboard)"
 msgstr ""
 
-#: src/tvk_main.pas:394
+#: src/tvk_main.pas:395
 msgid "Địa chỉ"
 msgstr ""
 
-#: src/tvk_main.pas:396
+#: src/tvk_main.pas:397
 msgid "Đổi địa chỉ trước 01/07/2025 sang địa chỉ hai cấp. Mỗi dòng một địa chỉ; dán thẳng cột từ Excel được."
 msgstr ""
 
-#: src/tvk_main.pas:417
+#: src/tvk_main.pas:418
 msgid "Thêm cột ghi chú cho dòng cần xem lại"
 msgstr ""
 
-#: src/tvk_main.pas:422
+#: src/tvk_main.pas:423
 msgid "Mở tệp .txt, .csv"
 msgstr ""
 
-#: src/tvk_main.pas:424
+#: src/tvk_main.pas:425
 msgid "Phường, xã cũ bị chia cho nhiều nơi: tVKey điền nơi nhận phần lớn và ghi các nơi còn lại để bạn xem."
 msgstr ""
 
-#: src/tvk_main.pas:427
+#: src/tvk_main.pas:428
 msgid "Giới thiệu"
 msgstr ""
 
-#: src/tvk_main.pas:429
+#: src/tvk_main.pas:430
 msgid "tVKey %s · Windows · bản thử nghiệm"
 msgstr ""
 
-#: src/tvk_main.pas:430
+#: src/tvk_main.pas:431
 msgid "Bộ gõ tiếng Việt của tinsoftware: gọn, chạy ngay, không cần cài."
 msgstr ""
 
-#: src/tvk_main.pas:433
+#: src/tvk_main.pas:434
 msgid "Quyền riêng tư"
 msgstr ""
 
-#: src/tvk_main.pas:434
+#: src/tvk_main.pas:435
 msgid "tVKey không ghi lại và không gửi phím bạn gõ đi đâu. Dòng đang gõ chỉ nằm trong bộ nhớ và bị xoá khi bạn chuyển chỗ gõ."
 msgstr ""
 
-#: src/tvk_main.pas:435
+#: src/tvk_main.pas:436
 msgid "Ô mật khẩu chuẩn của Windows: phím đi thẳng. Ô mật khẩu trong trình duyệt không nhận ra được, hãy tắt tiếng Việt khi gõ."
 msgstr ""
 
-#: src/tvk_main.pas:436
+#: src/tvk_main.pas:437
 msgid "Cài đặt lưu ở: %s"
 msgstr ""
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:438
 msgid "Giới hạn"
 msgstr ""
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:439
 msgid "Không gõ được vào cửa sổ đang chạy quyền quản trị, trừ khi tVKey cũng chạy quyền đó."
 msgstr ""
 
-#: src/tvk_main.pas:439
+#: src/tvk_main.pas:440
 msgid "Đừng bật cùng lúc với bộ gõ khác như UniKey, EVKey hay bàn phím tiếng Việt của Windows."
 msgstr ""
 
-#: src/tvk_main.pas:440
+#: src/tvk_main.pas:441
 msgid "Giấy phép"
 msgstr ""
 
-#: src/tvk_main.pas:463
+#: src/tvk_main.pas:464
 msgid "Gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:468
+#: src/tvk_main.pas:469
 msgid "Chuyển bảng mã"
 msgstr ""
 
-#: src/tvk_main.pas:469
+#: src/tvk_main.pas:470
 msgid "Đổi địa chỉ cũ sang mới"
 msgstr ""
 
-#: src/tvk_main.pas:470
+#: src/tvk_main.pas:471
 msgid "Cài đặt"
 msgstr ""
 
-#: src/tvk_main.pas:472
+#: src/tvk_main.pas:473
 msgid "Thoát tVKey"
 msgstr ""
 
-#: src/tvk_main.pas:539
+#: src/tvk_main.pas:540
 msgid "Không lưu được cài đặt vào %s"
 msgstr ""
 
-#: src/tvk_main.pas:559
+#: src/tvk_main.pas:560
 msgid "Đang tắt tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:565
+#: src/tvk_main.pas:566
 msgid "Bấm nút hoặc nhấn %s để đổi."
 msgstr ""
 
-#: src/tvk_main.pas:567
+#: src/tvk_main.pas:568
 msgid "Bấm nút hoặc biểu tượng ở khay để đổi."
 msgstr ""
 
-#: src/tvk_main.pas:578
+#: src/tvk_main.pas:579
 msgid "đang tắt"
 msgstr ""
 
-#: src/tvk_main.pas:652
+#: src/tvk_main.pas:653
 msgid "tVKey vẫn chạy ở khay hệ thống. Chuột phải vào biểu tượng để thoát."
 msgstr ""
 
-#: src/tvk_main.pas:745
+#: src/tvk_main.pas:746
 msgid "Clipboard đang giữ ảnh hoặc tệp nên tVKey không cứu chữ ở vùng chọn, để khỏi làm mất."
 msgstr ""
 
-#: src/tvk_main.pas:817
+#: src/tvk_main.pas:818
 msgid "Dán văn bản vào ô trên."
 msgstr ""
 
-#: src/tvk_main.pas:824
+#: src/tvk_main.pas:825
 msgid "Nhận ra: %s."
 msgstr ""
 
-#: src/tvk_main.pas:831
+#: src/tvk_main.pas:832
 msgid "TCVN3 không lưu được chữ hoa có dấu thanh; muốn hiện hoa hãy dùng phông .VnTimeH."
 msgstr ""
 
-#: src/tvk_main.pas:845
+#: src/tvk_main.pas:846
 msgid "Mọi tệp"
 msgstr ""
 
-#: src/tvk_main.pas:852
+#: src/tvk_main.pas:853
 msgid "Tệp lớn hơn 5 MB."
 msgstr ""
 
-#: src/tvk_main.pas:868
+#: src/tvk_main.pas:869
 msgid "Không mở được tệp."
 msgstr ""
 
-#: src/tvk_main.pas:879 src/tvk_main.pas:938
+#: src/tvk_main.pas:880 src/tvk_main.pas:939
 msgid "Tệp văn bản"
 msgstr ""
 
-#: src/tvk_main.pas:925
+#: src/tvk_main.pas:926
 msgid "Dán địa chỉ vào ô trên."
 msgstr ""
 
-#: src/tvk_main.pas:927
+#: src/tvk_main.pas:928
 msgid "Đã đổi %d · cần xem lại %d · vốn đã mới %d · chưa đổi được %d"
 msgstr ""
 
