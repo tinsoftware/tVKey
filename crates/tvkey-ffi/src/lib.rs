@@ -243,13 +243,46 @@ pub unsafe extern "C" fn tvk_suggest(e: *mut TvkEngine, p: *const u8, len: usize
 #[no_mangle]
 pub unsafe extern "C" fn tvk_address(e: *mut TvkEngine, p: *const u8, len: usize) -> u32 {
     let (Some(t), Some(s)) = (get(e), text(p, len)) else { return 0 };
+    put_lines(t, s.lines().map(tvkey_tools::address::convert_line))
+}
+
+fn put_lines(t: &mut TvkEngine, lines: impl IntoIterator<Item = tvkey_tools::address::Line>) -> u32 {
     t.text.clear();
     let mut n = 0;
-    for l in s.lines().map(tvkey_tools::address::convert_line) {
+    for l in lines {
         t.text.push_str(&format!("{}\t{}\t{}\n", l.status as u32, l.text, l.note));
         n += 1;
     }
     n
+}
+
+/// Làm sạch danh sách, mỗi dòng một ô. Trả về số dòng; kết quả như `tvk_address`, nhưng chữ có thể chứa TAB
+/// (nhiều cột): trạng thái đứng trước TAB đầu tiên, ghi chú sau TAB cuối cùng. Trạng thái 3: vốn đã sạch.
+///
+/// `kind`: 0 văn bản, 1 họ tên, 2 họ tên tách ba cột, 3 điện thoại có cách, 4 điện thoại liền, 5 ngày, 6 số tiền,
+/// 7 mã số thuế / CCCD. `flags`: bit 0–1 dòng trùng (0 không xét, 1 đánh dấu, 2 bỏ), bit 2 sắp xếp, bit 3 sửa chính tả,
+/// bit 4–5 kiểu đặt dấu (0 giữ, 1 hòa, 2 hoà).
+/// # Safety
+/// `p` trỏ tới `len` byte đọc được.
+#[no_mangle]
+pub unsafe extern "C" fn tvk_clean(e: *mut TvkEngine, p: *const u8, len: usize, kind: u32, flags: u32) -> u32 {
+    use tvkey_tools::{clean, spell::ToneStyle};
+    let (Some(t), Some(s), Some(kind)) = (get(e), text(p, len), clean::Kind::from_id(kind)) else { return 0 };
+    let o = clean::Options {
+        duplicates: match flags & 3 {
+            1 => clean::Duplicates::Mark,
+            2 => clean::Duplicates::Remove,
+            _ => clean::Duplicates::Ignore,
+        },
+        sort: flags & 4 != 0,
+        spell: flags & 8 != 0,
+        tone: match flags >> 4 & 3 {
+            1 => ToneStyle::Old,
+            2 => ToneStyle::Modern,
+            _ => ToneStyle::Keep,
+        },
+    };
+    put_lines(t, clean::clean(s, kind, &o))
 }
 
 /// Cấp vùng nhớ để JavaScript ghi chuỗi vào WebAssembly. Trả lại bằng `tvk_dealloc` cùng độ dài.

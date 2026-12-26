@@ -1,6 +1,6 @@
 //! Cấu trúc âm tiết tiếng Việt: phụ âm đầu + vần + dấu thanh.
 
-use crate::chars::{decompose, is_vowel, Mark, Tone};
+use crate::chars::{compose, decompose, is_vowel, Mark, Tone};
 
 /// Một chữ cái đang gõ (chưa kèm dấu thanh – thanh thuộc về cả âm tiết).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -158,4 +158,24 @@ pub fn is_vietnamese_syllable(word: &str) -> bool {
     }
     // không dấu thanh vẫn chấp nhận âm tiết tắc ("cac") – chữ đang viết không dấu
     valid(&ls, tone, false) || (tone == Tone::None && valid(&ls, Tone::Acute, false))
+}
+
+/// Đặt lại dấu thanh đúng chỗ: "qúa" → "quá", "hòan" → "hoàn". `modern`: hoà, thuý; ngược lại: hòa, thúy.
+/// None nếu không phải một âm tiết tiếng Việt.
+pub fn place_tone(word: &str, modern: bool) -> Option<alloc::string::String> {
+    if !is_vietnamese_syllable(word) {
+        return None;
+    }
+    let (mut ls, mut tone) = (alloc::vec::Vec::new(), Tone::None);
+    for c in word.chars() {
+        let (base, mark, t, upper) = decompose(c);
+        if t != Tone::None {
+            tone = t;
+        }
+        ls.push(Letter { base, mark, upper, auto: false, from_w: false });
+    }
+    let at = tone_index(&ls, modern);
+    let put =
+        |(i, l): (usize, &Letter)| compose(l.base, l.mark, if Some(i) == at { tone } else { Tone::None }, l.upper);
+    Some(ls.iter().enumerate().map(put).collect())
 }

@@ -1,6 +1,6 @@
 # Công cụ văn bản
 
-Nằm ở `crates/tvkey-tools`, chạy không cần mạng. Kiểm thử: `crates/tvkey-tools/tests/tools.rs`.
+Nằm ở `crates/tvkey-tools`, chạy không cần mạng. Kiểm thử: `crates/tvkey-tools/tests/`.
 
 ## Chuyển bảng mã
 
@@ -36,6 +36,31 @@ tiết đúng vẫn bị đổi, nên luôn phải do người dùng bấm.
 
 Quy tắc cho vỏ: chỉ gợi ý, không tự chèn; chỉ giữ phím Tab khi đang có gợi ý; Esc để ẩn; tắt được; không bao giờ chạy trong ô mật khẩu.
 Không gợi ý cho số trần dưới 100.000, số bắt đầu bằng 0 (điện thoại), "23 tháng 3" (ngày dương).
+
+## Làm sạch dữ liệu
+
+Dán một cột từ Excel, mỗi dòng một ô. Dòng không chắc có ghi chú; dòng không đọc được giữ nguyên và ghi lý do.
+
+| Loại | Việc làm |
+|---|---|
+| Văn bản | Unicode dựng sẵn, bỏ ký tự ẩn và khoảng trắng thừa, đổi chữ eth (Ð) giống hệt Đ, sửa dấu câu dính nhầm; tuỳ chọn sửa chính tả |
+| Họ tên | Viết hoa đầu từ; tách họ, đệm, tên (biết Tôn Thất, Tôn Nữ, Âu Dương) |
+| Điện thoại | Bỏ +84 và dấu ngăn, thêm số 0 Excel làm mất, đổi đầu số 11 số cũ, kiểm tra đầu số |
+| Ngày | Về `dd/mm/yyyy`; nhận số ngày của Excel; ngày viết kiểu Mỹ thì ghi chú |
+| Số tiền | Về số trần: `1tr25` → 1250000 |
+| Mã số thuế, CCCD | Kiểm tra số kiểm tra (MST), mã tỉnh và độ dài (CCCD). Không tra cứu mã có tồn tại hay không |
+
+- **Dòng trùng:** không phân biệt hoa thường, khoảng trắng, kiểu đặt dấu (hòa / hoà). Dòng gõ thiếu dấu chỉ được đánh dấu, không bao giờ tự bỏ.
+- **Sắp xếp:** a ă â b c d đ…, thanh ngang huyền hỏi ngã sắc nặng; họ tên xếp theo tên trước.
+
+## Chính tả
+
+- Luật phụ âm đầu: nghành → ngành, gế → ghế. Đặt dấu sai chỗ: qúa → quá. hòa / hoà giữ như người viết.
+- Hơn 200 cặp từ hay sai trong `crates/tvkey-tools/data/chinh-ta.txt` (tự soạn). Cặp phụ thuộc ngữ cảnh chỉ báo để xem lại.
+- Khi đang gõ chỉ gợi ý lỗi chắc chắn, nhấn Tab mới sửa.
+- **Không bắt được** từ đúng chính tả nhưng dùng sai nghĩa, trừ khi có trong danh sách.
+
+Thử ngày 26/12/2026 trên khoảng 456.000 từ (UD Vietnamese, PhoNER, Tatoeba): báo 27 chỗ chính tả và 31 chỗ đặt dấu, đọc lại thì hầu hết là lỗi thật.
 
 ## Địa chỉ cũ → địa chỉ mới
 

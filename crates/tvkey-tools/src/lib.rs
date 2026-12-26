@@ -3,9 +3,11 @@
 
 pub mod address;
 pub mod charset;
+pub mod clean;
 pub mod lunar;
 pub mod money;
 mod rescue;
+pub mod spell;
 mod suggest;
 
 pub use rescue::rescue;

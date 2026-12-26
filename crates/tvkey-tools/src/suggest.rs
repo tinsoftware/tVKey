@@ -4,7 +4,7 @@ use tvkey_core::{nfc, strip_marks};
 
 use crate::address::{self, Outcome};
 use crate::lunar::{describe, from_solar, to_solar, Date, LunarDate, YEARS};
-use crate::money;
+use crate::{money, spell};
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Suggestion {
@@ -55,6 +55,10 @@ pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
             Suggestion { delete, insert: format!("{} đồng ({text})", money::grouped(a.value)), note: String::new() },
             Suggestion { delete, insert: text, note: String::new() },
         ];
+    }
+    if let Some(f) = spell::last(before) {
+        let delete = before[f.start..].chars().count();
+        return vec![Suggestion { delete, insert: f.to, note: "chính tả".into() }];
     }
     Vec::new()
 }

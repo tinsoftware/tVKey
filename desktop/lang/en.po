@@ -11,291 +11,371 @@ msgstr ""
 msgid "Bộ gõ tiếng Việt"
 msgstr "Vietnamese input method"
 
-#: src/tvk_main.pas:291
-msgid "Giới thiệu tVKey"
-msgstr "About tVKey"
-
-#: src/tvk_main.pas:298
-msgid "Đổi ngôn ngữ giao diện"
-msgstr "Change interface language"
-
-#: src/tvk_main.pas:316
-msgid "Bộ gõ"
-msgstr "Typing"
-
-#: src/tvk_main.pas:318 src/tvk_main.pas:554
-msgid "Đang gõ tiếng Việt"
-msgstr "Typing Vietnamese"
-
-#: src/tvk_main.pas:321
-msgid "Kiểu gõ"
-msgstr "Input method"
-
-#: src/tvk_main.pas:322
-msgid "Phím bật / tắt tiếng Việt"
-msgstr "Turn Vietnamese on / off"
-
-#: src/tvk_main.pas:322 src/tvk_main.pas:323
-msgid "Không dùng"
-msgstr "Not used"
-
-#: src/tvk_main.pas:323
-msgid "Phím cứu chữ"
-msgstr "Rescue shortcut"
-
-#: src/tvk_main.pas:324
-msgid "Quên bật bộ gõ, lỡ gõ \"tieengs vieetj\"? Nhấn phím cứu chữ là thành \"tiếng việt\". Chữ cũ hơn thì bôi đen rồi nhấn."
-msgstr "Forgot to turn tVKey on and typed \"tieengs vieetj\"? Press the rescue shortcut to get \"tiếng việt\". For older text, select it first."
-
-#: src/tvk_main.pas:325
-msgid "Khi gõ"
-msgstr "While typing"
-
-#: src/tvk_main.pas:326
-msgid "Gợi ý số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)"
-msgstr "Suggest amounts in words, lunar dates and new addresses (Tab inserts)"
-
-#: src/tvk_main.pas:327
-msgid "Kiểm tra chính tả âm tiết"
-msgstr "Check syllable spelling"
-
-#: src/tvk_main.pas:328
-msgid "Tự trả lại phím gốc khi từ không phải tiếng Việt"
-msgstr "Restore the original keys when a word is not Vietnamese"
-
-#: src/tvk_main.pas:329
-msgid "Cho gõ dấu ở cuối từ"
-msgstr "Allow tone keys at the end of a word"
-
-#: src/tvk_main.pas:330
-msgid "Đặt dấu kiểu mới: hoà, thuý (tắt: hòa, thúy)"
-msgstr "New tone placement: hoà, thuý (off: hòa, thúy)"
-
-#: src/tvk_main.pas:331
-msgid "Ứng dụng"
-msgstr "Applications"
-
-#: src/tvk_main.pas:332
-msgid "Khởi động cùng Windows"
-msgstr "Start with Windows"
-
-#: src/tvk_main.pas:333
-msgid "Nhớ bật / tắt riêng cho từng ứng dụng"
-msgstr "Remember on / off for each application"
-
-#: src/tvk_main.pas:334
-msgid "Sửa lỗi lặp chữ ở thanh địa chỉ trình duyệt và Excel"
-msgstr "Fix repeated letters in browser address bars and Excel"
-
-#: src/tvk_main.pas:335
-msgid "Không gõ tiếng Việt trong"
-msgstr "No Vietnamese typing in"
-
-#: src/tvk_main.pas:343
-msgid "Tên tệp chương trình, cách nhau bằng dấu phẩy."
-msgstr "Program file names, separated by commas."
-
-#: src/tvk_main.pas:346
-msgid "Gõ tắt"
-msgstr "Shortcuts"
-
-#: src/tvk_main.pas:348
-msgid "Bật gõ tắt"
-msgstr "Turn on typing shortcuts"
-
-#: src/tvk_main.pas:349
-msgid "Mỗi dòng một mục: chữ tắt = chữ đầy đủ. Gõ chữ tắt rồi nhấn phím cách. Dùng \\n để xuống dòng."
-msgstr "One per line: short form = full text. Type the short form, then press Space. Use \\n for a new line."
-
-#: src/tvk_main.pas:358
-msgid "Bảng mã"
-msgstr "Convert"
-
-#: src/tvk_main.pas:361
-msgid "Từ"
-msgstr "From"
-
-#: src/tvk_main.pas:362
-msgid "Tự nhận biết"
-msgstr "Detect automatically"
-
-#: src/tvk_main.pas:362 src/tvk_main.pas:379
-msgid "Unicode dựng sẵn"
-msgstr "Unicode precomposed"
-
-#: src/tvk_main.pas:362 src/tvk_main.pas:379
-msgid "Unicode tổ hợp"
-msgstr "Unicode decomposed"
-
-#: src/tvk_main.pas:363
-msgid "UTF-8 bị lỗi hiển thị"
-msgstr "Broken UTF-8"
-
-#: src/tvk_main.pas:366
-msgid "Mở tệp .txt"
-msgstr "Open .txt file"
-
-#: src/tvk_main.pas:378
-msgid "Sang"
-msgstr "To"
-
-#: src/tvk_main.pas:380
-msgid "Không dấu"
-msgstr "No diacritics"
-
-#: src/tvk_main.pas:383 src/tvk_main.pas:422
-msgid "Sao chép"
-msgstr "Copy"
-
-#: src/tvk_main.pas:392
-msgid "Chuyển chữ đang sao chép (clipboard)"
-msgstr "Convert copied text (clipboard)"
-
-#: src/tvk_main.pas:395
-msgid "Địa chỉ"
-msgstr "Address"
-
-#: src/tvk_main.pas:397
-msgid "Đổi địa chỉ trước 01/07/2025 sang địa chỉ hai cấp. Mỗi dòng một địa chỉ; dán thẳng cột từ Excel được."
-msgstr "Convert addresses from before 1 July 2025 to the two-level form. One address per line; you can paste columns straight from Excel."
-
-#: src/tvk_main.pas:418
+#: src/tvk_main.pas:315
 msgid "Thêm cột ghi chú cho dòng cần xem lại"
 msgstr "Add a note column for lines to check"
 
-#: src/tvk_main.pas:423
+#: src/tvk_main.pas:319 src/tvk_main.pas:421
+msgid "Sao chép"
+msgstr "Copy"
+
+#: src/tvk_main.pas:320
 msgid "Mở tệp .txt, .csv"
 msgstr "Open .txt, .csv"
 
-#: src/tvk_main.pas:425
+#: src/tvk_main.pas:329
+msgid "Giới thiệu tVKey"
+msgstr "About tVKey"
+
+#: src/tvk_main.pas:336
+msgid "Đổi ngôn ngữ giao diện"
+msgstr "Change interface language"
+
+#: src/tvk_main.pas:354
+msgid "Bộ gõ"
+msgstr "Typing"
+
+#: src/tvk_main.pas:356 src/tvk_main.pas:590
+msgid "Đang gõ tiếng Việt"
+msgstr "Typing Vietnamese"
+
+#: src/tvk_main.pas:359
+msgid "Kiểu gõ"
+msgstr "Input method"
+
+#: src/tvk_main.pas:360
+msgid "Phím bật / tắt tiếng Việt"
+msgstr "Turn Vietnamese on / off"
+
+#: src/tvk_main.pas:360 src/tvk_main.pas:361
+msgid "Không dùng"
+msgstr "Not used"
+
+#: src/tvk_main.pas:361
+msgid "Phím cứu chữ"
+msgstr "Rescue shortcut"
+
+#: src/tvk_main.pas:362
+msgid "Quên bật bộ gõ, lỡ gõ \"tieengs vieetj\"? Nhấn phím cứu chữ là thành \"tiếng việt\". Chữ cũ hơn thì bôi đen rồi nhấn."
+msgstr "Forgot to turn tVKey on and typed \"tieengs vieetj\"? Press the rescue shortcut to get \"tiếng việt\". For older text, select it first."
+
+#: src/tvk_main.pas:363
+msgid "Khi gõ"
+msgstr "While typing"
+
+#: src/tvk_main.pas:364
+msgid "Gợi ý chính tả, số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)"
+msgstr "Suggest spelling fixes, amounts in words, lunar dates, new addresses (Tab inserts)"
+
+#: src/tvk_main.pas:365
+msgid "Kiểm tra chính tả âm tiết"
+msgstr "Check syllable spelling"
+
+#: src/tvk_main.pas:366
+msgid "Tự trả lại phím gốc khi từ không phải tiếng Việt"
+msgstr "Restore the original keys when a word is not Vietnamese"
+
+#: src/tvk_main.pas:367
+msgid "Cho gõ dấu ở cuối từ"
+msgstr "Allow tone keys at the end of a word"
+
+#: src/tvk_main.pas:368
+msgid "Đặt dấu kiểu mới: hoà, thuý (tắt: hòa, thúy)"
+msgstr "New tone placement: hoà, thuý (off: hòa, thúy)"
+
+#: src/tvk_main.pas:369
+msgid "Ứng dụng"
+msgstr "Applications"
+
+#: src/tvk_main.pas:370
+msgid "Khởi động cùng Windows"
+msgstr "Start with Windows"
+
+#: src/tvk_main.pas:371
+msgid "Nhớ bật / tắt riêng cho từng ứng dụng"
+msgstr "Remember on / off for each application"
+
+#: src/tvk_main.pas:372
+msgid "Sửa lỗi lặp chữ ở thanh địa chỉ trình duyệt và Excel"
+msgstr "Fix repeated letters in browser address bars and Excel"
+
+#: src/tvk_main.pas:373
+msgid "Không gõ tiếng Việt trong"
+msgstr "No Vietnamese typing in"
+
+#: src/tvk_main.pas:381
+msgid "Tên tệp chương trình, cách nhau bằng dấu phẩy."
+msgstr "Program file names, separated by commas."
+
+#: src/tvk_main.pas:384
+msgid "Gõ tắt"
+msgstr "Shortcuts"
+
+#: src/tvk_main.pas:386
+msgid "Bật gõ tắt"
+msgstr "Turn on typing shortcuts"
+
+#: src/tvk_main.pas:387
+msgid "Mỗi dòng một mục: chữ tắt = chữ đầy đủ. Gõ chữ tắt rồi nhấn phím cách. Dùng \\n để xuống dòng."
+msgstr "One per line: short form = full text. Type the short form, then press Space. Use \\n for a new line."
+
+#: src/tvk_main.pas:396
+msgid "Bảng mã"
+msgstr "Convert"
+
+#: src/tvk_main.pas:399
+msgid "Từ"
+msgstr "From"
+
+#: src/tvk_main.pas:400
+msgid "Tự nhận biết"
+msgstr "Detect automatically"
+
+#: src/tvk_main.pas:400 src/tvk_main.pas:417
+msgid "Unicode dựng sẵn"
+msgstr "Unicode precomposed"
+
+#: src/tvk_main.pas:400 src/tvk_main.pas:417
+msgid "Unicode tổ hợp"
+msgstr "Unicode decomposed"
+
+#: src/tvk_main.pas:401
+msgid "UTF-8 bị lỗi hiển thị"
+msgstr "Broken UTF-8"
+
+#: src/tvk_main.pas:404
+msgid "Mở tệp .txt"
+msgstr "Open .txt file"
+
+#: src/tvk_main.pas:416
+msgid "Sang"
+msgstr "To"
+
+#: src/tvk_main.pas:418
+msgid "Không dấu"
+msgstr "No diacritics"
+
+#: src/tvk_main.pas:430
+msgid "Chuyển chữ đang sao chép (clipboard)"
+msgstr "Convert copied text (clipboard)"
+
+#: src/tvk_main.pas:433
+msgid "Làm sạch"
+msgstr "Clean up"
+
+#: src/tvk_main.pas:435
+msgid "Dán một cột từ Excel, chọn loại dữ liệu, sao chép lại. Mỗi dòng một ô."
+msgstr "Paste an Excel column, pick the kind of data, copy it back. One cell per line."
+
+#: src/tvk_main.pas:436
+msgid "Loại dữ liệu"
+msgstr "Data"
+
+#: src/tvk_main.pas:437
+msgid "Văn bản"
+msgstr "Text"
+
+#: src/tvk_main.pas:437
+msgid "Họ tên"
+msgstr "Names"
+
+#: src/tvk_main.pas:437
+msgid "Họ tên, tách ba cột"
+msgstr "Names, three columns"
+
+#: src/tvk_main.pas:437
+msgid "Điện thoại: 0912 345 678"
+msgstr "Phone: 0912 345 678"
+
+#: src/tvk_main.pas:438
+msgid "Điện thoại: 0912345678"
+msgstr "Phone: 0912345678"
+
+#: src/tvk_main.pas:438
+msgid "Ngày tháng"
+msgstr "Dates"
+
+#: src/tvk_main.pas:438
+msgid "Số tiền"
+msgstr "Amounts"
+
+#: src/tvk_main.pas:438
+msgid "Mã số thuế, CCCD"
+msgstr "Tax and ID numbers"
+
+#: src/tvk_main.pas:441
+msgid "Dòng trùng"
+msgstr "Duplicates"
+
+#: src/tvk_main.pas:442
+msgid "Không xét"
+msgstr "Ignore"
+
+#: src/tvk_main.pas:442
+msgid "Đánh dấu"
+msgstr "Mark"
+
+#: src/tvk_main.pas:442
+msgid "Bỏ, giữ dòng đầu"
+msgstr "Remove, keep first"
+
+#: src/tvk_main.pas:446
+msgid "Sửa lỗi chính tả thường gặp"
+msgstr "Fix common misspellings"
+
+#: src/tvk_main.pas:450
+msgid "Sắp xếp theo bảng chữ cái tiếng Việt"
+msgstr "Sort in Vietnamese order"
+
+#: src/tvk_main.pas:456
+msgid "Địa chỉ"
+msgstr "Address"
+
+#: src/tvk_main.pas:458
+msgid "Đổi địa chỉ trước 01/07/2025 sang địa chỉ hai cấp. Mỗi dòng một địa chỉ; dán thẳng cột từ Excel được."
+msgstr "Convert addresses from before 1 July 2025 to the two-level form. One address per line; you can paste columns straight from Excel."
+
+#: src/tvk_main.pas:460
 msgid "Phường, xã cũ bị chia cho nhiều nơi: tVKey điền nơi nhận phần lớn và ghi các nơi còn lại để bạn xem."
 msgstr "When an old ward was split, tVKey fills in the main successor and lists the others for you to check."
 
-#: src/tvk_main.pas:428
+#: src/tvk_main.pas:463
 msgid "Giới thiệu"
 msgstr "About"
 
-#: src/tvk_main.pas:430
+#: src/tvk_main.pas:465
 msgid "tVKey %s · Windows · bản thử nghiệm"
 msgstr "tVKey %s · Windows · preview"
 
-#: src/tvk_main.pas:431
+#: src/tvk_main.pas:466
 msgid "Bộ gõ tiếng Việt của tinsoftware: gọn, chạy ngay, không cần cài."
 msgstr "Vietnamese input method by tinsoftware: small, runs right away, nothing to install."
 
-#: src/tvk_main.pas:434
+#: src/tvk_main.pas:469
 msgid "Quyền riêng tư"
 msgstr "Privacy"
 
-#: src/tvk_main.pas:435
+#: src/tvk_main.pas:470
 msgid "tVKey không ghi lại và không gửi phím bạn gõ đi đâu. Dòng đang gõ chỉ nằm trong bộ nhớ và bị xoá khi bạn chuyển chỗ gõ."
 msgstr "tVKey never records or sends what you type. The current line stays in memory only and is erased when you move elsewhere."
 
-#: src/tvk_main.pas:436
+#: src/tvk_main.pas:471
 msgid "Ô mật khẩu chuẩn của Windows: phím đi thẳng. Ô mật khẩu trong trình duyệt không nhận ra được, hãy tắt tiếng Việt khi gõ."
 msgstr "Standard Windows password boxes: keys pass straight through. Password boxes in browsers cannot be detected, so turn Vietnamese off there."
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:472
 msgid "Cài đặt lưu ở: %s"
 msgstr "Settings are stored in: %s"
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:473
 msgid "Giới hạn"
 msgstr "Limits"
 
-#: src/tvk_main.pas:439
+#: src/tvk_main.pas:474
 msgid "Không gõ được vào cửa sổ đang chạy quyền quản trị, trừ khi tVKey cũng chạy quyền đó."
 msgstr "Cannot type into windows running as administrator unless tVKey also runs as administrator."
 
-#: src/tvk_main.pas:440
+#: src/tvk_main.pas:475
 msgid "Đừng bật cùng lúc với bộ gõ khác như UniKey, EVKey hay bàn phím tiếng Việt của Windows."
 msgstr "Do not run it together with another Vietnamese input method such as UniKey, EVKey or the Windows Vietnamese keyboard."
 
-#: src/tvk_main.pas:441
+#: src/tvk_main.pas:476
 msgid "Giấy phép"
 msgstr "Licences"
 
-#: src/tvk_main.pas:464
+#: src/tvk_main.pas:499
 msgid "Gõ tiếng Việt"
 msgstr "Type Vietnamese"
 
-#: src/tvk_main.pas:469
+#: src/tvk_main.pas:504
 msgid "Chuyển bảng mã"
 msgstr "Convert text encoding"
 
-#: src/tvk_main.pas:470
+#: src/tvk_main.pas:505
+msgid "Làm sạch dữ liệu"
+msgstr "Clean up data"
+
+#: src/tvk_main.pas:506
 msgid "Đổi địa chỉ cũ sang mới"
 msgstr "Convert old addresses"
 
-#: src/tvk_main.pas:471
+#: src/tvk_main.pas:507
 msgid "Cài đặt"
 msgstr "Settings"
 
-#: src/tvk_main.pas:473
+#: src/tvk_main.pas:509
 msgid "Thoát tVKey"
 msgstr "Quit tVKey"
 
-#: src/tvk_main.pas:540
+#: src/tvk_main.pas:576
 msgid "Không lưu được cài đặt vào %s"
 msgstr "Could not save settings to %s"
 
-#: src/tvk_main.pas:560
+#: src/tvk_main.pas:596
 msgid "Đang tắt tiếng Việt"
 msgstr "Vietnamese is off"
 
-#: src/tvk_main.pas:566
+#: src/tvk_main.pas:602
 msgid "Bấm nút hoặc nhấn %s để đổi."
 msgstr "Click the button or press %s to switch."
 
-#: src/tvk_main.pas:568
+#: src/tvk_main.pas:604
 msgid "Bấm nút hoặc biểu tượng ở khay để đổi."
 msgstr "Click the button or the tray icon to switch."
 
-#: src/tvk_main.pas:579
+#: src/tvk_main.pas:615
 msgid "đang tắt"
 msgstr "off"
 
-#: src/tvk_main.pas:653
+#: src/tvk_main.pas:695
 msgid "tVKey vẫn chạy ở khay hệ thống. Chuột phải vào biểu tượng để thoát."
 msgstr "tVKey keeps running in the system tray. Right-click its icon to quit."
 
-#: src/tvk_main.pas:746
+#: src/tvk_main.pas:788
 msgid "Clipboard đang giữ ảnh hoặc tệp nên tVKey không cứu chữ ở vùng chọn, để khỏi làm mất."
 msgstr "The clipboard holds an image or files, so tVKey did not rescue the selection to avoid losing them."
 
-#: src/tvk_main.pas:818
+#: src/tvk_main.pas:860
 msgid "Dán văn bản vào ô trên."
 msgstr "Paste text into the box above."
 
-#: src/tvk_main.pas:825
+#: src/tvk_main.pas:867
 msgid "Nhận ra: %s."
 msgstr "Detected: %s."
 
-#: src/tvk_main.pas:832
+#: src/tvk_main.pas:874
 msgid "TCVN3 không lưu được chữ hoa có dấu thanh; muốn hiện hoa hãy dùng phông .VnTimeH."
 msgstr "TCVN3 cannot store toned capitals; use a .VnTimeH font to show them."
 
-#: src/tvk_main.pas:846
+#: src/tvk_main.pas:888
 msgid "Mọi tệp"
 msgstr "All files"
 
-#: src/tvk_main.pas:853
+#: src/tvk_main.pas:895
 msgid "Tệp lớn hơn 5 MB."
 msgstr "The file is larger than 5 MB."
 
-#: src/tvk_main.pas:869
+#: src/tvk_main.pas:911
 msgid "Không mở được tệp."
 msgstr "Could not open the file."
 
-#: src/tvk_main.pas:880 src/tvk_main.pas:939
+#: src/tvk_main.pas:922 src/tvk_main.pas:1000 src/tvk_main.pas:1019
 msgid "Tệp văn bản"
 msgstr "Text files"
 
-#: src/tvk_main.pas:926
+#: src/tvk_main.pas:992
+msgid "Dán dữ liệu vào ô trên."
+msgstr "Paste data into the box above."
+
+#: src/tvk_main.pas:993
+msgid "Đã sửa %d · cần xem lại %d · vốn đã sạch %d · chưa xử lý được %d"
+msgstr "Fixed %d · to check %d · already clean %d · not handled %d"
+
+#: src/tvk_main.pas:1011
 msgid "Dán địa chỉ vào ô trên."
 msgstr "Paste addresses into the box above."
 
-#: src/tvk_main.pas:928
+#: src/tvk_main.pas:1012
 msgid "Đã đổi %d · cần xem lại %d · vốn đã mới %d · chưa đổi được %d"
 msgstr "Converted %d · to check %d · already new %d · not converted %d"
 
@@ -373,4 +453,7 @@ msgstr "Windows did not let tVKey read the keyboard. Antivirus software may be b
 
 #~ msgid "Gợi ý số tiền thành chữ và ngày âm lịch (nhấn Tab để chèn)"
 #~ msgstr "Suggest amounts in words and lunar dates (press Tab to insert)"
+
+#~ msgid "Gợi ý số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)"
+#~ msgstr "Suggest amounts in words, lunar dates and new addresses (Tab inserts)"
 

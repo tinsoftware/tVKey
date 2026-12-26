@@ -45,6 +45,8 @@ type
     function Rescue(const S: string): string;
     { mỗi dòng ra: trạng thái (0–4, xem tvkey.h), TAB, địa chỉ, TAB, ghi chú }
     function Address(const S: string): string;
+    { cùng dạng, nhưng chữ có thể chứa TAB: ghi chú nằm sau TAB cuối cùng }
+    function Clean(const S: string; Kind, Flags: LongWord): string;
     function Suggest(const Before: string; Y, M, D: Word): THints;
   end;
 
@@ -78,6 +80,7 @@ function tvk_detect_charset(p: PAnsiChar; n: SizeUInt): LongWord; cdecl; externa
 function tvk_convert(e: Pointer; p: PAnsiChar; n: SizeUInt; f, t: LongWord): LongWord; cdecl; external LIB;
 function tvk_rescue(e: Pointer; p: PAnsiChar; n: SizeUInt): LongWord; cdecl; external LIB;
 function tvk_address(e: Pointer; p: PAnsiChar; n: SizeUInt): LongWord; cdecl; external LIB;
+function tvk_clean(e: Pointer; p: PAnsiChar; n: SizeUInt; k, f: LongWord): LongWord; cdecl; external LIB;
 function tvk_suggest(e: Pointer; p: PAnsiChar; n: SizeUInt; today: LongWord): LongWord; cdecl; external LIB;
 
 function Str(P: PAnsiChar; N: SizeUInt): string;
@@ -189,6 +192,13 @@ function TCore.Address(const S: string): string;
 begin
   Result := '';
   if (S <> '') and (tvk_address(FE, PAnsiChar(S), Length(S)) <> 0) then
+    Result := ResultText;
+end;
+
+function TCore.Clean(const S: string; Kind, Flags: LongWord): string;
+begin
+  Result := '';
+  if (S <> '') and (tvk_clean(FE, PAnsiChar(S), Length(S), Kind, Flags) <> 0) then
     Result := ResultText;
 end;
 

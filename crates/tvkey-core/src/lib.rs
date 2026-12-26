@@ -15,4 +15,4 @@ mod syllable;
 pub use chars::{compose, decompose, nfc, nfd, strip_marks, Mark, Tone};
 pub use engine::{Edit, Engine, Options};
 pub use method::Method;
-pub use syllable::is_vietnamese_syllable;
+pub use syllable::{is_vietnamese_syllable, place_tone};

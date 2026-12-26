@@ -68,6 +68,10 @@ uint32_t tvk_suggest(TvkEngine *e, const uint8_t *before_caret, size_t len, uint
 /* Địa chỉ cũ → mới, mỗi dòng một địa chỉ. Trả về số dòng; mỗi dòng: trạng thái TAB địa chỉ TAB ghi chú.
    0 trống, 1 đã đổi, 2 cần xem lại, 3 vốn đã mới, 4 không đổi được (giữ nguyên). */
 uint32_t tvk_address(TvkEngine *e, const uint8_t *text, size_t len);
+/* Làm sạch danh sách. Mỗi dòng: trạng thái, TAB đầu, chữ (có thể chứa TAB), TAB cuối, ghi chú. Trạng thái 3: vốn đã sạch.
+   kind: 0 văn bản, 1 họ tên, 2 họ tên tách cột, 3 điện thoại có cách, 4 điện thoại liền, 5 ngày, 6 số tiền, 7 MST / CCCD.
+   flags: bit 0-1 dòng trùng (0 không xét, 1 đánh dấu, 2 bỏ), 4 sắp xếp, 8 sửa chính tả, bit 4-5 đặt dấu (0 giữ, 1 hòa, 2 hoà). */
+uint32_t tvk_clean(TvkEngine *e, const uint8_t *text, size_t len, uint32_t kind, uint32_t flags);
 
 uint8_t *tvk_alloc(size_t len);
 void tvk_dealloc(uint8_t *p, size_t len);

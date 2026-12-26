@@ -47,13 +47,15 @@ nav a[aria-current=page]{border-color:var(--act);color:var(--act)}
 #hints button{border:0;background:var(--t);color:#0f172a;text-align:left;padding:7px 14px}#hints small{font:14px "Exo 2",sans-serif;display:block}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}.cv textarea{min-height:270px;font-size:18px;border:0;resize:vertical}
 .cv .top{min-height:44px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:#fff}.cv .top label{font-weight:600}.cv select{flex:1 1 190px;max-width:100%}
-#cvnote,#adnote{color:#fff;margin:14px 0 0;min-height:1.55em}
+#cvnote,#adnote,#clnote{color:#fff;margin:14px 0 0;min-height:1.55em}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(max-width:480px){header .in{gap:8px;padding-inline:14px}.name{font-size:21px}nav a{padding-inline:7px;font-size:15px}header button{padding:0 10px}}
+.ck{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px;color:#fff}.ck label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px}.ck label:has(:disabled){opacity:.6;cursor:default}
+nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><div class="in"><span class="name"><b>t</b>VKey</span><nav><a href="#go" data-en="Type">Gõ thử</a><a href="#bang-ma" data-en="Convert">Bảng mã</a><a href="#dia-chi" data-en="Address">Địa chỉ</a></nav><button id="lang" type="button">English</button></div></header>
+<header><div class="in"><span class="name"><b>t</b>VKey</span><nav><a href="#go" data-en="Type">Gõ thử</a><a href="#bang-ma" data-en="Convert">Bảng mã</a><a href="#lam-sach" data-en="Clean">Làm sạch</a><a href="#dia-chi" data-en="Address">Địa chỉ</a></nav><button id="lang" type="button">English</button></div></header>
 <div id="err" role="alert" hidden></div>
 <main>
 <div id="v-go">
@@ -104,6 +106,24 @@ nav a[aria-current=page]{border-color:var(--act);color:var(--act)}
   <div class="ex tall" id="cvex"></div>
 </div></section>
 </div>
+<div id="v-lam-sach" hidden>
+<div class="desk"><div class="in">
+  <h1 data-en="Clean up Vietnamese data">Làm sạch dữ liệu tiếng Việt</h1>
+  <div class="cv">
+    <div><div class="top"><label for="kind" data-en="Data">Loại dữ liệu</label><select id="kind"></select></div>
+      <textarea id="dirty" spellcheck="false" wrap="off" aria-label="Dữ liệu gốc"></textarea></div>
+    <div><div class="top"><label for="dup" data-en="Duplicates">Dòng trùng</label><select id="dup"></select><button type="button" id="clcopy" data-en="Copy">Sao chép</button></div>
+      <textarea id="clean" readonly spellcheck="false" wrap="off" aria-label="Kết quả"></textarea></div>
+  </div>
+  <div class="ck"><label><input type="checkbox" id="clspell" checked><span data-en="Fix common misspellings">Sửa lỗi chính tả thường gặp</span></label><label><input type="checkbox" id="clsort"><span data-en="Sort in Vietnamese order">Sắp xếp theo bảng chữ cái tiếng Việt</span></label></div>
+  <p id="clnote" aria-live="polite"></p>
+</div></div>
+<section style="border:0"><div class="in">
+  <h2 data-en="Tap a sample to try it">Bấm một mẫu để thử</h2>
+  <p class="mute" data-en="Paste one Excel column, one cell per line. Hidden characters, stray spaces and mixed Unicode forms are always fixed. Lines that cannot be read are left as they are, with the reason.">Dán một cột từ Excel, mỗi dòng một ô. Ký tự ẩn, khoảng trắng thừa và Unicode lẫn lộn luôn được sửa. Dòng không đọc được thì giữ nguyên và ghi lý do.</p>
+  <div class="ex tall" id="clex"></div>
+</div></section>
+</div>
 <div id="v-dia-chi" hidden>
 <div class="desk"><div class="in">
   <h1 data-en="Old address to new address">Đổi địa chỉ cũ sang địa chỉ mới</h1>
@@ -149,7 +169,7 @@ try { cfg = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('tvkey') ?? '{}') 
 const save = () => { try { localStorage.setItem('tvkey', JSON.stringify(cfg)); } catch {} };
 const T = (vi, en) => (cfg.lang === 'en' ? en : vi);
 
-const TRICKS = ['1250000', 'cọc 500k', 'giá 1,5 triệu', 'rằm tháng giêng 2027', 'mùng 10 tháng 3', '23 tháng chạp', 'tết 2028', 'hôm nay âm', 'P. Bến Nghé, Q.1, TP.HCM'];
+const TRICKS = ['1250000', 'cọc 500k', 'giá 1,5 triệu', 'rằm tháng giêng 2027', 'mùng 10 tháng 3', '23 tháng chạp', 'tết 2028', 'hôm nay âm', 'bổ xung', 'P. Bến Nghé, Q.1, TP.HCM'];
 const ADDRESSES = ['12 Lê Lợi, P. Bến Nghé, Q.1, TP.HCM', 'Thôn 3, xã Tam Hợp, huyện Bình Xuyên, Vĩnh Phúc', 'P. Đa Kao, Quận 1, TP.HCM', 'Cầu cảng, huyện Côn Đảo, Bà Rịa - Vũng Tàu'];
 const SETS = [
   [CHARSET.unicode, 'Unicode dựng sẵn', 'Unicode precomposed'],
@@ -203,6 +223,7 @@ const render = () => {
   }));
   renderSets();
   renderAddress();
+  renderClean();
   count();
 };
 // ---- gợi ý "gõ ra kết quả"
@@ -279,14 +300,38 @@ const renderAddress = () => {
   })));
   address();
 };
+// ---- làm sạch
+const KINDS = [['Văn bản', 'Text'], ['Họ tên', 'Names'], ['Họ tên, tách ba cột', 'Names, three columns'], ['Điện thoại: 0912 345 678', 'Phone: 0912 345 678'],
+  ['Điện thoại: 0912345678', 'Phone: 0912345678'], ['Ngày tháng', 'Dates'], ['Số tiền', 'Amounts'], ['Mã số thuế, CCCD', 'Tax and ID numbers']];
+const DUPS = [['Không xét', 'Ignore'], ['Đánh dấu', 'Mark'], ['Bỏ, giữ dòng đầu', 'Remove, keep first']];
+const DIRTY = [[0, 'Nghành y tế  đang bổ xung hồ sơ ,sát nhập 3 xã .'], [1, 'NGUYỄN  văn AN'], [2, 'trần thị minh khai'], [3, '+84 912.345.678'], [3, '0168 123 4567'], [5, 'ngày 5 tháng 3 năm 2026'], [6, '1tr25']];
+const clean = () => {
+  const k = +$('kind').value, list = demo.clean($('dirty').value, k, +$('dup').value | ($('clsort').checked ? 4 : 0) | ($('clspell').checked ? 8 : 0));
+  const n = [0, 0, 0, 0, 0];
+  for (const l of list) n[l.status]++;
+  $('clspell').disabled = k !== 0;
+  $('clean').value = list.map((l) => (l.note ? `${l.text}\t${l.note}` : l.text)).join('\n');
+  $('clnote').textContent = list.length > n[0]
+    ? T(`Đã sửa ${n[1]} · cần xem lại ${n[2]} · vốn đã sạch ${n[3]} · chưa xử lý được ${n[4]}`, `Fixed ${n[1]} · to check ${n[2]} · already clean ${n[3]} · not handled ${n[4]}`)
+    : T('Dán dữ liệu vào ô bên trái.', 'Paste data into the first box.');
+};
+const renderClean = () => {
+  for (const [id, list] of [['kind', KINDS], ['dup', DUPS]]) {
+    const v = $(id).value || '0'; $(id).replaceChildren(...list.map(([vi, en], i) => new Option(T(vi, en), i))); $(id).value = v;
+  }
+  $('clex').replaceChildren(...DIRTY.map(([k, t]) => row(t, demo.clean(t, k, 8)[0].text.replaceAll('\t', ' | '), () => {
+    $('dirty').value = t; $('kind').value = k; clean();
+  })));
+  clean();
+};
 const row = (left, right, run) => {
   const b = document.createElement('button'), k = document.createElement('kbd'), s = document.createElement('span');
   b.type = 'button'; k.textContent = left; s.textContent = right; b.append(k, s); b.onclick = run;
   return b;
 };
 const route = () => {
-  const at = ['bang-ma', 'dia-chi'].find((v) => location.hash === '#' + v) ?? 'go';
-  for (const v of ['go', 'bang-ma', 'dia-chi']) $('v-' + v).hidden = v !== at;
+  const at = ['bang-ma', 'lam-sach', 'dia-chi'].find((v) => location.hash === '#' + v) ?? 'go';
+  for (const v of ['go', 'bang-ma', 'lam-sach', 'dia-chi']) $('v-' + v).hidden = v !== at;
   for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', false);
   document.querySelector(`nav a[href="#${at}"]`).setAttribute('aria-current', 'page');
 };
@@ -346,6 +391,11 @@ try {
     // Tệp cũ không phải UTF-8: đọc từng byte như Windows-1252 rồi để bộ chuyển mã xử lý.
     try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { text = new TextDecoder('windows-1252').decode(buf); }
     $('src').value = text; $('from').value = 'auto'; $('file').value = ''; convert();
+  };
+  for (const id of ['dirty', 'kind', 'dup', 'clsort', 'clspell']) $(id).addEventListener('input', clean);
+  $('clcopy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('clean').value); $('clcopy').textContent = T('Đã sao chép', 'Copied'); } catch { $('clean').select(); $('clcopy').textContent = T('Nhấn Ctrl+C', 'Press Ctrl+C'); }
+    setTimeout(render, 1500);
   };
   $('old').addEventListener('input', address);
   $('adcopy').onclick = async () => {

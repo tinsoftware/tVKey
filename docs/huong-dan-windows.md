@@ -14,9 +14,12 @@ Bản này chưa ký số nên Windows SmartScreen có thể cảnh báo khi m�
 |---|---|
 | `Ctrl + Shift` | Bật / tắt tiếng Việt (đổi được sang `Alt + Z`) |
 | `Ctrl + Alt + Z` | Cứu chữ: sửa dòng vừa gõ khi quên bật, hoặc vùng đang bôi đen |
-| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch, địa chỉ mới); `Esc` để ẩn |
+| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch, địa chỉ mới, chính tả); `Esc` để ẩn |
 
 Bấm biểu tượng ở khay cũng bật / tắt; chuột phải để chọn kiểu gõ, chuyển bảng mã, đổi địa chỉ, mở cài đặt, thoát.
+
+## Làm sạch dữ liệu
+Mở thẻ *Làm sạch*, dán một cột từ Excel, chọn loại (văn bản, họ tên, điện thoại, ngày, số tiền, mã số thuế / CCCD), bấm *Sao chép* rồi dán lại. Dòng cần xem lại có ghi chú. Dữ liệu không rời khỏi máy.
 
 ## Đổi địa chỉ cũ sang mới
 - **Khi đang gõ:** gõ xong `P. Bến Nghé, Q.1` thì địa chỉ mới hiện ra, nhấn `Tab` để thay.

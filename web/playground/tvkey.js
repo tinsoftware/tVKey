@@ -100,11 +100,20 @@ export class TVKey {
 
   // Địa chỉ cũ → mới, mỗi dòng một địa chỉ. status: 0 trống, 1 đã đổi, 2 cần xem lại, 3 vốn đã mới, 4 không đổi được.
   address(text) {
-    const n = this.withText(text, (p, l) => this.x.tvk_address(this.e, p, l));
+    return this.lines(this.withText(text, (p, l) => this.x.tvk_address(this.e, p, l)));
+  }
+
+  // Làm sạch danh sách. kind, flags: xem tvk_clean trong tvkey.h. status 3: vốn đã sạch.
+  clean(text, kind = 0, flags = 0) {
+    return this.lines(this.withText(text, (p, l) => this.x.tvk_clean(this.e, p, l, kind, flags)));
+  }
+
+  lines(n) {
     if (!n) return [];
     return this.result().split('\n').slice(0, n).map((line) => {
-      const [status, address, note] = line.split('\t');
-      return { status: Number(status), text: address, note };
+      // chữ có thể chứa TAB (nhiều cột)
+      const a = line.indexOf('\t'), z = line.lastIndexOf('\t');
+      return { status: Number(line.slice(0, a)), text: line.slice(a + 1, z), note: line.slice(z + 1) };
     });
   }
 
