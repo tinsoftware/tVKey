@@ -62,13 +62,19 @@ function Stop-Key { Stop-Process -Id $script:p.Id -Force; $script:p.WaitForExit(
 # ảnh giao diện
 foreach ($i in 0, 1, 2, 4) { Start-Key @{ lang = 'vi' } "$i"; Shot "cai-dat-$i"; Stop-Key }
 
+# mở cửa sổ không được tự ghi đè cài đặt
+Start-Key @{ suggest = $true; spellCheck = $true } '0'; Stop-Key
+$j = Get-Content -Raw (Join-Path $env:TVK_DATA 'tvkey.json') | ConvertFrom-Json
+Same "$($j.suggest) $($j.spellCheck)" 'True True' 'mở lên không làm mất cài đặt'
+
 # trang Địa chỉ: dán danh sách như từ Excel, đọc kết quả qua UI Automation
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Start-Key @{ lang = 'vi' } '3'
 $win = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Children', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ProcessIdProperty), $script:p.Id))
-$boxes = $win.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ClassNameProperty), 'Edit')) | Sort-Object { $_.Current.BoundingRectangle.Top }
+$boxes = $win.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::ClassNameProperty), 'Edit')) | Where-Object { $_.Current.IsKeyboardFocusable -and -not $_.Current.IsOffscreen } | Sort-Object { $_.Current.BoundingRectangle.Top }
 [Windows.Forms.Clipboard]::SetText("12 Lê Lợi`tP. Bến Nghé`tQ.1`tTP.HCM`r`nP. Đa Kao, Quận 1, TP.HCM`r`n5 Lê Duẩn, Phường Bến Thành, TP.HCM`r`nThôn 3, xã Tam Hợp, huyện Bình Xuyên, Vĩnh Phúc`r`nQuận 1, TP.HCM")
-$boxes[0].SetFocus(); Combo 0x11, 0x56; Pause-Ms 700
+Write-Host "thẻ Địa chỉ: $($boxes.Count) ô"
+[void][K]::SetForegroundWindow($script:p.MainWindowHandle); $boxes[0].SetFocus(); Combo 0x11, 0x56; Pause-Ms 700
 $out = $boxes[1].GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value -split "`r?`n"
 Same $out[0] '12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh' 'địa chỉ: dán cột từ Excel'
 Same $out[1] "Phường Sài Gòn, Thành phố Hồ Chí Minh`tCó thể là: Phường Tân Định" 'địa chỉ: phường bị chia có ghi chú'

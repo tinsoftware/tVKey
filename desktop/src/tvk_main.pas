@@ -116,6 +116,7 @@ end;
 constructor TMainForm.Create(AOwner: TComponent);
 begin
   inherited CreateNew(AOwner);
+  FLoading := True;                // dựng giao diện không được ghi đè cài đặt; ShowConf mở lại
   C := LoadConf;
   Core := TCore.Create;
   Caption := AppName;
