@@ -28,6 +28,8 @@ function HookEnabled: Boolean;
 function HookWanted: Boolean;
 { bản chép an toàn của danh sách gợi ý đang hiện }
 function HookHints: THints;
+{ phím Tab có chèn gợi ý ở ứng dụng hiện tại không (bảng tính: Tab để sang ô bên) }
+function HookTab: Boolean;
 { cửa sổ gợi ý: bấm vào đây không tính là rời chỗ gõ }
 procedure HookSetHintWindow(H: PtrUInt);
 { gửi Ctrl + phím (chép, dán) mà bộ gõ không xử lý lại }
@@ -56,6 +58,7 @@ const
   { ứng dụng tự điền tiếp chữ rồi bôi đen: phím xoá đầu tiên chỉ xoá phần bôi đen }
   AUTOFILL: array[0..9] of string = ('chrome.exe', 'msedge.exe', 'firefox.exe', 'brave.exe', 'opera.exe', 'vivaldi.exe',
     'browser.exe', 'coccoc.exe', 'iexplore.exe', 'excel.exe');
+  SHEETS = ',excel.exe,et.exe,';     // Microsoft Excel, WPS Spreadsheets
 
 type
   TKbd = record
@@ -98,6 +101,7 @@ type
     FApp: string;
     FFg, FFocus: HWND;
     FLine: UnicodeString;
+    FHintLine: UnicodeString;     // dòng chữ lúc tính gợi ý; đã gõ thêm thì gợi ý hết hiệu lực
     FAppState: TStringList;
     FKb, FMs: HHOOK;
     function ToChar(const K: TKbd; Tid: DWORD): UnicodeString;
@@ -130,6 +134,7 @@ var
   GWant: Boolean = False;
   GHints: THints = nil;
   GHintWnd: HWND = 0;
+  GTab: Boolean = True;
   GReady: PRTLEvent;
   GOk: Boolean = False;
 
@@ -285,6 +290,7 @@ begin
   FFix := False;
   for i := 0 to High(AUTOFILL) do
     FFix := FFix or (AUTOFILL[i] = FApp);
+  GTab := not FConf.SheetTab or (FApp = '') or (Pos(',' + FApp + ',', SHEETS) = 0);
   was := FExcluded;
   FExcluded := (FApp <> '') and (Pos(',' + FApp + ',', ',' + StringReplace(LowerCase(FConf.Exclude), ' ', '', [rfReplaceAll]) + ',') > 0);
   if FConf.PerApp and (FApp <> '') then
@@ -494,10 +500,10 @@ begin
   Cs.Enter;
   cnt := Length(GHints);
   Cs.Leave;
-  if cnt > 0 then
+  if (cnt > 0) and (FHintLine = FLine) then
     case K.vkCode of
       VK_TAB:
-        if not shift then
+        if GTab and not shift then
         begin
           Accept(0);
           Exit(True);
@@ -594,6 +600,7 @@ begin
   Cs.Enter;
   had := Length(GHints) > 0;
   GHints := h;
+  FHintLine := FLine;
   Cs.Leave;
   if had or (Length(h) > 0) then
     Tell(heHints);
@@ -605,7 +612,7 @@ var
   ins: UnicodeString;
 begin
   Cs.Enter;
-  if (I < 0) or (I > High(GHints)) then
+  if (I < 0) or (I > High(GHints)) or (FHintLine <> FLine) then
   begin
     Cs.Leave;
     Exit;
@@ -809,6 +816,11 @@ begin
   Cs.Leave;
 end;
 
+function HookTab: Boolean;
+begin
+  Result := GTab;
+end;
+
 procedure HookSetHintWindow(H: PtrUInt);
 begin
   GHintWnd := H;
@@ -873,6 +885,11 @@ end;
 function HookHints: THints;
 begin
   Result := nil;
+end;
+
+function HookTab: Boolean;
+begin
+  Result := True;
 end;
 
 procedure HookSetHintWindow(H: PtrUInt);

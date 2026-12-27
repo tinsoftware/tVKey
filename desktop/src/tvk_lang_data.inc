@@ -3,7 +3,7 @@
 const
   EMB_LANGS = 'en';
 
-  EMB_EN: array[0..221] of string = (
+  EMB_EN: array[0..223] of string = (
     '&Bỏ qua',
     '&Ignore',
     '&Có',
@@ -156,6 +156,8 @@ const
     'Information',
     'Thử lại',
     'Retry',
+    'Trong Excel, phím Tab vẫn sang ô bên (bấm chuột để chèn gợi ý)',
+    'In Excel, Tab still moves to the next cell (click to insert a suggestion)',
     'Trợ giúp',
     'Help',
     'Tên tệp chương trình, cách nhau bằng dấu phẩy.',

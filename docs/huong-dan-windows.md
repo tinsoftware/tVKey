@@ -1,6 +1,6 @@
 # tVKey cho Windows – hướng dẫn nhanh
 
-Bản đầu tiên, còn đang hoàn thiện. Windows 10 / 11 64-bit.
+Windows 10 / 11 64-bit.
 
 ## Mở lên là dùng
 1. Giải nén cả thư mục, để `tVKey.exe` và `tvkey.dll` cạnh nhau.
@@ -14,7 +14,7 @@ Bản này chưa ký số nên Windows SmartScreen có thể cảnh báo khi m�
 |---|---|
 | `Ctrl + Shift` | Bật / tắt tiếng Việt (đổi được sang `Alt + Z`) |
 | `Ctrl + Alt + Z` | Cứu chữ: sửa dòng vừa gõ khi quên bật, hoặc vùng đang bôi đen |
-| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch, địa chỉ mới, chính tả); `Esc` để ẩn |
+| `Tab` | Chèn gợi ý đang hiện (số tiền thành chữ, ngày âm lịch, địa chỉ mới, chính tả); `Esc` để ẩn. Trong Excel, `Tab` vẫn sang ô bên, bấm chuột để chèn (đổi được ở thẻ *Bộ gõ*) |
 
 Bấm biểu tượng ở khay cũng bật / tắt; chuột phải để chọn kiểu gõ, chuyển bảng mã, đổi địa chỉ, mở cài đặt, thoát.
 

@@ -14,371 +14,375 @@ msgstr ""
 msgid "Bộ gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:315
+#: src/tvk_main.pas:321
 msgid "Thêm cột ghi chú cho dòng cần xem lại"
 msgstr ""
 
-#: src/tvk_main.pas:319 src/tvk_main.pas:421
+#: src/tvk_main.pas:325 src/tvk_main.pas:428
 msgid "Sao chép"
 msgstr ""
 
-#: src/tvk_main.pas:320
+#: src/tvk_main.pas:326
 msgid "Mở tệp .txt, .csv"
 msgstr ""
 
-#: src/tvk_main.pas:329
+#: src/tvk_main.pas:335
 msgid "Giới thiệu tVKey"
 msgstr ""
 
-#: src/tvk_main.pas:336
+#: src/tvk_main.pas:342
 msgid "Đổi ngôn ngữ giao diện"
 msgstr ""
 
-#: src/tvk_main.pas:354
+#: src/tvk_main.pas:360
 msgid "Bộ gõ"
 msgstr ""
 
-#: src/tvk_main.pas:356 src/tvk_main.pas:590
+#: src/tvk_main.pas:362 src/tvk_main.pas:599
 msgid "Đang gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:359
+#: src/tvk_main.pas:365
 msgid "Kiểu gõ"
 msgstr ""
 
-#: src/tvk_main.pas:360
+#: src/tvk_main.pas:366
 msgid "Phím bật / tắt tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:360 src/tvk_main.pas:361
+#: src/tvk_main.pas:366 src/tvk_main.pas:367
 msgid "Không dùng"
 msgstr ""
 
-#: src/tvk_main.pas:361
+#: src/tvk_main.pas:367
 msgid "Phím cứu chữ"
 msgstr ""
 
-#: src/tvk_main.pas:362
+#: src/tvk_main.pas:368
 msgid "Quên bật bộ gõ, lỡ gõ \"tieengs vieetj\"? Nhấn phím cứu chữ là thành \"tiếng việt\". Chữ cũ hơn thì bôi đen rồi nhấn."
 msgstr ""
 
-#: src/tvk_main.pas:363
+#: src/tvk_main.pas:369
 msgid "Khi gõ"
 msgstr ""
 
-#: src/tvk_main.pas:364
+#: src/tvk_main.pas:370
 msgid "Gợi ý chính tả, số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)"
 msgstr ""
 
-#: src/tvk_main.pas:365
-msgid "Kiểm tra chính tả âm tiết"
-msgstr ""
-
-#: src/tvk_main.pas:366
-msgid "Tự trả lại phím gốc khi từ không phải tiếng Việt"
-msgstr ""
-
-#: src/tvk_main.pas:367
-msgid "Cho gõ dấu ở cuối từ"
-msgstr ""
-
-#: src/tvk_main.pas:368
-msgid "Đặt dấu kiểu mới: hoà, thuý (tắt: hòa, thúy)"
-msgstr ""
-
-#: src/tvk_main.pas:369
-msgid "Ứng dụng"
-msgstr ""
-
-#: src/tvk_main.pas:370
-msgid "Khởi động cùng Windows"
-msgstr ""
-
 #: src/tvk_main.pas:371
-msgid "Nhớ bật / tắt riêng cho từng ứng dụng"
+msgid "Trong Excel, phím Tab vẫn sang ô bên (bấm chuột để chèn gợi ý)"
 msgstr ""
 
 #: src/tvk_main.pas:372
-msgid "Sửa lỗi lặp chữ ở thanh địa chỉ trình duyệt và Excel"
+msgid "Kiểm tra chính tả âm tiết"
 msgstr ""
 
 #: src/tvk_main.pas:373
+msgid "Tự trả lại phím gốc khi từ không phải tiếng Việt"
+msgstr ""
+
+#: src/tvk_main.pas:374
+msgid "Cho gõ dấu ở cuối từ"
+msgstr ""
+
+#: src/tvk_main.pas:375
+msgid "Đặt dấu kiểu mới: hoà, thuý (tắt: hòa, thúy)"
+msgstr ""
+
+#: src/tvk_main.pas:376
+msgid "Ứng dụng"
+msgstr ""
+
+#: src/tvk_main.pas:377
+msgid "Khởi động cùng Windows"
+msgstr ""
+
+#: src/tvk_main.pas:378
+msgid "Nhớ bật / tắt riêng cho từng ứng dụng"
+msgstr ""
+
+#: src/tvk_main.pas:379
+msgid "Sửa lỗi lặp chữ ở thanh địa chỉ trình duyệt và Excel"
+msgstr ""
+
+#: src/tvk_main.pas:380
 msgid "Không gõ tiếng Việt trong"
 msgstr ""
 
-#: src/tvk_main.pas:381
+#: src/tvk_main.pas:388
 msgid "Tên tệp chương trình, cách nhau bằng dấu phẩy."
 msgstr ""
 
-#: src/tvk_main.pas:384
+#: src/tvk_main.pas:391
 msgid "Gõ tắt"
 msgstr ""
 
-#: src/tvk_main.pas:386
+#: src/tvk_main.pas:393
 msgid "Bật gõ tắt"
 msgstr ""
 
-#: src/tvk_main.pas:387
+#: src/tvk_main.pas:394
 msgid "Mỗi dòng một mục: chữ tắt = chữ đầy đủ. Gõ chữ tắt rồi nhấn phím cách. Dùng \\n để xuống dòng."
 msgstr ""
 
-#: src/tvk_main.pas:396
+#: src/tvk_main.pas:403
 msgid "Bảng mã"
 msgstr ""
 
-#: src/tvk_main.pas:399
+#: src/tvk_main.pas:406
 msgid "Từ"
 msgstr ""
 
-#: src/tvk_main.pas:400
+#: src/tvk_main.pas:407
 msgid "Tự nhận biết"
 msgstr ""
 
-#: src/tvk_main.pas:400 src/tvk_main.pas:417
+#: src/tvk_main.pas:407 src/tvk_main.pas:424
 msgid "Unicode dựng sẵn"
 msgstr ""
 
-#: src/tvk_main.pas:400 src/tvk_main.pas:417
+#: src/tvk_main.pas:407 src/tvk_main.pas:424
 msgid "Unicode tổ hợp"
 msgstr ""
 
-#: src/tvk_main.pas:401
+#: src/tvk_main.pas:408
 msgid "UTF-8 bị lỗi hiển thị"
 msgstr ""
 
-#: src/tvk_main.pas:404
+#: src/tvk_main.pas:411
 msgid "Mở tệp .txt"
 msgstr ""
 
-#: src/tvk_main.pas:416
+#: src/tvk_main.pas:423
 msgid "Sang"
 msgstr ""
 
-#: src/tvk_main.pas:418
+#: src/tvk_main.pas:425
 msgid "Không dấu"
 msgstr ""
 
-#: src/tvk_main.pas:430
+#: src/tvk_main.pas:437
 msgid "Chuyển chữ đang sao chép (clipboard)"
 msgstr ""
 
-#: src/tvk_main.pas:433
+#: src/tvk_main.pas:440
 msgid "Làm sạch"
 msgstr ""
 
-#: src/tvk_main.pas:435
+#: src/tvk_main.pas:442
 msgid "Dán một cột từ Excel, chọn loại dữ liệu, sao chép lại. Mỗi dòng một ô."
 msgstr ""
 
-#: src/tvk_main.pas:436
+#: src/tvk_main.pas:443
 msgid "Loại dữ liệu"
 msgstr ""
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:444
 msgid "Văn bản"
 msgstr ""
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:444
 msgid "Họ tên"
 msgstr ""
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:444
 msgid "Họ tên, tách ba cột"
 msgstr ""
 
-#: src/tvk_main.pas:437
+#: src/tvk_main.pas:444
 msgid "Điện thoại: 0912 345 678"
 msgstr ""
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:445
 msgid "Điện thoại: 0912345678"
 msgstr ""
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:445
 msgid "Ngày tháng"
 msgstr ""
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:445
 msgid "Số tiền"
 msgstr ""
 
-#: src/tvk_main.pas:438
+#: src/tvk_main.pas:445
 msgid "Mã số thuế, CCCD"
 msgstr ""
 
-#: src/tvk_main.pas:441
+#: src/tvk_main.pas:448
 msgid "Dòng trùng"
 msgstr ""
 
-#: src/tvk_main.pas:442
+#: src/tvk_main.pas:449
 msgid "Không xét"
 msgstr ""
 
-#: src/tvk_main.pas:442
+#: src/tvk_main.pas:449
 msgid "Đánh dấu"
 msgstr ""
 
-#: src/tvk_main.pas:442
+#: src/tvk_main.pas:449
 msgid "Bỏ, giữ dòng đầu"
 msgstr ""
 
-#: src/tvk_main.pas:446
+#: src/tvk_main.pas:453
 msgid "Sửa lỗi chính tả thường gặp"
 msgstr ""
 
-#: src/tvk_main.pas:450
+#: src/tvk_main.pas:457
 msgid "Sắp xếp theo bảng chữ cái tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:456
+#: src/tvk_main.pas:463
 msgid "Địa chỉ"
 msgstr ""
 
-#: src/tvk_main.pas:458
+#: src/tvk_main.pas:465
 msgid "Đổi địa chỉ trước 01/07/2025 sang địa chỉ hai cấp. Mỗi dòng một địa chỉ; dán thẳng cột từ Excel được."
 msgstr ""
 
-#: src/tvk_main.pas:460
+#: src/tvk_main.pas:467
 msgid "Phường, xã cũ bị chia cho nhiều nơi: tVKey điền nơi nhận phần lớn và ghi các nơi còn lại để bạn xem."
 msgstr ""
 
-#: src/tvk_main.pas:463
+#: src/tvk_main.pas:470
 msgid "Giới thiệu"
 msgstr ""
 
-#: src/tvk_main.pas:465
+#: src/tvk_main.pas:472
 msgid "tVKey %s · Windows · bản thử nghiệm"
 msgstr ""
 
-#: src/tvk_main.pas:466
+#: src/tvk_main.pas:473
 msgid "Bộ gõ tiếng Việt của tinsoftware: gọn, chạy ngay, không cần cài."
 msgstr ""
 
-#: src/tvk_main.pas:469
+#: src/tvk_main.pas:476
 msgid "Quyền riêng tư"
 msgstr ""
 
-#: src/tvk_main.pas:470
+#: src/tvk_main.pas:477
 msgid "tVKey không ghi lại và không gửi phím bạn gõ đi đâu. Dòng đang gõ chỉ nằm trong bộ nhớ và bị xoá khi bạn chuyển chỗ gõ."
 msgstr ""
 
-#: src/tvk_main.pas:471
+#: src/tvk_main.pas:478
 msgid "Ô mật khẩu chuẩn của Windows: phím đi thẳng. Ô mật khẩu trong trình duyệt không nhận ra được, hãy tắt tiếng Việt khi gõ."
 msgstr ""
 
-#: src/tvk_main.pas:472
+#: src/tvk_main.pas:479
 msgid "Cài đặt lưu ở: %s"
 msgstr ""
 
-#: src/tvk_main.pas:473
+#: src/tvk_main.pas:480
 msgid "Giới hạn"
 msgstr ""
 
-#: src/tvk_main.pas:474
+#: src/tvk_main.pas:481
 msgid "Không gõ được vào cửa sổ đang chạy quyền quản trị, trừ khi tVKey cũng chạy quyền đó."
 msgstr ""
 
-#: src/tvk_main.pas:475
+#: src/tvk_main.pas:482
 msgid "Đừng bật cùng lúc với bộ gõ khác như UniKey, EVKey hay bàn phím tiếng Việt của Windows."
 msgstr ""
 
-#: src/tvk_main.pas:476
+#: src/tvk_main.pas:483
 msgid "Giấy phép"
 msgstr ""
 
-#: src/tvk_main.pas:499
+#: src/tvk_main.pas:506
 msgid "Gõ tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:504
+#: src/tvk_main.pas:511
 msgid "Chuyển bảng mã"
 msgstr ""
 
-#: src/tvk_main.pas:505
+#: src/tvk_main.pas:512
 msgid "Làm sạch dữ liệu"
 msgstr ""
 
-#: src/tvk_main.pas:506
+#: src/tvk_main.pas:513
 msgid "Đổi địa chỉ cũ sang mới"
 msgstr ""
 
-#: src/tvk_main.pas:507
+#: src/tvk_main.pas:514
 msgid "Cài đặt"
 msgstr ""
 
-#: src/tvk_main.pas:509
+#: src/tvk_main.pas:516
 msgid "Thoát tVKey"
 msgstr ""
 
-#: src/tvk_main.pas:576
+#: src/tvk_main.pas:585
 msgid "Không lưu được cài đặt vào %s"
 msgstr ""
 
-#: src/tvk_main.pas:596
+#: src/tvk_main.pas:605
 msgid "Đang tắt tiếng Việt"
 msgstr ""
 
-#: src/tvk_main.pas:602
+#: src/tvk_main.pas:611
 msgid "Bấm nút hoặc nhấn %s để đổi."
 msgstr ""
 
-#: src/tvk_main.pas:604
+#: src/tvk_main.pas:613
 msgid "Bấm nút hoặc biểu tượng ở khay để đổi."
 msgstr ""
 
-#: src/tvk_main.pas:615
+#: src/tvk_main.pas:624
 msgid "đang tắt"
 msgstr ""
 
-#: src/tvk_main.pas:695
+#: src/tvk_main.pas:704
 msgid "tVKey vẫn chạy ở khay hệ thống. Chuột phải vào biểu tượng để thoát."
 msgstr ""
 
-#: src/tvk_main.pas:788
+#: src/tvk_main.pas:797
 msgid "Clipboard đang giữ ảnh hoặc tệp nên tVKey không cứu chữ ở vùng chọn, để khỏi làm mất."
 msgstr ""
 
-#: src/tvk_main.pas:860
+#: src/tvk_main.pas:869
 msgid "Dán văn bản vào ô trên."
 msgstr ""
 
-#: src/tvk_main.pas:867
+#: src/tvk_main.pas:876
 msgid "Nhận ra: %s."
 msgstr ""
 
-#: src/tvk_main.pas:874
+#: src/tvk_main.pas:883
 msgid "TCVN3 không lưu được chữ hoa có dấu thanh; muốn hiện hoa hãy dùng phông .VnTimeH."
 msgstr ""
 
-#: src/tvk_main.pas:888
+#: src/tvk_main.pas:897
 msgid "Mọi tệp"
 msgstr ""
 
-#: src/tvk_main.pas:895
+#: src/tvk_main.pas:904
 msgid "Tệp lớn hơn 5 MB."
 msgstr ""
 
-#: src/tvk_main.pas:911
+#: src/tvk_main.pas:920
 msgid "Không mở được tệp."
 msgstr ""
 
-#: src/tvk_main.pas:922 src/tvk_main.pas:1000 src/tvk_main.pas:1019
+#: src/tvk_main.pas:931 src/tvk_main.pas:1029 src/tvk_main.pas:1050
 msgid "Tệp văn bản"
 msgstr ""
 
-#: src/tvk_main.pas:992
+#: src/tvk_main.pas:1021
 msgid "Dán dữ liệu vào ô trên."
 msgstr ""
 
-#: src/tvk_main.pas:993
+#: src/tvk_main.pas:1022
 msgid "Đã sửa %d · cần xem lại %d · vốn đã sạch %d · chưa xử lý được %d"
 msgstr ""
 
-#: src/tvk_main.pas:1011
+#: src/tvk_main.pas:1042
 msgid "Dán địa chỉ vào ô trên."
 msgstr ""
 
-#: src/tvk_main.pas:1012
+#: src/tvk_main.pas:1043
 msgid "Đã đổi %d · cần xem lại %d · vốn đã mới %d · chưa đổi được %d"
 msgstr ""
 

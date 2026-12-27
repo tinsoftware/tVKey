@@ -45,6 +45,9 @@ pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
     for &i in starts.iter().rev().take(2).collect::<Vec<_>>().into_iter().rev() {
         let tail = &before[i..];
         let Some(a) = money::parse(tail) else { continue };
+        if half_typed(tail) {
+            continue;
+        }
         // Số trần ngắn (năm, số lượng) thì không làm phiền.
         if !(a.explicit || a.value >= 100_000) || a.value < 1000 {
             continue;
@@ -63,6 +66,16 @@ pub fn suggest(before: &str, today: Date) -> Vec<Suggestion> {
     Vec::new()
 }
 
+/// "3 k", "2 tr", "5 tỉ": rất có thể đang gõ dở "3 kết quả", "2 trường hợp", "5 tỉnh". Viết liền (3k) thì chắc là tiền.
+fn half_typed(tail: &str) -> bool {
+    let s = strip_marks(tail).to_lowercase();
+    match s.split_whitespace().collect::<Vec<_>>().as_slice() {
+        [_, "k" | "tr" | "ti"] => true,
+        [n, "d"] => !n.contains(['.', ',']) && n.len() < 6,
+        _ => false,
+    }
+}
+
 /// Địa chỉ cũ vừa gõ xong → địa chỉ mới. Chỉ khi tên khớp hẳn, để không làm phiền giữa câu.
 fn address_phrase(before: &str, chars: usize) -> Option<Vec<Suggestion>> {
     // địa chỉ ngắn nhất có ích cũng có hai cấp
@@ -71,10 +84,12 @@ fn address_phrase(before: &str, chars: usize) -> Option<Vec<Suggestion>> {
     }
     let Outcome::Found { start, choices, exact: true } = address::parse(before) else { return None };
     let delete = chars - before[..start].chars().count();
+    // dấu câu đứng sau địa chỉ không thuộc về địa chỉ: "(P. Bến Nghé, Q.1)."
+    let end = before.trim_end_matches(|c: char| !c.is_alphanumeric()).len();
     let several = choices.len() > 1;
     let list = choices.into_iter().take(MAX_ADDRESSES).map(|c| Suggestion {
         delete,
-        insert: c.new,
+        insert: c.new + &before[end..],
         note: if several {
             "phường, xã cũ bị chia: chọn theo vị trí nhà".into()
         } else {

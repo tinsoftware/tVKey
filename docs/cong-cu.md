@@ -47,7 +47,7 @@ Dán một cột từ Excel, mỗi dòng một ô. Dòng không chắc có ghi c
 | Họ tên | Viết hoa đầu từ; tách họ, đệm, tên (biết Tôn Thất, Tôn Nữ, Âu Dương) |
 | Điện thoại | Bỏ +84 và dấu ngăn, thêm số 0 Excel làm mất, đổi đầu số 11 số cũ, kiểm tra đầu số |
 | Ngày | Về `dd/mm/yyyy`; nhận số ngày của Excel; ngày viết kiểu Mỹ thì ghi chú |
-| Số tiền | Về số trần: `1tr25` → 1250000 |
+| Số tiền | Về số trần: `1tr25` → 1250000, `(500.000)` → -500000. Có ngoại tệ hoặc phần lẻ thì ghi chú |
 | Mã số thuế, CCCD | Kiểm tra số kiểm tra (MST), mã tỉnh và độ dài (CCCD). Không tra cứu mã có tồn tại hay không |
 
 - **Dòng trùng:** không phân biệt hoa thường, khoảng trắng, kiểu đặt dấu (hòa / hoà). Dòng gõ thiếu dấu chỉ được đánh dấu, không bao giờ tự bỏ.

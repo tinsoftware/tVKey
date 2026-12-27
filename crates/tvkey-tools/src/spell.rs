@@ -2,6 +2,7 @@
 //!
 //! Không đoán theo ngữ nghĩa. Từ không phải âm tiết tiếng Việt thì không đụng tới.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -128,11 +129,36 @@ fn initial(word: &str) -> Option<(String, bool)> {
     (plain(1) && is_vietnamese_syllable(&out)).then_some((out, base(0) != 'c' && base(0) != 'k'))
 }
 
+/// Cả hai kiểu đặt dấu. Một danh sách dài lặp đi lặp lại vài trăm từ nên nhớ lại kết quả.
+fn places(word: &str) -> Option<(String, String)> {
+    type Seen = HashMap<String, Option<(String, String)>>;
+    thread_local!(static SEEN: RefCell<Seen> = RefCell::new(HashMap::new()));
+    SEEN.with(|m| {
+        let mut m = m.borrow_mut();
+        if let Some(r) = m.get(word) {
+            return r.clone();
+        }
+        if m.len() >= 4000 {
+            m.clear();
+        }
+        let r = place_tone(word, false).zip(place_tone(word, true));
+        m.insert(word.to_string(), r.clone());
+        r
+    })
+}
+
 fn retone(word: &str, style: ToneStyle) -> Option<String> {
-    if word.is_ascii() {
+    // chỉ có thể đặt sai chỗ khi có thanh và ít nhất hai nguyên âm
+    let (mut vowels, mut tone) = (0, false);
+    for c in word.chars() {
+        let (b, _, t, _) = decompose(c);
+        vowels += u32::from(matches!(b, 'a' | 'e' | 'i' | 'o' | 'u' | 'y'));
+        tone |= t != Tone::None;
+    }
+    if !tone || vowels < 2 {
         return None;
     }
-    let (old, new) = (place_tone(word, false)?, place_tone(word, true)?);
+    let (old, new) = places(word)?;
     let to = match style {
         ToneStyle::Keep if word == old || word == new => return None,
         ToneStyle::Modern => new,

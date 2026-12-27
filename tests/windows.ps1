@@ -125,6 +125,9 @@ Case 'DDAATS NUWOWCS' 'ĐẤT NƯỚC' 'chữ hoa giữ Shift'
 Tap 0x14; Send-Text ' '; Case 'vieetj' 'VIỆT' 'Caps Lock'; Tap 0x14
 Case 'vieetj<<eets' 'viết' 'xoá lùi rồi gõ tiếp'
 Case 'vn ' 'Việt Nam ' 'gõ tắt'
+Case 'Kroong Bucs pass error' 'Krông Búc pass error' 'tên Tây Nguyên, từ tiếng Anh gõ đúp'
+Case 'cos 3 k|' "có 3 k`t" 'số cách chữ không coi là tiền'
+Case '(P. Beens Nghes, Q.1).|' '(Phường Sài Gòn, Thành phố Hồ Chí Minh).' 'địa chỉ: giữ dấu câu đứng sau'
 Case 'cocj 500k' 'cọc 500k' 'chưa nhấn Tab thì không đổi'; Shot 'goi-y'
 Tap 9; Pause-Ms 200; Same $t.Text 'cọc 500.000 đồng (Năm trăm nghìn đồng)' 'Tab chèn số tiền'
 Case 'rawmf thangs gieeng 2027|' 'Thứ Bảy, 20/02/2027' 'Tab chèn ngày âm lịch'
@@ -157,6 +160,25 @@ Stop-Key
 Start-Key @{ exclude = 'abc.exe, pwsh.exe' }
 Case 'aas' 'aas' 'ứng dụng bị loại trừ'
 Stop-Key
+
+# bảng tính: một cửa sổ thử mang tên excel.exe, tiêu đề là chữ trong ô (TAB hiện thành »)
+$xl = Join-Path $env:TVK_DATA 'excel.exe'; $cs = Join-Path $env:TVK_DATA 'excel.cs'
+'using System; using System.Windows.Forms; static class P { [STAThread] static void Main() { var f = new Form { Width = 600, Height = 300, TopMost = true, Text = "o" }; var t = new TextBox { Multiline = true, AcceptsTab = true, Dock = DockStyle.Fill }; t.TextChanged += (s, e) => f.Text = t.Text.Replace("\t", "»"); f.Controls.Add(t); f.Shown += (s, e) => { f.Activate(); t.Focus(); }; Application.Run(f); } }' | Out-File -Encoding utf8BOM $cs
+powershell -NoProfile -Command "Add-Type -TypeDefinition (Get-Content -Raw -Encoding UTF8 '$cs') -ReferencedAssemblies System.Windows.Forms -OutputAssembly '$xl' -OutputType WindowsApplication"
+foreach ($c in @{ on = $true; want = 'cọc 500k»tiếng'; name = 'Excel: Tab sang ô bên' }, @{ on = $false; want = 'cọc 500.000 đồng (Năm trăm nghìn đồng)tiếng'; name = 'Excel: tắt tuỳ chọn thì Tab chèn gợi ý' }) {
+  Start-Key @{ sheetTab = $c.on }
+  $x = Start-Process $xl -PassThru; Pause-Ms 2500; $x.Refresh(); [void][K]::SetForegroundWindow($x.MainWindowHandle); Pause-Ms 300
+  Send-Text 'cocj 500k'; Pause-Ms 200; Shot "excel-$($c.on)"; Send-Text '|'; Pause-Ms 300; Send-Text 'tieengs'; Pause-Ms 300
+  Same ([K]::Title()) $c.want $c.name
+  Stop-Process -Id $x.Id -Force; Stop-Key
+}
+
+# cài đặt hỏng hai lần liền: lần nào cũng còn bản sao để cứu gõ tắt
+foreach ($i in 1, 2) {
+  "hỏng $i {" | Out-File -Encoding utf8NoBOM (Join-Path $env:TVK_DATA 'tvkey.json')
+  $script:p = Start-Process $exe -ArgumentList '--tray' -PassThru; Pause-Ms 2500; Stop-Key
+}
+Same @(Get-ChildItem $env:TVK_DATA -Filter 'tvkey.hong-*.json').Count 2 'cài đặt hỏng: giữ đủ bản sao'
 
 # trình duyệt thật
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1

@@ -15,7 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-latest]
+        # máy macOS hay phải chờ lâu rồi bị huỷ: chỉ chạy khi vào main
+        os: ${{ fromJSON(github.ref == 'refs/heads/main' && '["ubuntu-24.04","windows-latest","macos-latest"]' || '["ubuntu-24.04","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -100,6 +101,7 @@ jobs:
           ls -l target/*/release/libtvkey.so
 
   ios:
+    if: github.ref == 'refs/heads/main'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

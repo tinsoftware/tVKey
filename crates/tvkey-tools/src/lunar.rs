@@ -25,7 +25,11 @@ pub struct LunarDate {
 impl Date {
     pub fn new(day: i32, month: i32, year: i32) -> Option<Self> {
         let d = Date { day, month, year };
-        ((1..=12).contains(&month) && day >= 1 && Date::from_jdn(d.jdn()) == d).then_some(d)
+        ((1..=12).contains(&month)
+            && (1..=9999).contains(&year)
+            && (1..=31).contains(&day)
+            && Date::from_jdn(d.jdn()) == d)
+            .then_some(d)
     }
 
     pub fn jdn(self) -> i32 {

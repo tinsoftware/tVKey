@@ -227,7 +227,7 @@ begin
     Canvas.Font.Color := ClrInk;
     y := r.Top + S(5);
     Canvas.TextOut(r.Left + S(8), y, FHints[i].Ins);
-    if i = 0 then
+    if (i = 0) and HookTab then
     begin
       Canvas.Font.Style := [];
       Canvas.Font.Size := FS(8);

@@ -2,7 +2,7 @@
 
 **Gõ tiếng Việt, mọi nền tảng.** Bộ gõ tiếng Việt của [tinsoftware](https://tinsoftware.net), thuộc bộ tKit.
 
-> Trạng thái: **giai đoạn 2 – máy tính**. Đã có lõi gõ, bản web gõ thử và [bản Windows 0.2.0](https://github.com/tinsoftware/tVKey-releases/releases/latest). **Chưa có** bản cho macOS, Linux, Android, iOS.
+> Trạng thái: **giai đoạn 2 – máy tính**. Đã có lõi gõ, bản web gõ thử và [bản Windows 0.3.0](https://github.com/tinsoftware/tVKey-releases/releases/latest). **Chưa có** bản cho macOS, Linux, Android, iOS.
 
 ## Đã có
 
@@ -43,4 +43,4 @@ cargo test
 ---
 
 **Vietnamese typing. Everywhere.** tVKey is a Vietnamese input method by tinsoftware. This repository currently holds the shared
-Rust engine (Telex, Simple Telex, VNI, VIQR), text tools (legacy charset conversion, amounts in words, lunar dates, old-to-new addresses), the C ABI and a WebAssembly playground. [Windows 0.2.0](https://github.com/tinsoftware/tVKey-releases/releases/latest) is available ([guide](docs/user-guide-windows.md)); other native apps are not available yet.
+Rust engine (Telex, Simple Telex, VNI, VIQR), text tools (legacy charset conversion, amounts in words, lunar dates, old-to-new addresses, data clean-up), the C ABI and a WebAssembly playground. [Windows 0.3.0](https://github.com/tinsoftware/tVKey-releases/releases/latest) is available ([guide](docs/user-guide-windows.md)); other native apps are not available yet.

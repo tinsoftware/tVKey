@@ -9,6 +9,7 @@ extern crate alloc;
 
 mod chars;
 mod engine;
+mod english;
 mod method;
 mod syllable;
 

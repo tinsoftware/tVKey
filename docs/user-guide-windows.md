@@ -14,7 +14,7 @@ This version is not code-signed, so Windows SmartScreen may show a warning the f
 |---|---|
 | `Ctrl + Shift` | Turn Vietnamese on / off (can be changed to `Alt + Z`) |
 | `Ctrl + Alt + Z` | Rescue text typed with Vietnamese off: the current line, or the selection |
-| `Tab` | Insert the suggestion shown (amounts in words, lunar dates, new addresses, spelling); `Esc` hides it |
+| `Tab` | Insert the suggestion shown (amounts in words, lunar dates, new addresses, spelling); `Esc` hides it. In Excel, `Tab` still moves to the next cell; click to insert (change it in the first tab) |
 
 Clicking the tray icon also switches on / off. Right-click it for the input method, text conversion, settings and quit.
 

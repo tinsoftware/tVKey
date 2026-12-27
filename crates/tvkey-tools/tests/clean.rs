@@ -176,3 +176,38 @@ fn pair_list() {
     }
     assert!(seen.len() > 200);
 }
+
+#[test]
+fn money_forms() {
+    for (s, w) in
+        [("-500.000", "-500000"), ("(500.000)", "-500000"), ("500.000 ₫", "500000"), ("1.250.000,00", "1250000")]
+    {
+        assert_eq!(one(s, Kind::Money), (Status::Done, w.into()), "{s}");
+    }
+    for (s, w) in [("$1,200", "1200"), ("-$1,200.50", "-1200.50"), ("1.250.000,50", "1250000,50")] {
+        assert_eq!(one(s, Kind::Money), (Status::Check, w.into()), "{s}");
+    }
+    for s in ["1,5", "--5", "(5", "1.25.000,5", "$", "()"] {
+        assert_eq!(one(s, Kind::Money), (Status::Failed, s.into()), "{s}");
+    }
+}
+
+#[test]
+fn odd_dates_do_not_overflow() {
+    for s in ["31/12/20262026", "912345678/12/2026"] {
+        assert_eq!(one(s, Kind::Date), (Status::Failed, s.into()));
+    }
+}
+
+#[test]
+fn hints_wait_for_whole_unit() {
+    let day = Date::new(27, 12, 2026).unwrap();
+    let first = |s: &str| suggest(s, day).first().map(|x| x.insert.clone());
+    for s in ["có 3 k", "có 2 tr", "ở 5 tỉ", "được 5000 đ"] {
+        assert_eq!(first(s), None, "{s}");
+    }
+    for s in ["có 3k", "có 2 triệu", "5 tỷ", "500.000 đ", "100000 đ"] {
+        assert!(first(s).is_some(), "{s}");
+    }
+    assert_eq!(first("(P. Bến Nghé, Q.1).").unwrap(), "Phường Sài Gòn, Thành phố Hồ Chí Minh).");
+}

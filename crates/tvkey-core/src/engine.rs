@@ -558,7 +558,8 @@ impl Engine {
         // Không có nguyên âm (đ, đc, đt…) là chữ viết tắt – giữ nguyên.
         o.restore_invalid
             && o.spell_check
-            && !w.lock_mark
+            // đã huỷ dấu thì giữ như người dùng muốn, trừ từ tiếng Anh quen thuộc: "eror" → "error"
+            && (!w.lock_mark || crate::english::known(&w.raw))
             && !w.loaded
             && a != b
             && shown != w.raw

@@ -75,16 +75,17 @@ pub fn compose(base: char, mark: Mark, tone: Tone, is_upper: bool) -> char {
 
 /// Tách một ký tự dựng sẵn thành (chữ gốc thường, dấu phụ, dấu thanh, viết hoa).
 pub fn decompose(c: char) -> (char, Mark, Tone, bool) {
+    if c.is_ascii() {
+        return (c.to_ascii_lowercase(), Mark::None, Tone::None, c.is_ascii_uppercase());
+    }
     let low = c.to_lowercase().next().unwrap_or(c);
     let up = low != c;
     if low == 'đ' {
         return ('d', Mark::Stroke, Tone::None, up);
     }
-    if !low.is_ascii() {
-        for (b, m, row) in VOWELS {
-            if let Some(i) = row.iter().position(|&x| x == low) {
-                return (b, m, TONES[i], up);
-            }
+    for (b, m, row) in VOWELS {
+        if let Some(i) = row.iter().position(|&x| x == low) {
+            return (b, m, TONES[i], up);
         }
     }
     (low, Mark::None, Tone::None, up)

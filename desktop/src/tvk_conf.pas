@@ -14,6 +14,7 @@ type
     MacroOn: Boolean;
     Macros: string;
     Suggest: Boolean;         // số tiền thành chữ, ngày âm lịch
+    SheetTab: Boolean;        // trong Excel, Tab vẫn sang ô bên thay vì chèn gợi ý
     FixAuto: Boolean;         // trình duyệt, Excel tự điền chữ
     PerApp: Boolean;          // nhớ Việt / Anh theo ứng dụng (chỉ trong phiên chạy)
     Exclude: string;          // "game.exe, code.exe"
@@ -107,6 +108,7 @@ begin
   Result.MacroOn := True;
   Result.Macros := 'vn = Việt Nam' + LineEnding;  {noi18n}
   Result.Suggest := True;
+  Result.SheetTab := True;
   Result.FixAuto := True;
   Result.Lang := 'auto';
   Result.Zoom := 110;
@@ -157,6 +159,7 @@ begin
       MacroOn := o.Get('macrosOn', MacroOn);
       Macros := o.Get('macros', Macros);
       Suggest := o.Get('suggest', Suggest);
+      SheetTab := o.Get('sheetTab', SheetTab);
       FixAuto := o.Get('fixAutocomplete', FixAuto);
       PerApp := o.Get('perApp', PerApp);
       Exclude := o.Get('exclude', Exclude);
@@ -167,7 +170,7 @@ begin
     end;
   except
     // tệp hỏng: dùng mặc định, giữ tệp cũ để còn cứu gõ tắt
-    RenameFile(DataDir + 'tvkey.json', DataDir + 'tvkey.hong.json');
+    RenameFile(DataDir + 'tvkey.json', DataDir + 'tvkey.hong-' + FormatDateTime('yyyymmdd-hhnnss', Now) + '.json');
     Result := DefaultConf;
   end;
   d.Free;
@@ -194,6 +197,7 @@ begin
     o.Add('macrosOn', C.MacroOn);
     o.Add('macros', C.Macros);
     o.Add('suggest', C.Suggest);
+    o.Add('sheetTab', C.SheetTab);
     o.Add('fixAutocomplete', C.FixAuto);
     o.Add('perApp', C.PerApp);
     o.Add('exclude', C.Exclude);

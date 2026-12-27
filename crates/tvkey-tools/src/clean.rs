@@ -328,11 +328,53 @@ fn date(s: &str) -> Cell {
     }
 }
 
+/// Số tiền → số trần. Nhận thêm số âm, (500.000) kiểu kế toán, ký hiệu tiền và phần lẻ "1.250.000,50".
 fn amount(s: &str) -> Cell {
-    match money::parse(s) {
-        Some(a) => ok(a.value.to_string()),
-        None => fail(s, "Không đọc được số tiền"),
+    let mut t: String =
+        s.chars().filter(|c| !c.is_whitespace()).map(|c| if c == '\u{2212}' { '-' } else { c }).collect();
+    let mut minus = false;
+    if let Some(r) = t.strip_prefix('(').and_then(|r| r.strip_suffix(')')) {
+        (minus, t) = (true, r.to_string());
     }
+    let mut foreign = false;
+    // "-$5", "$-5", "5₫": dấu trừ và ký hiệu có thể đứng trước hoặc sau nhau
+    loop {
+        let sign = |c: char| matches!(c, '$' | '€' | '£' | '¥' | '₫');
+        if let Some(r) = t.strip_prefix('-').filter(|_| !minus) {
+            (minus, t) = (true, r.to_string());
+        } else if t.starts_with(sign) || t.ends_with(sign) {
+            foreign |= !t.contains('₫');
+            t = t.trim_matches(sign).to_string();
+        } else {
+            break;
+        }
+    }
+    let (whole, cents) = split_cents(&t).unwrap_or((&t, ""));
+    let Some(a) = money::parse(whole) else { return fail(s, "Không đọc được số tiền") };
+    let minus = if minus && a.value > 0 { "-" } else { "" };
+    let out = format!("{minus}{}{cents}", a.value);
+    if foreign {
+        look(out, "Có ký hiệu ngoại tệ")
+    } else if !cents.is_empty() {
+        look(out, "Có phần lẻ")
+    } else {
+        ok(out)
+    }
+}
+
+/// "1.250.000,50" → ("1.250.000", ",50"). Chỉ khi chắc dấu cuối là phần lẻ; ",00" thì bỏ.
+fn split_cents(t: &str) -> Option<(&str, &str)> {
+    let at = t.rfind(['.', ','])?;
+    let (whole, cents) = t.split_at(at);
+    let group = if cents.starts_with('.') { ',' } else { '.' };
+    let digits = &cents[1..];
+    if !(1..=2).contains(&digits.len()) || !digits.bytes().all(|b| b.is_ascii_digit()) || !whole.contains(group) {
+        return None;
+    }
+    let mut parts = whole.split(group);
+    let head = parts.next()?;
+    let good = (1..=3).contains(&head.len()) && parts.all(|p| p.len() == 3);
+    good.then_some((whole, if digits.bytes().all(|b| b == b'0') { "" } else { cents }))
 }
 
 fn tax_ok(d: &str) -> bool {
@@ -397,18 +439,19 @@ fn same_key(s: &str) -> String {
 
 /// So theo bảng chữ cái tiếng Việt: a ă â b c d đ e ê… rồi mới tới thanh (ngang huyền hỏi ngã sắc nặng).
 pub fn compare(a: &str, b: &str) -> Ordering {
-    let k = |s: &str| {
-        let (mut main, mut tones) = (Vec::new(), Vec::new());
-        for c in s.to_lowercase().chars() {
+    order(a).cmp(&order(b))
+}
+
+fn order(s: &str) -> (Vec<(char, u8)>, Vec<u8>) {
+    s.to_lowercase()
+        .chars()
+        .map(|c| {
             let (b, m, t, _) = decompose(c);
-            let m = [0, 2, 1, 3, 4][m as usize];
             // khoảng trắng nhỏ nhất để "An Bình" đứng trước "Anh"
-            main.push((if b.is_whitespace() { '\0' } else { b }, m));
-            tones.push([0, 4, 1, 2, 3, 5][t as usize]);
-        }
-        (main, tones)
-    };
-    k(a).cmp(&k(b))
+            let b = if b.is_whitespace() { '\0' } else { b };
+            ((b, [0, 2, 1, 3, 4][m as usize]), [0, 4, 1, 2, 3, 5][t as usize])
+        })
+        .unzip()
 }
 
 fn sort_text(kind: Kind, line: &Line) -> String {
@@ -466,7 +509,7 @@ pub fn clean(input: &str, kind: Kind, o: &Options) -> Vec<Line> {
     }
     if o.sort {
         lines.retain(|l| l.status != Status::Empty);
-        lines.sort_by(|a, b| compare(&sort_text(kind, a), &sort_text(kind, b)));
+        lines.sort_by_cached_key(|l| order(&sort_text(kind, l)));
     }
     lines
 }

@@ -25,11 +25,11 @@ type
     BState: TTvkButton;
     LState: TLabel;
     CbMethod, CbToggle, CbRescue, CbFrom, CbTo, CbKind, CbDup: TTvkCombo;
-    XTone, XSpell, XRestore, XFree, XSuggest, XFix, XPerApp, XAuto, XMacro, XNote, XCleanNote, XFixSpell, XSort: TCheckBox;
+    XTone, XSpell, XRestore, XFree, XSuggest, XSheet, XFix, XPerApp, XAuto, XMacro, XNote, XCleanNote, XFixSpell, XSort: TCheckBox;
     EExclude: TEdit;
     MMacro, MSrc, MDst, MOld, MNew, MDirty, MClean: TMemo;
     LDetect, LAddr, LClean: TLabel;
-    SaveTimer, RescueTimer: TTimer;
+    SaveTimer, RescueTimer, ListTimer: TTimer;
     RescueStep, RescueTry: Integer;
     RescueOld: string;
     RescueHadText: Boolean;
@@ -64,6 +64,8 @@ type
     procedure OpenAddr(Sender: TObject);
     procedure CopyAddr(Sender: TObject);
     procedure CleanChange(Sender: TObject);
+    procedure Later(Sender: TObject);
+    procedure ListTick(Sender: TObject);
     procedure OpenClean(Sender: TObject);
     procedure CopyClean(Sender: TObject);
     procedure ShowLines(const Raw, Empty, Sum: string; Dst: TMemo; L: TLabel; Notes: Boolean);
@@ -140,6 +142,10 @@ begin
   SaveTimer.Enabled := False;
   SaveTimer.Interval := 600;
   SaveTimer.OnTimer := @DoSave;
+  ListTimer := TTimer.Create(Self);
+  ListTimer.Enabled := False;
+  ListTimer.Interval := 250;
+  ListTimer.OnTimer := @ListTick;
   RescueTimer := TTimer.Create(Self);
   RescueTimer.Enabled := False;
   RescueTimer.Interval := 40;
@@ -306,7 +312,7 @@ var
   begin
     Src := Memo(130);
     Src.TextHint := Hint_;
-    Src.OnChange := OnCh;
+    Src.OnChange := @Later;
     Sum := Lab(p, ' ', S(L), y, cx, True);
     Sum.Height := S(26);
     Inc(y, S(30));
@@ -362,6 +368,7 @@ begin
   Note(_('Quên bật bộ gõ, lỡ gõ "tieengs vieetj"? Nhấn phím cứu chữ là thành "tiếng việt". Chữ cũ hơn thì bôi đen rồi nhấn.'));
   Sec(_('Khi gõ'));
   Tick(XSuggest, _('Gợi ý chính tả, số tiền thành chữ, ngày âm lịch, địa chỉ mới (nhấn Tab để chèn)'));
+  Tick(XSheet, _('Trong Excel, phím Tab vẫn sang ô bên (bấm chuột để chèn gợi ý)'));
   Tick(XSpell, _('Kiểm tra chính tả âm tiết'));
   Tick(XRestore, _('Tự trả lại phím gốc khi từ không phải tiếng Việt'));
   Tick(XFree, _('Cho gõ dấu ở cuối từ'));
@@ -527,6 +534,7 @@ begin
     XRestore.Checked := C.Restore;
     XFree.Checked := C.FreeMarking;
     XSuggest.Checked := C.Suggest;
+    XSheet.Checked := C.SheetTab;
     XFix.Checked := C.FixAuto;
     XPerApp.Checked := C.PerApp;
     XAuto.Checked := AutoStart;
@@ -557,6 +565,7 @@ begin
   C.Restore := XRestore.Checked;
   C.FreeMarking := XFree.Checked;
   C.Suggest := XSuggest.Checked;
+  C.SheetTab := XSheet.Checked;
   C.FixAuto := XFix.Checked;
   C.PerApp := XPerApp.Checked;
   C.MacroOn := XMacro.Checked;
@@ -977,6 +986,26 @@ begin
   end;
 end;
 
+{ Danh sách dài thì chờ ngừng gõ mới tính, để ô nhập không bị khựng }
+procedure TMainForm.Later(Sender: TObject);
+begin
+  ListTimer.Enabled := False;
+  ListTimer.Tag := Ord(Sender = MOld);
+  if TMemo(Sender).GetTextLen > 20000 then
+    ListTimer.Enabled := True
+  else
+    ListTick(nil);
+end;
+
+procedure TMainForm.ListTick(Sender: TObject);
+begin
+  ListTimer.Enabled := False;
+  if ListTimer.Tag = 1 then
+    AddrChange(nil)
+  else
+    CleanChange(nil);
+end;
+
 procedure TMainForm.CleanChange(Sender: TObject);
 var
   f: LongWord;
@@ -1003,6 +1032,8 @@ end;
 
 procedure TMainForm.CopyClean(Sender: TObject);
 begin
+  if ListTimer.Enabled then
+    ListTick(nil);               // vừa dán xong đã bấm chép
   Clipboard.AsText := MClean.Text;
 end;
 
@@ -1022,6 +1053,8 @@ end;
 
 procedure TMainForm.CopyAddr(Sender: TObject);
 begin
+  if ListTimer.Enabled then
+    ListTick(nil);
   Clipboard.AsText := MNew.Text;
 end;
 

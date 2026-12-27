@@ -33,6 +33,19 @@ uôc uôi uôm uôn uông uôt ư ưa ưc ưi ưm ưn ưng ưt ưu ươc ươi �
 /// Vần chỉ có sau "qu" (uy, uych… đã tính u vào phụ âm đầu).
 const RHYMES_QU: &str = "ych ynh yt yp yu yn ya";
 
+/// Âm tiết trong tên địa phương Tây Nguyên (lấy từ danh mục hành chính) và vài từ mượn: khớp đúng cả chữ lẫn thanh.
+/// Bỏ những tiếng trùng cách gõ một từ tiếng Anh ("rốk" = rooks).
+const SPECIAL: &str =
+    "krông đak búk jút ngọk prông plông klông drông drăng drăm drắk đrắk djrăng dliê đliê jơ pơng păh \
+pưh păl pốk pék púk tẻh đal bhăng blà blô khăl khươl nuôl knuếc knốp krái krêl kriêng krăng pnôn hrú đôla căngtin";
+
+fn special(ls: &[Letter], tone: Tone, loose: bool) -> bool {
+    SPECIAL.split_ascii_whitespace().any(|w| {
+        let want = w.chars().map(|c| decompose(c).2).find(|t| *t != Tone::None).unwrap_or(Tone::None);
+        (tone == want || (loose && tone == Tone::None)) && match_str(ls, w, loose, loose)
+    })
+}
+
 fn letter_eq(l: &Letter, want: char, loose: bool) -> bool {
     let (b, m, _, _) = decompose(want);
     l.base == b && (l.mark == m || (loose && l.mark == Mark::None))
@@ -82,6 +95,10 @@ pub(crate) fn valid(ls: &[Letter], tone: Tone, slang: bool) -> bool {
 }
 
 fn check(ls: &[Letter], tone: Tone, slang: bool, loose: bool) -> bool {
+    common(ls, tone, slang, loose) || (!ls.is_empty() && special(ls, tone, loose))
+}
+
+fn common(ls: &[Letter], tone: Tone, slang: bool, loose: bool) -> bool {
     (0..=ls.len().min(3)).any(|n| {
         let (ini, rest) = ls.split_at(n);
         if rest.is_empty() {
