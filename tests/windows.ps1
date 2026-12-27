@@ -125,7 +125,7 @@ Case 'DDAATS NUWOWCS' 'ĐẤT NƯỚC' 'chữ hoa giữ Shift'
 Tap 0x14; Send-Text ' '; Case 'vieetj' 'VIỆT' 'Caps Lock'; Tap 0x14
 Case 'vieetj<<eets' 'viết' 'xoá lùi rồi gõ tiếp'
 Case 'vn ' 'Việt Nam ' 'gõ tắt'
-Case 'Kroong Bucs pass error' 'Krông Búc pass error' 'tên Tây Nguyên, từ tiếng Anh gõ đúp'
+Case 'Kroong Bucs pass error ' 'Krông Búc pass error ' 'tên Tây Nguyên, từ tiếng Anh gõ đúp'
 Case 'cos 3 k|' "có 3 k`t" 'số cách chữ không coi là tiền'
 Case '(P. Beens Nghes, Q.1).|' '(Phường Sài Gòn, Thành phố Hồ Chí Minh).' 'địa chỉ: giữ dấu câu đứng sau'
 Case 'cocj 500k' 'cọc 500k' 'chưa nhấn Tab thì không đổi'; Shot 'goi-y'
